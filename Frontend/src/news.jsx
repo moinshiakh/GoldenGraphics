@@ -173,7 +173,7 @@ export default function News() {
         .read-more:hover { letter-spacing: 0.02em; }
       `}</style>
 
-      <section className="news-root bg-white py-14">
+      <section id="initiatives" className="news-root bg-white py-14">
         <div className="max-w-7xl mx-auto px-8 sm:px-10">
 
           {/* Title */}

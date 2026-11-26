@@ -145,30 +145,34 @@ function SocialPill({ icon, label, color }) {
 }
 
 /* ── Nav Link (desktop) ─────────────────────────────────────────────────────── */
-function NavLink({ label, Icon, active, onClick }) {
+function NavLink({ label, Icon, active, onClick, href }) {
   const [hov, setHov] = useState(false);
   const col = active ? T.green : hov ? T.saffron : T.text;
   return (
-    <button
+    <a
+      href={href}
       onClick={onClick}
       onMouseEnter={() => setHov(true)}
       onMouseLeave={() => setHov(false)}
       style={{
         position: "relative",
         padding: "18px 16px",
-        background: active ? `${T.green}0d` : hov ? `${T.saffron}0a` : "none",
+        background: active ? `${T.green}18` : hov ? `${T.saffron}18` : "none",
         border: "none",
+        borderRadius: 8,
         cursor: "pointer",
         fontFamily: T.font,
         fontSize: "0.93rem",
         fontWeight: active ? 800 : 600,
         color: col,
         letterSpacing: "0.1px",
-        transition: "color 0.18s ease, background 0.18s ease",
+        transition: "color 0.18s ease, background 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease",
         whiteSpace: "nowrap",
         display: "flex",
         alignItems: "center",
         gap: 6,
+        transform: hov && !active ? "translateY(-2px) scale(1.06)" : "none",
+        boxShadow: hov && !active ? `0 4px 14px ${T.saffron}33` : "none",
       }}
     >
       <Icon size={17} color={col} />
@@ -184,18 +188,19 @@ function NavLink({ label, Icon, active, onClick }) {
         transition: "left 0.22s cubic-bezier(0.4,0,0.2,1), right 0.22s cubic-bezier(0.4,0,0.2,1), opacity 0.18s",
         opacity: active || hov ? 1 : 0,
       }}/>
-    </button>
+    </a>
   );
 }
 
 /* ── Mobile Drawer Link ─────────────────────────────────────────────────────── */
-function DrawerLink({ label, Icon, active, onClick, index }) {
+function DrawerLink({ label, Icon, active, onClick, index, href }) {
   const [hov, setHov] = useState(false);
   const on  = () => setHov(true);
   const off = () => setHov(false);
   const col = active ? T.saffron : hov ? T.green : T.textSub;
   return (
-    <button
+    <a
+      href={href}
       onClick={onClick}
       onMouseEnter={on} onMouseLeave={off}
       onTouchStart={on} onTouchEnd={off}
@@ -219,6 +224,7 @@ function DrawerLink({ label, Icon, active, onClick, index }) {
         display: "flex",
         alignItems: "center",
         gap: 12,
+        textDecoration: "none",
       }}
     >
       <span style={{
@@ -231,7 +237,7 @@ function DrawerLink({ label, Icon, active, onClick, index }) {
         <Icon size={18} color={col} />
       </span>
       {label}
-    </button>
+    </a>
   );
 }
 
@@ -310,11 +316,11 @@ function DonateBtn({ isMobile }) {
 export default function Navbar() {
   const { lang, setLang, LANG_OPTIONS, t } = useLang();
   const NAV_LINKS = [
-    { label: t.nav.home,        Icon: NAV_ICON_MAP[0] },
-    { label: t.nav.about,       Icon: NAV_ICON_MAP[1] },
-    { label: t.nav.services,    Icon: NAV_ICON_MAP[2] },
-    { label: t.nav.initiatives, Icon: NAV_ICON_MAP[3] },
-    { label: "सदस्य बना",        Icon: NAV_ICON_MAP[4] },
+    { label: t.nav.home,        Icon: NAV_ICON_MAP[0], href: "#home" },
+    { label: t.nav.about,       Icon: NAV_ICON_MAP[1], href: "#aboutus" },
+    { label: t.nav.services,    Icon: NAV_ICON_MAP[2], href: "#service" },
+    { label: t.nav.initiatives, Icon: NAV_ICON_MAP[3], href: "#initiatives" },
+    { label: "सदस्य बना",        Icon: NAV_ICON_MAP[4], href: "#home" },
   ];
   const [active,   setActive]   = useState(0);
   const [open,     setOpen]     = useState(false);
@@ -355,7 +361,7 @@ export default function Navbar() {
           <div id="navbar-top-grid" style={{
             maxWidth: 1200,
             margin: "0 auto",
-            padding: "0 20px",
+            padding: "0 0px",
             display: "grid",
             gridTemplateColumns: "auto 1fr auto",
             alignItems: "center",
@@ -364,7 +370,7 @@ export default function Navbar() {
           }}>
 
             {/* ── Logo ── */}
-            <div id="navbar-brand" style={{ display:"flex", alignItems:"center", gap:12, minWidth:0 }}>
+            <a href="#home" id="navbar-brand" style={{ display:"flex", alignItems:"center", gap:12, minWidth:0, textDecoration:"none" }}>
               {/* Badge */}
               <div style={{
                 width: 46, height: 46, borderRadius: "50%",
@@ -389,7 +395,7 @@ export default function Navbar() {
                   {t.brandSub}
                 </div>
               </div>
-            </div>
+            </a>
 
             {/* ── Center: contact chips ── */}
             <div id="navbar-contact-center" style={{ display:"flex", alignItems:"center", justifyContent:"center", gap:6, flexWrap:"wrap" }}>
@@ -477,6 +483,7 @@ export default function Navbar() {
                 label={link.label}
                 Icon={link.Icon}
                 active={active === i}
+                href={link.href}
                 onClick={() => setActive(i)}
               />
             ))}
@@ -555,6 +562,7 @@ export default function Navbar() {
                 Icon={link.Icon}
                 active={active === i}
                 index={i}
+                href={link.href}
                 onClick={() => { setActive(i); setOpen(false); }}
               />
             ))}

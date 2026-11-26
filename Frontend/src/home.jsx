@@ -425,6 +425,7 @@ export default function Home() {
 
   return (
     <section
+      id="home"
       className="w-full bg-white overflow-hidden"
       style={{ fontFamily: "'Noto Sans Devanagari', 'Mukta', 'Segoe UI', sans-serif" }}
     >
@@ -438,17 +439,17 @@ export default function Home() {
           HERO
       ═══════════════════════════════════════ */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-14 lg:py-16">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
 
           {/* ── LEFT: Text ── */}
-          <div className="flex flex-col gap-5 justify-center order-1">
+          <div className="flex flex-col gap-5 justify-center order-1 lg:col-span-4">
             <div>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-gray-900 leading-tight">
+              <h1 className="text-2xl sm:text-3xl lg:text-4xl leading-tight text-gray-900" style={{ fontWeight: 200 }}>
                 {isEnglish ? "Come together," : "एकत्र येऊया,"}
               </h1>
               <h1
-                className="text-4xl sm:text-5xl lg:text-6xl font-black leading-tight"
-                style={{ color: "#e91e8c" }}
+                className="text-2xl sm:text-3xl lg:text-4xl leading-tight"
+                style={{ color: "#e91e8c", fontWeight: 200 }}
               >
                 {isEnglish ? "Let's build a stronger society!" : "समाज घडवूया!"}
               </h1>
@@ -467,20 +468,20 @@ export default function Home() {
               />
             </div>
 
-            <p className="text-gray-700 leading-relaxed text-lg lg:text-xl max-w-md font-semibold">
+            <p className="text-gray-700 leading-relaxed text-sm lg:text-base max-w-md" style={{ fontWeight: 200 }}>
               {isEnglish
                 ? "We are committed to education, healthcare, employment, women's empowerment, and social unity. Together, let's create a brighter future."
                 : "शिक्षण, आरोग्य, रोजगार, महिला सशक्तीकरण आणि सामाजिक एकतेसाठी आम्ही कटिबद्ध आहोत. चला, एकत्र येऊन उज्ज्वल भविष्य घडवूया."}
             </p>
 
-            <div className="flex flex-wrap gap-3 pt-1">
-              <button className="cta-gradient flex items-center gap-2 text-white font-bold px-6 py-3 rounded-full shadow-lg text-md">
+            <div className="flex flex-nowrap gap-2 pt-1">
+              <button className="cta-gradient flex items-center gap-1.5 font-bold text-white px-4 py-2 rounded-full shadow-lg text-xs whitespace-nowrap" style={{ fontWeight: 200 }}>
                 <CallIcon />
                 {isEnglish ? "Contact the helpline" : "हेल्पलाईनशी संपर्क करा"}
               </button>
 
-              <button className="cta-outline relative overflow-hidden font-bold px-6 py-3 rounded-full text-md">
-                <span className="relative z-10 flex items-center gap-2">
+              <button className="cta-outline relative overflow-hidden font-bold px-4 py-2 rounded-full text-xs whitespace-nowrap" style={{ fontWeight: 200 }}>
+                <span className="relative z-10 flex items-center gap-1.5">
                   {isEnglish ? "Explore services" : "सेवा एक्सप्लोर करा"} <ArrowRight />
                 </span>
               </button>
@@ -488,7 +489,7 @@ export default function Home() {
           </div>
 
           {/* ── RIGHT: Business card full width ── */}
-          <div className="order-2 w-full">
+          <div className="order-2 w-full lg:col-span-8">
             <BusinessCard isEnglish={isEnglish} />
           </div>
 

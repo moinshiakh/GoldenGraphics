@@ -539,9 +539,9 @@ export default function ContactNumbers() {
         <div style={{ position:"absolute", bottom:-40, left:-60, width:220, height:220, background:"rgba(232,119,34,.07)", borderRadius:"50%" }}/>
 
         <div style={{
-          maxWidth:1100, margin:"0 auto",
-          paddingLeft:"max(20px,env(safe-area-inset-left,0px))",
-          paddingRight:"max(20px,env(safe-area-inset-right,0px))",
+          maxWidth:1200, margin:"0 auto",
+          paddingLeft:"max(0px,env(safe-area-inset-left,0px))",
+          paddingRight:"max(0px,env(safe-area-inset-right,0px))",
           paddingBlock:"36px 0",
           position:"relative", zIndex:1,
         }}>
@@ -690,7 +690,7 @@ export default function ContactNumbers() {
 
       {/* ── MAIN CONTENT ─────────────────────────────────────────────────── */}
       <main style={{
-        maxWidth:1100, margin:"0 auto",
+        maxWidth:1200, margin:"0 auto",
         paddingLeft:"max(16px,env(safe-area-inset-left,0px))",
         paddingRight:"max(16px,env(safe-area-inset-right,0px))",
         paddingBlock:"20px 70px",

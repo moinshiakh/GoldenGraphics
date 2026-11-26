@@ -156,7 +156,7 @@ const services = [
     titleEn: 'Community awareness',
     desc: 'समाजात एकता आणि स्वच्छता वाढवणे',
     descEn: 'Promoting unity and cleanliness in the community',
-    link: '/WomenEntrepreneur',
+    link: '/women-entrepreneur',
   },
   {
     emoji: '🆘',
@@ -164,7 +164,9 @@ const services = [
     glow: 'rgba(220,38,38,0.45)',
     titleColor: '#DC2626',
     title: 'आपती मदत',
+    titleEn: 'Emergency Help',
     desc: 'आपदीमध्ये त्वरित मदत आणि सहकार्य',
+    descEn: 'Immediate help and support in emergencies',
     link: '/delivery-home',
   },
   // ── New cards (icon-based, same card/animation system) ──
@@ -229,6 +231,7 @@ export default function Services() {
 
   return (
     <section
+      id="service"
       ref={sectionRef}
       className="relative py-14 px-4 overflow-hidden"
       style={{
@@ -248,13 +251,14 @@ export default function Services() {
       />
 
       {/* ── Section heading ── */}
+      <div style={{ maxWidth: 1200, margin: "0 auto", padding: "0 20px" }}>
       <div className="flex items-center gap-3 justify-center mb-10">
         <span className="flex-1 max-w-20 h-px bg-gradient-to-r from-transparent via-red-400 to-red-500" />
         <div className="flex items-center gap-2">
           <span className="w-2 h-2 rounded-full bg-red-500 shadow-sm shadow-red-300" />
           <h2
-            className="text-2xl font-bold tracking-tight text-gray-800"
-            style={{ fontFamily: "'Noto Sans Devanagari', sans-serif" }}
+            className="text-2xl tracking-tight text-gray-800"
+            style={{ fontFamily: "'Noto Sans Devanagari', sans-serif", fontWeight: 300 }}
           >
             {lang === 'en' ? 'Our key areas of work' : 'आमचे प्रमुख कार्यक्षेत्र'}
           </h2>
@@ -262,9 +266,11 @@ export default function Services() {
         </div>
         <span className="flex-1 max-w-20 h-px bg-gradient-to-l from-transparent via-red-400 to-red-500" />
       </div>
+      </div>
 
       {/* ── Grid: 6 cards per row → 2 rows of 6 (12 total) ── */}
-      <div className="max-w-7xl mx-auto grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+      <div style={{ maxWidth: 1200, margin: "0 auto", padding: "0 20px" }}>
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
         {services.map((svc, i) => (
           <ServiceCard
             key={i}
@@ -272,6 +278,7 @@ export default function Services() {
             delay={i * 70}
           />
         ))}
+      </div>
       </div>
     </section>
   )
@@ -291,13 +298,13 @@ function ServiceCard({ svc, delay }) {
         animationDelay: `${delay}ms`,
         // ── hover shadow via CSS var trick (Tailwind can't do dynamic glow) ──
         '--glow': svc.glow,
-        boxShadow: '0 2px 8px 0 rgba(0,0,0,0.07)',
+        boxShadow: '0 1px 3px 0 rgba(0,0,0,0.03),',
       }}
       onMouseEnter={e => {
-        e.currentTarget.style.boxShadow = `0 12px 32px 0 ${svc.glow}`
+        e.currentTarget.style.boxShadow = `0 4px 12px 0 ${svc.glow.replace('0.45', '0.18')}`
       }}
       onMouseLeave={e => {
-        e.currentTarget.style.boxShadow = '0 2px 8px 0 rgba(0,0,0,0.07)'
+        e.currentTarget.style.boxShadow = '0 1px 3px 0 rgba(0,0,0,0.03)'
       }}
     >
       {/* Gradient top-border accent */}
@@ -323,16 +330,19 @@ function ServiceCard({ svc, delay }) {
 
       {/* Title */}
       <p
-        className="font-extrabold text-[15px] leading-tight mb-1.5 uppercase tracking-wide"
-        style={{ color: svc.titleColor, fontFamily: "'Noto Sans Devanagari', sans-serif" }}
+        className="leading-tight mb-1.5 uppercase tracking-wide"
+        style={{ color: svc.titleColor, fontFamily: "'Noto Sans Devanagari', sans-serif", fontWeight: 500,
+          fontSize: "0.7rem",
+          overflow: "hidden", display: "-webkit-box", WebkitLineClamp: 1, WebkitBoxOrient: "vertical", whiteSpace: "normal" }}
       >
         {svc.title}
       </p>
 
       {/* Description */}
       <p
-        className="text-gray-500 text-[13px] leading-snug"
-        style={{ fontFamily: "'Noto Sans Devanagari', sans-serif" }}
+        style={{ fontFamily: "'Noto Sans Devanagari', sans-serif", fontWeight: 300,
+          fontSize: "0.65rem", color: "#6b7280", lineHeight: 1.4,
+          overflow: "hidden", display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", whiteSpace: "normal" }}
       >
         {svc.desc}
       </p>

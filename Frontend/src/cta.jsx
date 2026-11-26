@@ -119,6 +119,7 @@ export default function CTA() {
       `}</style>
 
       <section ref={sectionRef} className="cta-root w-full py-6 px-4 sm:px-6">
+        <div style={{ maxWidth: 1200, margin: "0 auto" }}>
         <div className={`cta-card relative rounded-[24px] overflow-hidden shadow-2xl min-h-[205px] ${visible ? "in" : ""}`}>
 
           {/* ══════════════════════════════════════════
@@ -227,6 +228,7 @@ export default function CTA() {
             </div>
 
           </div>
+        </div>
         </div>
       </section>
     </>

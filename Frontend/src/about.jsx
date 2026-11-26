@@ -65,6 +65,7 @@ export default function About() {
 
   return (
     <section
+      id="aboutus"
       ref={sectionRef}
       className="relative overflow-hidden"
       style={{
