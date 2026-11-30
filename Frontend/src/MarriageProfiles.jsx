@@ -467,16 +467,42 @@ export default function MarriageProfiles() {
 
       {/* Hero */}
       <header style={{
-        background: "linear-gradient(135deg,#0f1c3a 0%,#1a2d55 60%,#7a1f4d 100%)", borderBottom: `3px solid ${T.amber}`,
+        background: "linear-gradient(135deg, #2c4a6e 0%, #3a5f8a 50%, #3d5a7a 100%)",
+        borderBottom: `2px solid rgba(183,121,31,0.35)`,
         padding: isMobile ? "22px 14px 20px" : "30px 24px 26px",
         opacity: headerVis ? 1 : 0, transform: headerVis ? "none" : "translateY(-10px)", transition: "opacity .45s ease, transform .45s ease",
       }}>
         <div style={{ maxWidth: 1180, margin: "0 auto" }}>
-          <div style={{ display: "flex", marginBottom: 14 }}>
-            {["#ff9933", "#ffffff", "#138808"].map(c => <div key={c} style={{ flex: 1, height: 4, background: c }} />)}
-          </div>
           <h1 style={{ margin: "0 0 8px", color: "#fff", fontFamily: T.serif, fontWeight: 700, fontSize: "clamp(1.5rem,4.6vw,2.3rem)", lineHeight: 1.2 }}>{t.title}</h1>
-          <p style={{ margin: 0, color: "rgba(255,255,255,.7)", fontSize: "0.86rem", maxWidth: 520, lineHeight: 1.6 }}>{t.sub}</p>
+          <p style={{ margin: "0 0 18px", color: "rgba(255,255,255,.7)", fontSize: "0.86rem", maxWidth: 520, lineHeight: 1.6 }}>{t.sub}</p>
+          {/* Rights buttons */}
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
+            {[
+              { mr: "पतीचे हक्क",    en: "Husband Rights" },
+              { mr: "पत्नीचे हक्क",   en: "Wife Rights" },
+              { mr: "सासरचे हक्क",  en: "In-laws Rights" },
+              { mr: "मुलांचे हक्क", en: "Children Rights" },
+            ].map((btn, i) => (
+              <button key={i} style={{
+                background: "rgba(255,255,255,0.15)",
+                border: "1.5px solid rgba(255,255,255,0.35)",
+                color: "white",
+                borderRadius: 24,
+                padding: "8px 18px",
+                fontSize: "0.82rem",
+                fontWeight: 700,
+                cursor: "pointer",
+                fontFamily: T.font,
+                backdropFilter: "blur(4px)",
+                transition: "background 0.18s, transform 0.18s",
+              }}
+                onMouseEnter={e => { e.currentTarget.style.background="rgba(255,255,255,0.28)"; e.currentTarget.style.transform="translateY(-2px)"; }}
+                onMouseLeave={e => { e.currentTarget.style.background="rgba(255,255,255,0.15)"; e.currentTarget.style.transform="none"; }}
+              >
+                {lang === "mr" ? btn.mr : btn.en}
+              </button>
+            ))}
+          </div>
         </div>
       </header>
 

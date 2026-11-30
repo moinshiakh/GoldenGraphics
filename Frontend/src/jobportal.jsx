@@ -188,7 +188,7 @@ function JobCard({ job, index, lang, saved, onSave }) {
 
   const L = {
     apply:    lang==="mr" ? "अर्ज करा"     : "Apply Now",
-    call:     lang==="mr" ? "कॉल करा"      : "Call",
+    call:     lang==="mr" ? "कामासाठी कॉल करा" : "Call for job",
     openings: lang==="mr" ? "रिक्त जागा"   : "Openings",
     verified: lang==="mr" ? "सत्यापित"     : "Verified",
     save:     lang==="mr" ? "जतन करा"      : "Save",
@@ -322,21 +322,6 @@ function JobCard({ job, index, lang, saved, onSave }) {
         >
           <Phone size={13}/> {L.call}
         </a>
-        <button style={{
-          flex:2, display:"flex", alignItems:"center",
-          justifyContent:"center", gap:5,
-          background:"white", color:T.brand,
-          border:`1.5px solid ${T.brandBord}`,
-          borderRadius:8, padding:"9px 0",
-          fontSize:"0.8rem", fontWeight:700,
-          cursor:"pointer", transition:"background 0.15s",
-          fontFamily:T.font,
-        }}
-          onMouseEnter={e => { e.currentTarget.style.background=T.brandSoft; }}
-          onMouseLeave={e => { e.currentTarget.style.background="white"; }}
-        >
-          {L.apply} <ArrowRight size={13}/>
-        </button>
       </div>
     </div>
   );
@@ -591,7 +576,7 @@ export default function JobPortal() {
 
       {/* ── Hero bar ── */}
       <div style={{
-        background:`linear-gradient(135deg,#0f1c3f 0%,${T.brand} 60%,#3b82f6 100%)`,
+        background:`linear-gradient(135deg,#2c4a6e 0%,#3a5f8a 60%,#3b82f6 100%)`,
         padding: isMobile ? "28px 16px 24px" : "36px 24px 32px",
         opacity: headerVis ? 1 : 0,
         transform: headerVis ? "none" : "translateY(-12px)",
@@ -599,7 +584,6 @@ export default function JobPortal() {
       }}>
         <div style={{ maxWidth:1080, margin:"0 auto" }}>
           <div style={{ display:"flex", alignItems:"flex-start", justifyContent:"space-between", gap:12, marginBottom:18 }}>
-            <div>
               <h1 style={{
                 margin:0, fontSize:"clamp(1.5rem,5vw,2.1rem)",
                 fontWeight:900, color:"white", letterSpacing:"-0.5px",

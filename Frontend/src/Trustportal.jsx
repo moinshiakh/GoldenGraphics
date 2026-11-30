@@ -602,7 +602,7 @@ export default function MuktVyaspeeth() {
       {/* ── Hero Header ── */}
       <div style={{
         background:`linear-gradient(135deg, ${T.navy} 0%, ${T.navyMid} 60%, ${T.green} 100%)`,
-        borderBottom:`3px solid ${T.saffron}`,
+        borderBottom:`2px solid rgba(232,119,34,0.35)`,
         opacity: headerVis ? 1 : 0, transform: headerVis ? "none" : "translateY(-12px)",
         transition:"opacity 0.45s ease, transform 0.45s ease",
       }}>

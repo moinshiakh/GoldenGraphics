@@ -10,6 +10,8 @@ const T = {
   border: "#dde3ed",
   navy: "#0d2236",
   navyMid: "#1a3a5c",
+  tabBg: "#fff1f2",
+  tabText: "#9f1239",
   saffron: "#e87722",
   saffronLight: "#fff3e0",
   green: "#1a7a3c",
@@ -211,11 +213,11 @@ const NATIONAL_HELPLINES = [
 ];
 
 const FILTER_CHIPS = [
-  { id:"all",      label_mr:"सर्व क्रमांक",  label_en:"All Numbers",   color:T.navy },
-  { id:"emergency",label_mr:"आपत्कालीन",     label_en:"Emergency",     color:"#dc2626" },
-  { id:"govt",     label_mr:"शासकीय",        label_en:"Government",    color:T.green },
-  { id:"health",   label_mr:"वैद्यकीय",      label_en:"Medical",       color:"#1d4ed8" },
-  { id:"utility",  label_mr:"उपयुक्त सेवा", label_en:"Utility",       color:"#d97706" },
+  { id:"all",      label_mr:"सर्व क्रमांक",  label_en:"All Numbers" },
+  { id:"emergency",label_mr:"आपत्कालीन",     label_en:"Emergency" },
+  { id:"govt",     label_mr:"शासकीय",        label_en:"Government" },
+  { id:"health",   label_mr:"वैद्यकीय",      label_en:"Medical" },
+  { id:"utility",  label_mr:"उपयुक्त सेवा", label_en:"Utility" },
 ];
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
@@ -245,7 +247,7 @@ function FadeIn({ children, delay = 0, style = {} }) {
 }
 
 // ─── Section wrapper (collapsible on mobile) ──────────────────────────────────
-function Section({ icon, titleMr, titleEn, color, bgColor, lang, children, defaultOpen = true, onViewAll, viewAllLabel }) {
+function Section({ icon, titleMr, titleEn, lang, children, defaultOpen = true, onViewAll, viewAllLabel }) {
   const isMobile = useMobile();
   const [open, setOpen] = useState(defaultOpen);
   const toggle = () => isMobile && setOpen(o => !o);
@@ -257,7 +259,7 @@ function Section({ icon, titleMr, titleEn, color, bgColor, lang, children, defau
         className="section-header"
         onClick={toggle}
         style={{
-          background: bgColor || color,
+          background: T.tabBg,
           padding: "13px 20px",
           display: "flex",
           alignItems: "center",
@@ -265,14 +267,8 @@ function Section({ icon, titleMr, titleEn, color, bgColor, lang, children, defau
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-          {/* tricolor stripe */}
-          <div style={{ display: "flex", gap: 2 }}>
-            {["#e87722","#ffffff","#1a7a3c"].map((c,i)=>(
-              <div key={i} style={{ width:4, height:22, background:c, borderRadius:2 }}/>
-            ))}
-          </div>
-          <div style={{ width:34, height:34, borderRadius:"50%", background:"rgba(255,255,255,.2)", display:"flex", alignItems:"center", justifyContent:"center", fontSize:18 }}>{icon}</div>
-          <span style={{ color:"#fff", fontWeight:700, fontSize:"clamp(.95rem,2.5vw,1.1rem)" }}>
+          <div style={{ width:34, height:34, borderRadius:"50%", background:"rgba(255,255,255,.75)", display:"flex", alignItems:"center", justifyContent:"center", fontSize:18 }}>{icon}</div>
+          <span style={{ color:T.tabText, fontWeight:700, fontSize:"clamp(.95rem,2.5vw,1.1rem)" }}>
             {lang==="mr" ? titleMr : titleEn}
           </span>
         </div>
@@ -280,13 +276,13 @@ function Section({ icon, titleMr, titleEn, color, bgColor, lang, children, defau
           {onViewAll && (
             <button
               onClick={e => { e.stopPropagation(); onViewAll(); }}
-              style={{ background:"rgba(255,255,255,.2)", border:"1px solid rgba(255,255,255,.4)", color:"#fff", fontSize:".75rem", fontWeight:600, padding:"4px 12px", borderRadius:"20px", cursor:"pointer", fontFamily:T.font }}
+              style={{ background:"rgba(255,255,255,.75)", border:"1px solid rgba(159,18,57,.2)", color:T.tabText, fontSize:".75rem", fontWeight:600, padding:"4px 12px", borderRadius:"20px", cursor:"pointer", fontFamily:T.font }}
             >
               {viewAllLabel || (lang==="mr" ? "सर्व पहा →" : "View All →")}
             </button>
           )}
           {isMobile && (
-            <span style={{ color:"#fff", fontSize:18, fontWeight:700, transition:"transform .3s", display:"inline-block", transform: open?"rotate(180deg)":"rotate(0deg)" }}>▾</span>
+            <span style={{ color:T.tabText, fontSize:18, fontWeight:700, transition:"transform .3s", display:"inline-block", transform: open?"rotate(180deg)":"rotate(0deg)" }}>▾</span>
           )}
         </div>
       </div>
@@ -529,11 +525,6 @@ export default function ContactNumbers() {
         overflow:"hidden",
         paddingBottom:0,
       }}>
-        {/* tricolor top */}
-        <div style={{ position:"absolute", top:0, left:0, right:0, height:5, display:"flex" }}>
-          {["#e87722","#ffffff","#1a7a3c"].map((c,i)=>(<div key={i} style={{ flex:1, background:c }}/>))}
-        </div>
-
         {/* bg pattern */}
         <div style={{ position:"absolute", top:-60, right:-80, width:320, height:320, background:"rgba(255,255,255,.04)", borderRadius:"50%" }}/>
         <div style={{ position:"absolute", bottom:-40, left:-60, width:220, height:220, background:"rgba(232,119,34,.07)", borderRadius:"50%" }}/>
@@ -667,16 +658,16 @@ export default function ContactNumbers() {
                     className={`filter-chip${activeFilter===chip.id?" active":""}`}
                     onClick={()=>setActiveFilter(chip.id)}
                     style={{
-                      background: activeFilter===chip.id ? chip.color : "rgba(255,255,255,.85)",
-                      color: activeFilter===chip.id ? "#fff" : chip.color,
-                      border:`1.5px solid ${chip.color}`,
+                      background:T.tabBg,
+                      color:T.tabText,
+                      border:`1.5px solid ${activeFilter===chip.id ? T.tabText : T.border}`,
                       padding:"6px 14px",
                       borderRadius:"20px",
                       fontFamily:T.font,
                       fontWeight:600,
                       fontSize:".75rem",
                       cursor:"pointer",
-                      boxShadow: activeFilter===chip.id ? `0 2px 10px ${chip.color}44` : "none",
+                      boxShadow: activeFilter===chip.id ? "0 2px 10px rgba(159,18,57,.15)" : "none",
                     }}
                   >
                     {lang==="mr" ? chip.label_mr : chip.label_en}
@@ -698,7 +689,7 @@ export default function ContactNumbers() {
 
         {/* ── Emergency ── */}
         {show("emergency") && (
-          <Section icon="🚨" titleMr="आपत्कालीन सेवा (Emergency)" titleEn="Emergency Services" color="#dc2626" lang={lang}>
+          <Section icon="🚨" titleMr="आपत्कालीन सेवा (Emergency)" titleEn="Emergency Services" lang={lang}>
             <div className="grid-4col" style={{ display:"grid", gridTemplateColumns:"repeat(4,1fr)", gap:14 }}>
               {filterItem(EMERGENCY).map((item,i)=>(
                 <EmergencyCard key={item.id} item={item} lang={lang} index={i} />
@@ -709,7 +700,7 @@ export default function ContactNumbers() {
 
         {/* ── Hospitals ── */}
         {show("health") && (
-          <Section icon="🏥" titleMr="वैद्यकीय सेवा (Hospitals & Health)" titleEn="Hospitals & Health Services" color={T.blue} lang={lang} onViewAll={()=>{}} viewAllLabel={lang==="mr" ? "सर्व पहा →" : "View All →"}>
+          <Section icon="🏥" titleMr="वैद्यकीय सेवा (Hospitals & Health)" titleEn="Hospitals & Health Services" lang={lang} onViewAll={()=>{}} viewAllLabel={lang==="mr" ? "सर्व पहा →" : "View All →"}>
             <div className="grid-6col" style={{ display:"grid", gridTemplateColumns:"repeat(6,1fr)", gap:12 }}>
               {filterItem(HOSPITALS).map((item,i)=>(
                 <ServiceCard key={item.id} item={item} lang={lang} index={i} />
@@ -720,7 +711,7 @@ export default function ContactNumbers() {
 
         {/* ── Government Offices ── */}
         {show("govt") && (
-          <Section icon="🏛️" titleMr="शासकीय कार्यालये (Government Offices)" titleEn="Government Offices" color={T.teal} lang={lang} onViewAll={()=>{}} viewAllLabel={lang==="mr" ? "सर्व पहा →" : "View All →"}>
+          <Section icon="🏛️" titleMr="शासकीय कार्यालये (Government Offices)" titleEn="Government Offices" lang={lang} onViewAll={()=>{}} viewAllLabel={lang==="mr" ? "सर्व पहा →" : "View All →"}>
             <div className="grid-6col" style={{ display:"grid", gridTemplateColumns:"repeat(6,1fr)", gap:12 }}>
               {filterItem(GOVT_OFFICES).map((item,i)=>(
                 <ServiceCard key={item.id} item={item} lang={lang} index={i} />
@@ -731,7 +722,7 @@ export default function ContactNumbers() {
 
         {/* ── Utilities ── */}
         {show("utility") && (
-          <Section icon="⚡" titleMr="महत्वाच्या नागरी सेवा (Utilities & Civic Services)" titleEn="Utilities & Civic Services" color={T.amber} lang={lang}>
+          <Section icon="⚡" titleMr="महत्वाच्या नागरी सेवा (Utilities & Civic Services)" titleEn="Utilities & Civic Services" lang={lang}>
             <div className="grid-7col" style={{ display:"grid", gridTemplateColumns:"repeat(7,1fr)", gap:12 }}>
               {filterItem(UTILITIES).map((item,i)=>(
                 <UtilityCard key={item.id} item={item} lang={lang} index={i} />
@@ -742,7 +733,7 @@ export default function ContactNumbers() {
 
         {/* ── Other Services ── */}
         {show("all") && (
-          <Section icon="📋" titleMr="इतर उपयुक्त सेवा (Other Important Services)" titleEn="Other Important Services" color={T.purple} lang={lang} onViewAll={()=>{}} viewAllLabel={lang==="mr" ? "सर्व पहा →" : "View All →"}>
+          <Section icon="📋" titleMr="इतर उपयुक्त सेवा (Other Important Services)" titleEn="Other Important Services" lang={lang} onViewAll={()=>{}} viewAllLabel={lang==="mr" ? "सर्व पहा →" : "View All →"}>
             <div className="grid-8col" style={{ display:"grid", gridTemplateColumns:"repeat(8,1fr)", gap:10 }}>
               {filterItem(OTHER_SERVICES).map((item,i)=>(
                 <OtherCard key={item.id} item={item} lang={lang} index={i} />
@@ -753,7 +744,7 @@ export default function ContactNumbers() {
 
         {/* ── National Helplines ── */}
         {show("all") && (
-          <Section icon="📞" titleMr="महत्वाचे हेल्पलाईन क्रमांक (National Helplines)" titleEn="National Helplines" color={T.navy} lang={lang}>
+          <Section icon="📞" titleMr="महत्वाचे हेल्पलाईन क्रमांक (National Helplines)" titleEn="National Helplines" lang={lang}>
             <div className="grid-8col" style={{ display:"grid", gridTemplateColumns:"repeat(8,1fr)", gap:10 }}>
               {filterItem(NATIONAL_HELPLINES).map((item,i)=>(
                 <HelplineChip key={item.id} item={item} lang={lang} index={i} />
@@ -792,7 +783,7 @@ export default function ContactNumbers() {
             minWidth:148, border:`1px solid ${T.border}`,
             animation:"fadeUp 0.17s ease both",
           }}>
-            {[{ code:"mr", label:"🇮🇳  मराठी" }, { code:"en", label:"🇬🇧  English" }].map(o => (
+            {[{ code:"mr", label:"मराठी" }, { code:"en", label:"English" }].map(o => (
               <button key={o.code}
                 onClick={() => { setLang(o.code); setLangOpen(false); }}
                 style={{

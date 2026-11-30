@@ -46,7 +46,7 @@ const COMPLAINT_TYPES = [
   { id:"jadutona",  mr:"जादू टोणा",                 en:"Jadoo Tona",           icon:<Eye size={18}/>,     color:"#880e4f", soft:"#fce4ec" },
   { id:"gutka",     mr:"गुटखा व बंदी असणारे",       en:"Gutka / Banned Items", icon:<Ban size={18}/>,     color:"#37474f", soft:"#eceff1" },
   { id:"drugs",     mr:"अंमली पदार्थ",               en:"Drugs / Narcotics",    icon:<Pill size={18}/>,    color:"#1b5e20", soft:"#e8f5e9" },
-  { id:"encroach",  mr:"अतिक्रमण",                  en:"Encroachment",         icon:<Store size={18}/>,   color:"#0277bd", soft:"#e1f5fe" },
+  { id:"womensafety", mr:"महिला सुरक्षा",              en:"Women Safety",         icon:<Users size={18}/>,   color:"#880e4f", soft:"#fce4ec" },
   { id:"other",     mr:"इतर तक्रार",                en:"Other Complaint",      icon:<FileText size={18}/>,color:"#455a64", soft:"#eceff1" },
 ];
 
@@ -169,7 +169,7 @@ function MitrForm({ lang, selectedType, onTypeSelect }) {
   const L = {
     typeLabel:    lang==="mr" ? "तक्रारीचे स्वरूप"   : "Complaint Type",
     address:      lang==="mr" ? "पत्ता"               : "Address",
-    phone:        lang==="mr" ? "मो."                 : "Mobile No.",
+    phone:        lang==="mr" ? "पोलीस स्टेशन नं."        : "Police Station No.",
     psLabel:      lang==="mr" ? "पोलीस स्टेशन चा नंबर" : "Police Station Number",
     submit:       lang==="mr" ? "तक्रार नोंदवा"       : "Submit Complaint",
     placeholder:  lang==="mr" ? "उदा. मुख्य रस्ता, कराड" : "e.g. Main Road, Karad",
@@ -193,7 +193,7 @@ function MitrForm({ lang, selectedType, onTypeSelect }) {
 
   const handleSubmit = e => {
     e.preventDefault();
-    if (!form.address || !form.phone) return;
+    if (!form.address) return;
     setLoading(true);
     const id = "PM-2024-" + Math.floor(800 + Math.random()*200);
     setTimeout(() => { setLoading(false); setTrackId(id); setSubmit(true); }, 1200);
@@ -251,15 +251,7 @@ function MitrForm({ lang, selectedType, onTypeSelect }) {
           onFocus={focusIn} onBlur={focusOut}/>
       </div>
 
-      {/* Mobile */}
-      <div>
-        {lbl(L.phone)}
-        <input style={inputBase} placeholder={L.phPlaceholder} type="tel"
-          value={form.phone} onChange={e=>setForm(p=>({...p,phone:e.target.value}))}
-          onFocus={focusIn} onBlur={focusOut}/>
-      </div>
-
-      {/* Police Station — WhatsApp-style green field (matches screenshot) */}
+      {/* Police Station */}
       <div>
         {lbl(L.psLabel)}
         <div style={{ position:"relative" }}>
@@ -285,18 +277,18 @@ function MitrForm({ lang, selectedType, onTypeSelect }) {
         </p>
       </div>
 
-      <button type="submit" disabled={loading || !form.address || !form.phone}
+      <button type="submit" disabled={loading || !form.address}
         style={{
-          background: (!form.address || !form.phone) ? T.border : `linear-gradient(135deg,${T.navy},${T.navyLight})`,
-          color: (!form.address || !form.phone) ? T.textMuted : "white",
+          background: (!form.address) ? T.border : `linear-gradient(135deg,${T.navy},${T.navyLight})`,
+          color: (!form.address) ? T.textMuted : "white",
           border:"none", borderRadius:7, padding:"12px",
           fontSize:"0.87rem", fontWeight:700,
-          cursor: (!form.address || !form.phone) ? "not-allowed" : "pointer",
+          cursor: (!form.address) ? "not-allowed" : "pointer",
           display:"flex", alignItems:"center", justifyContent:"center", gap:7,
           fontFamily:T.font, transition:"opacity 0.18s",
-          boxShadow: (!form.address || !form.phone) ? "none" : `0 4px 16px rgba(10,22,40,0.3)`,
+          boxShadow: (!form.address) ? "none" : `0 4px 16px rgba(10,22,40,0.3)`,
         }}
-        onMouseEnter={e => { if(form.address && form.phone && !loading) e.currentTarget.style.opacity="0.88"; }}
+        onMouseEnter={e => { if(form.address && !loading) e.currentTarget.style.opacity="0.88"; }}
         onMouseLeave={e => { e.currentTarget.style.opacity="1"; }}
       >
         {loading
@@ -367,8 +359,8 @@ export default function PoliceMitr() {
 
       {/* ── Hero banner ── */}
       <div style={{
-        background:`linear-gradient(135deg, ${T.navy} 0%, ${T.navyMid} 55%, ${T.navyLight} 100%)`,
-        borderBottom:`3px solid ${T.saffron}`,
+        background:`linear-gradient(135deg, #2c4a6e 0%, #3a5f8a 55%, #3d6b9e 100%)`,
+        borderBottom:`2px solid rgba(255,102,0,0.35)`,
         opacity: headerVis ? 1 : 0,
         transform: headerVis ? "none" : "translateY(-12px)",
         transition:"opacity 0.45s ease, transform 0.45s ease",
@@ -390,12 +382,6 @@ export default function PoliceMitr() {
                 <Shield size={isMobile?22:28} color={T.saffron}/>
               </div>
               <div>
-                {/* Maharashtra tricolor dots */}
-                <div style={{ display:"flex", gap:4, marginBottom:5 }}>
-                  {["#ff6600","#ffffff","#138808"].map((c,i) => (
-                    <div key={i} style={{ width:22, height:4, background:c, borderRadius:2 }}/>
-                  ))}
-                </div>
                 <h1 style={{ margin:0, color:"white", fontWeight:900, fontSize:"clamp(1.15rem,4vw,1.85rem)", letterSpacing:"-0.3px", lineHeight:1.15, fontFamily:T.font }}>
                   {L.title}
                 </h1>

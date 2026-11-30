@@ -3,184 +3,309 @@ import Navbar from "./navbar";
 import Footer from "./footer";
 import { useLang } from "./useLang";
 
-// ─── Design Tokens (Swiggy/Zomato inspired + Maharashtra) ────────────────────
+/* ─── Design Tokens ─────────────────────────────────────────────────────── */
 const T = {
-  bg:          "#f9fafb",
-  card:        "#ffffff",
-  border:      "#e5e7eb",
-  navy:        "#0d2236",
-  green:       "#1a7a3c",
-  greenDark:   "#145a2c",
-  greenLight:  "#e8f5ee",
-  saffron:     "#e87722",
-  saffronLight:"#fff3e0",
-  amber:       "#d97706",
-  red:         "#dc2626",
-  orange:      "#ea580c",
-  blue:        "#1d4ed8",
-  purple:      "#7c3aed",
-  teal:        "#0891b2",
-  gold:        "#f59e0b",
-  font:        "'Noto Sans Devanagari','Inter','Segoe UI',system-ui,sans-serif",
-  shadow:      "0 2px 12px rgba(13,34,54,0.08)",
-  shadowMd:    "0 4px 20px rgba(13,34,54,0.12)",
-  shadowLg:    "0 8px 40px rgba(13,34,54,0.16)",
-  radius:      "12px",
-  radiusSm:    "8px",
-  radiusLg:    "18px",
-  radiusXl:    "24px",
+  bg:           "#f7f8fa",
+  card:         "#ffffff",
+  border:       "#e8ecf0",
+  navy:         "#0d2236",
+  navyMd:       "#1a3a52",
+  green:        "#1a7a3c",
+  greenDk:      "#145a2c",
+  greenLt:      "#e8f5ee",
+  saffron:      "#e87722",
+  saffronLt:    "#fff3e0",
+  amber:        "#d97706",
+  red:          "#dc2626",
+  pink:         "#db2777",
+  blue:         "#1d4ed8",
+  purple:       "#7c3aed",
+  teal:         "#0891b2",
+  font:         "'Noto Sans Devanagari','Inter','Segoe UI',system-ui,sans-serif",
 };
 
-// ─── Global Styles ────────────────────────────────────────────────────────────
-const STYLES = `
+/* ─── Global CSS ─────────────────────────────────────────────────────────── */
+const GS = `
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800;900&display=swap');
-
 *,*::before,*::after{box-sizing:border-box;}
-body{font-family:${T.font};background:${T.bg};margin:0;}
+body{margin:0;font-family:${T.font};background:${T.bg};}
 
-@keyframes fadeUp{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:translateY(0);}}
-@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
-@keyframes slideRight{from{opacity:0;transform:translateX(-18px);}to{opacity:1;transform:translateX(0);}}
-@keyframes scaleIn{from{opacity:0;transform:scale(.9);}to{opacity:1;transform:scale(1);}}
-@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
-@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(26,122,60,.4);}50%{box-shadow:0 0 0 14px rgba(26,122,60,0);}}
-@keyframes pulseSaffron{0%,100%{box-shadow:0 0 0 0 rgba(232,119,34,.4);}50%{box-shadow:0 0 0 14px rgba(232,119,34,0);}}
-@keyframes countUp{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
-@keyframes shimmer{0%{background-position:-600px 0;}100%{background-position:600px 0;}}
-@keyframes globeBounce{0%,100%{transform:translateY(0) scale(1);}50%{transform:translateY(-5px) scale(1.07);}}
-@keyframes dash{to{stroke-dashoffset:0;}}
-@keyframes marqueeLeft{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+@keyframes fadeUp   {from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn   {from{opacity:0}to{opacity:1}}
+@keyframes scaleIn  {from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+@keyframes shimmer  {0%{background-position:-600px 0}100%{background-position:600px 0}}
+@keyframes float    {0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes marqueeL {from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes pulseGrn {0%,100%{box-shadow:0 0 0 0 rgba(26,122,60,.4)}50%{box-shadow:0 0 0 12px rgba(26,122,60,0)}}
+@keyframes pulseSaf {0%,100%{box-shadow:0 0 0 0 rgba(232,119,34,.4)}50%{box-shadow:0 0 0 12px rgba(232,119,34,0)}}
+@keyframes slideIn  {from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:translateX(0)}}
+@keyframes popIn    {from{opacity:0;transform:scale(.88)}to{opacity:1;transform:scale(1)}}
 
-.btn-primary{
-  background:linear-gradient(135deg,${T.green} 0%,${T.greenDark} 100%);
-  color:#fff;border:none;border-radius:${T.radius};
-  padding:13px 26px;font-family:${T.font};font-weight:700;font-size:.9rem;
-  cursor:pointer;display:inline-flex;align-items:center;gap:8px;
-  transition:all .22s ease;box-shadow:0 4px 16px rgba(26,122,60,.3);
-  text-decoration:none;
-}
-.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(26,122,60,.4);}
+/* Product card */
+.prod-card{transition:transform .2s cubic-bezier(.34,1.4,.64,1),box-shadow .2s ease;}
+.prod-card:hover{transform:translateY(-5px);box-shadow:0 12px 36px rgba(13,34,54,.14)!important;}
+.prod-card:hover .prod-img{transform:scale(1.06);}
+.prod-img{transition:transform .35s ease;width:100%;height:100%;object-fit:cover;display:block;}
 
-.btn-outline{
-  background:transparent;color:${T.navy};
-  border:2px solid ${T.border};border-radius:${T.radius};
-  padding:11px 22px;font-family:${T.font};font-weight:600;font-size:.88rem;
-  cursor:pointer;display:inline-flex;align-items:center;gap:7px;
-  transition:all .2s ease;text-decoration:none;
-}
-.btn-outline:hover{border-color:${T.green};color:${T.green};background:${T.greenLight};}
+/* Oval / pill buttons */
+.oval{transition:all .18s ease;border:none;cursor:pointer;font-family:${T.font};}
+.oval:hover{transform:translateY(-2px);}
 
-.btn-saffron{
-  background:linear-gradient(135deg,${T.saffron} 0%,${T.amber} 100%);
-  color:#fff;border:none;border-radius:${T.radius};
-  padding:13px 26px;font-family:${T.font};font-weight:700;font-size:.9rem;
-  cursor:pointer;display:inline-flex;align-items:center;gap:8px;
-  transition:all .22s ease;box-shadow:0 4px 16px rgba(232,119,34,.3);
-  text-decoration:none;
-}
-.btn-saffron:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(232,119,34,.45);}
+/* Category tab */
+.cat-tab{transition:all .18s ease;cursor:pointer;}
+.cat-tab:hover{transform:translateY(-2px);}
+.cat-tab.active-tab{transform:translateY(-3px);}
 
-.card-hover{transition:transform .22s ease,box-shadow .22s ease;cursor:pointer;}
-.card-hover:hover{transform:translateY(-4px);box-shadow:${T.shadowLg};}
+/* Cat bar scroll hide */
+.catbar::-webkit-scrollbar{display:none;}
+.catbar{-ms-overflow-style:none;scrollbar-width:none;}
 
-.quick-card{transition:all .2s ease;cursor:pointer;}
-.quick-card:hover{transform:translateY(-3px) scale(1.01);box-shadow:${T.shadowMd};}
+/* Ticker */
+.ticker:hover{animation-play-state:paused;}
 
-.feature-icon{
-  transition:transform .25s cubic-bezier(.34,1.56,.64,1);
-}
-.quick-card:hover .feature-icon{transform:scale(1.18) rotate(-5deg);}
+/* carousel scroll hide */
+.carousel{overflow-x:auto;-ms-overflow-style:none;scrollbar-width:none;}
+.carousel::-webkit-scrollbar{display:none;}
 
-.arrow-btn{
-  width:32px;height:32px;border-radius:50%;
-  background:${T.green};border:none;color:#fff;
-  display:flex;align-items:center;justify-content:center;
-  cursor:pointer;font-size:14px;
-  transition:all .2s ease;flex-shrink:0;
-}
-.arrow-btn:hover{background:${T.greenDark};transform:scale(1.12);}
-
-.step-card{transition:transform .2s ease,box-shadow .2s ease;}
-.step-card:hover{transform:translateY(-3px);box-shadow:${T.shadowMd};}
-
-.stat-chip{
-  transition:transform .2s ease;
-}
-.stat-chip:hover{transform:translateY(-3px);}
-
-.tag-chip{
-  display:inline-flex;align-items:center;gap:5px;
-  padding:5px 12px;border-radius:20px;font-weight:600;font-size:.75rem;
-  border:1.5px solid;
-}
-
-.globe-fab{
-  animation:globeBounce 3s ease-in-out infinite;
-  transition:box-shadow .15s ease;
-}
-.globe-fab:hover{
-  animation:none;transform:scale(1.12);
-  box-shadow:0 6px 24px rgba(232,119,34,.5)!important;
-}
-
-.check-item{display:flex;align-items:flex-start;gap:8px;margin-bottom:7px;font-size:.85rem;color:#374151;}
-.check-icon{width:18px;height:18px;border-radius:50%;background:${T.green};color:#fff;display:flex;align-items:center;justify-content:center;font-size:10px;flex-shrink:0;margin-top:1px;}
-
-/* Ticker tape */
-.ticker-track{display:flex;gap:40px;white-space:nowrap;animation:marqueeLeft 18s linear infinite;}
-.ticker-track:hover{animation-play-state:paused;}
-
+/* Responsive */
 @media(max-width:720px){
-  .desktop-only{display:none!important;}
-  .hero-grid{grid-template-columns:1fr!important;}
-  .quick-grid{grid-template-columns:repeat(2,1fr)!important;}
-  .three-col{grid-template-columns:1fr!important;}
-  .kirana-grid{grid-template-columns:1fr!important;}
-  .steps-row{flex-direction:column!important;align-items:stretch!important;}
-  .stats-grid{grid-template-columns:repeat(2,1fr)!important;}
-  .footer-cta-grid{grid-template-columns:1fr!important;}
-  .values-row{flex-wrap:wrap!important;gap:12px!important;}
+  .hero-cols{flex-direction:column!important;}
+  .footer-cols{flex-direction:column!important;gap:24px!important;}
+  .hide-mobile{display:none!important;}
+  .stats-row{grid-template-columns:repeat(2,1fr)!important;}
+  .main-cats{grid-template-columns:repeat(3,1fr)!important;}
 }
-@media(min-width:721px){.mobile-only{display:none!important;}}
+@media(min-width:721px){.hide-desktop{display:none!important;}}
 `;
 
-// ─── Helpers ──────────────────────────────────────────────────────────────────
-function FadeIn({ children, delay = 0, dir = "up", style = {} }) {
-  const ref  = useRef(null);
+/* ─── Main Categories ────────────────────────────────────────────────────── */
+const MAIN_CATS = [
+  {
+    key:"fashion", icon:"👗", color:"#db2777", soft:"#fdf2f8",
+    en:"Fashion",           mr:"फॅशन",
+    subs:[
+      { key:"mens",   icon:"👔", en:"Men's Clothing",  mr:"पुरुष कपडे"  },
+      { key:"womens", icon:"👗", en:"Women's Clothing",mr:"महिला कपडे"  },
+      { key:"kids",   icon:"🧒", en:"Kids Clothing",   mr:"मुलांचे कपडे"},
+      { key:"shoes",  icon:"👟", en:"Shoes & Sandals", mr:"शूज व चप्पल"},
+    ],
+  },
+  {
+    key:"grocery", icon:"🛒", color:"#16a34a", soft:"#f0fdf4",
+    en:"Grocery",           mr:"किराणा",
+    subs:[
+      { key:"veg",   icon:"🥦", en:"Vegetables",   mr:"भाज्या"      },
+      { key:"fruit", icon:"🍎", en:"Fruits",        mr:"फळे"         },
+      { key:"fmcg",  icon:"🏪", en:"FMCG Goods",   mr:"FMCG माल"   },
+      { key:"baby",  icon:"🍼", en:"Baby & Hygiene",mr:"बाळ व स्वच्छता"},
+    ],
+  },
+  {
+    key:"beauty", icon:"💄", color:"#9333ea", soft:"#faf5ff",
+    en:"Beauty",            mr:"सौंदर्य",
+    subs:[
+      { key:"perfume", icon:"🌸", en:"Perfumes / Attar",    mr:"परफ्यूम / अत्तर"},
+      { key:"parlour", icon:"💅", en:"Beauty Parlour",      mr:"ब्यूटी पार्लर"  },
+      { key:"laundry", icon:"👕", en:"Laundry Service",     mr:"लॉन्ड्री सेवा"  },
+      { key:"medicine",icon:"💊", en:"Medicine",            mr:"औषधे"            },
+    ],
+  },
+  {
+    key:"services", icon:"🔧", color:"#0891b2", soft:"#ecfeff",
+    en:"Services",          mr:"सेवा",
+    subs:[
+      { key:"carwash",  icon:"🚗", en:"Car Wash",           mr:"कार वॉश"         },
+      { key:"mahaseva", icon:"🖥️", en:"Maha e-Seva Kendra", mr:"महा e-सेवा केंद्र"},
+      { key:"printing", icon:"🖨️", en:"Printing Press",     mr:"प्रिंटिंग प्रेस" },
+      { key:"vehicle",  icon:"🚛", en:"Vehicle Transport",  mr:"वाहन वाहतूक"      },
+    ],
+  },
+  {
+    key:"leisure", icon:"🏆", color:"#d97706", soft:"#fffbeb",
+    en:"Lifestyle",         mr:"लाइफस्टाइल",
+    subs:[
+      { key:"sports",   icon:"⚽", en:"Sports",        mr:"खेळ"            },
+      { key:"jewellery",icon:"💍", en:"Jewellery",     mr:"दागिने"          },
+      { key:"toys",     icon:"🧸", en:"Toys",          mr:"खेळणी"           },
+      { key:"trophies", icon:"🏅", en:"Trophies",      mr:"ट्रॉफी"           },
+    ],
+  },
+  {
+    key:"travel", icon:"✈️", color:"#1d4ed8", soft:"#eff6ff",
+    en:"Travel & Stay",     mr:"प्रवास व हॉटेल",
+    subs:[
+      { key:"hajj",    icon:"🕌", en:"Hajj / Umrah Tours",mr:"हज / उमरा टूर"},
+      { key:"hotels",  icon:"🏨", en:"Hotels",            mr:"हॉटेल"          },
+    ],
+  },
+];
+
+/* ─── Products per sub-category ─────────────────────────────────────────── */
+const PRODUCTS = {
+  mens:    [
+    { id:1,  name_en:"Premium Kurta Set",         name_mr:"प्रीमियम कुर्ता सेट",        price:"₹899",  mrp:"₹1,499", img:"https://images.unsplash.com/photo-1620012253295-c15cc3e65df4?w=400&q=75", badge:"Trending" },
+    { id:2,  name_en:"Formal Shirt Blue",         name_mr:"फॉर्मल शर्ट ब्लू",          price:"₹649",  mrp:"₹999",   img:"https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=400&q=75", badge:null },
+    { id:3,  name_en:"Casual Jeans Slim Fit",     name_mr:"कॅज्युअल जीन्स",             price:"₹1,099",mrp:"₹1,799", img:"https://images.unsplash.com/photo-1542272604-787c3835535d?w=400&q=75", badge:"Sale" },
+    { id:4,  name_en:"Traditional Dhoti Set",     name_mr:"पारंपरिक धोती सेट",          price:"₹749",  mrp:"₹1,200", img:"https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?w=400&q=75", badge:null },
+    { id:5,  name_en:"Polo T-Shirt Pack",         name_mr:"पोलो टी-शर्ट पॅक",           price:"₹499",  mrp:"₹799",   img:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&q=75", badge:"New" },
+  ],
+  womens:  [
+    { id:6,  name_en:"Floral Saree",              name_mr:"फ्लोरल साडी",                price:"₹1,299",mrp:"₹2,100", img:"https://images.unsplash.com/photo-1610189020876-25c2d5ff0c01?w=400&q=75", badge:"Popular" },
+    { id:7,  name_en:"Embroidered Kurti",         name_mr:"भरतकाम कुर्ती",              price:"₹699",  mrp:"₹1,100", img:"https://images.unsplash.com/photo-1583338851170-8a21f92ce577?w=400&q=75", badge:null },
+    { id:8,  name_en:"Party Dress",               name_mr:"पार्टी ड्रेस",               price:"₹1,499",mrp:"₹2,500", img:"https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=400&q=75", badge:"Trending" },
+    { id:9,  name_en:"Lehenga Choli",             name_mr:"लेहेंगा चोली",               price:"₹2,199",mrp:"₹3,500", img:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=400&q=75", badge:"New" },
+    { id:10, name_en:"Casual Top",                name_mr:"कॅज्युअल टॉप",               price:"₹399",  mrp:"₹699",   img:"https://images.unsplash.com/photo-1562572159-4efd90ac7f19?w=400&q=75", badge:null },
+  ],
+  kids:    [
+    { id:11, name_en:"Kids Kurta Pyjama",         name_mr:"मुलांचा कुर्ता पायजमा",      price:"₹499",  mrp:"₹799",   img:"https://images.unsplash.com/photo-1522771930-78848d9293e8?w=400&q=75", badge:"New" },
+    { id:12, name_en:"School Uniform Set",        name_mr:"शाळेचा गणवेश",               price:"₹799",  mrp:"₹1,200", img:"https://images.unsplash.com/photo-1503944583220-79d8926ad5e2?w=400&q=75", badge:null },
+    { id:13, name_en:"Festive Frock",             name_mr:"उत्सव फ्रॉक",                price:"₹649",  mrp:"₹999",   img:"https://images.unsplash.com/photo-1467043237213-65f2da53396f?w=400&q=75", badge:"Popular" },
+  ],
+  shoes:   [
+    { id:14, name_en:"Leather Sandals",           name_mr:"लेदर सँडल",                  price:"₹899",  mrp:"₹1,500", img:"https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=400&q=75", badge:null },
+    { id:15, name_en:"Sports Running Shoes",      name_mr:"स्पोर्ट्स शूज",              price:"₹1,299",mrp:"₹2,200", img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&q=75", badge:"Trending" },
+    { id:16, name_en:"Ethnic Jutti",              name_mr:"एथनिक जुत्ती",               price:"₹699",  mrp:"₹1,100", img:"https://images.unsplash.com/photo-1515955656352-a1fa3ffcd111?w=400&q=75", badge:"Sale" },
+  ],
+  veg:     [
+    { id:17, name_en:"Fresh Tomatoes 1kg",        name_mr:"ताजे टोमॅटो 1kg",            price:"₹35",   mrp:"₹55",    img:"https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=400&q=75", badge:"Fresh" },
+    { id:18, name_en:"Spinach Bunch",             name_mr:"पालक जुडी",                  price:"₹20",   mrp:"₹30",    img:"https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=400&q=75", badge:"Organic" },
+    { id:19, name_en:"Potatoes 2kg",              name_mr:"बटाटे 2kg",                  price:"₹60",   mrp:"₹80",    img:"https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=400&q=75", badge:null },
+    { id:20, name_en:"Onion 1kg",                 name_mr:"कांदा 1kg",                  price:"₹25",   mrp:"₹40",    img:"https://images.unsplash.com/photo-1508747703725-719777637510?w=400&q=75", badge:null },
+    { id:21, name_en:"Mixed Vegetables Pack",     name_mr:"मिश्रित भाज्या पॅक",         price:"₹99",   mrp:"₹140",   img:"https://images.unsplash.com/photo-1540420773420-3366772f4999?w=400&q=75", badge:"Popular" },
+  ],
+  fruit:   [
+    { id:22, name_en:"Alphonso Mangoes 1 doz",    name_mr:"हापूस आंबा 1 डझन",           price:"₹499",  mrp:"₹700",   img:"https://images.unsplash.com/photo-1553279768-865429fa0078?w=400&q=75", badge:"Seasonal" },
+    { id:23, name_en:"Pomegranate 2pc",           name_mr:"डाळिंब 2 नग",               price:"₹89",   mrp:"₹120",   img:"https://images.unsplash.com/photo-1606914501449-5a96b6ce24ca?w=400&q=75", badge:null },
+    { id:24, name_en:"Banana Dozen",              name_mr:"केळी डझन",                  price:"₹45",   mrp:"₹65",    img:"https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=400&q=75", badge:"Fresh" },
+    { id:25, name_en:"Apple Pack 6pc",            name_mr:"सफरचंद 6 नग",               price:"₹149",  mrp:"₹220",   img:"https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=400&q=75", badge:null },
+  ],
+  fmcg:    [
+    { id:26, name_en:"Sunflower Oil 1L",          name_mr:"सूर्यफूल तेल 1L",            price:"₹140",  mrp:"₹175",   img:"https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=400&q=75", badge:null },
+    { id:27, name_en:"Detergent Powder 1kg",      name_mr:"डिटर्जंट पावडर 1kg",        price:"₹89",   mrp:"₹120",   img:"https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?w=400&q=75", badge:"Popular" },
+    { id:28, name_en:"Basmati Rice 5kg",          name_mr:"बासमती तांदूळ 5kg",          price:"₹499",  mrp:"₹650",   img:"https://images.unsplash.com/photo-1536304993881-ff86e0c9ef04?w=400&q=75", badge:null },
+    { id:29, name_en:"Wheat Flour 10kg",          name_mr:"गहू पीठ 10kg",               price:"₹399",  mrp:"₹480",   img:"https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=400&q=75", badge:"Sale" },
+  ],
+  baby:    [
+    { id:30, name_en:"Huggies Diapers M (40pc)",  name_mr:"Huggies डायपर M (40 नग)",   price:"₹699",  mrp:"₹999",   img:"https://images.unsplash.com/photo-1555252333-9f8e92e65df9?w=400&q=75", badge:"Popular" },
+    { id:31, name_en:"Pampers Premium Care",       name_mr:"Pampers प्रीमियम केअर",      price:"₹799",  mrp:"₹1,100", img:"https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=400&q=75", badge:null },
+    { id:32, name_en:"Sanitary Pads (10pc)",      name_mr:"सॅनिटरी पॅड (10 नग)",       price:"₹69",   mrp:"₹99",    img:"https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&q=75", badge:null },
+  ],
+  perfume: [
+    { id:33, name_en:"Rose Attar 10ml",           name_mr:"गुलाब अत्तर 10ml",           price:"₹299",  mrp:"₹499",   img:"https://images.unsplash.com/photo-1541643600914-78b084683702?w=400&q=75", badge:"Popular" },
+    { id:34, name_en:"Oud Perfume 50ml",          name_mr:"ऊद परफ्यूम 50ml",            price:"₹899",  mrp:"₹1,500", img:"https://images.unsplash.com/photo-1587017539504-67cfbddac569?w=400&q=75", badge:"Premium" },
+    { id:35, name_en:"Jasmine Attar 10ml",        name_mr:"मोगरा अत्तर 10ml",           price:"₹249",  mrp:"₹399",   img:"https://images.unsplash.com/photo-1616604426203-3af3fc8c9918?w=400&q=75", badge:null },
+    { id:36, name_en:"Musk Perfume 100ml",        name_mr:"मस्क परफ्यूम 100ml",         price:"₹1,199",mrp:"₹1,799", img:"https://images.unsplash.com/photo-1594035910387-fea47794261f?w=400&q=75", badge:"Trending" },
+  ],
+  medicine:[
+    { id:37, name_en:"First Aid Kit",             name_mr:"प्रथमोपचार किट",             price:"₹299",  mrp:"₹450",   img:"https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?w=400&q=75", badge:null },
+    { id:38, name_en:"Vitamin C Tablets (60pc)",  name_mr:"व्हिटॅमिन C (60 गोळ्या)",   price:"₹199",  mrp:"₹299",   img:"https://images.unsplash.com/photo-1550572017-edd951b55104?w=400&q=75", badge:"Popular" },
+    { id:39, name_en:"Thermometer Digital",       name_mr:"डिजिटल थर्मामीटर",           price:"₹249",  mrp:"₹399",   img:"https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&q=75", badge:null },
+  ],
+  parlour: [
+    { id:40, name_en:"Facial Kit",                name_mr:"फेशियल किट",                 price:"₹499",  mrp:"₹799",   img:"https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=400&q=75", badge:"Popular" },
+    { id:41, name_en:"Hair Color Kit",            name_mr:"केस रंग किट",                price:"₹349",  mrp:"₹550",   img:"https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=400&q=75", badge:null },
+    { id:42, name_en:"Mehendi Cone",              name_mr:"मेहेंदी कोन",                price:"₹99",   mrp:"₹150",   img:"https://images.unsplash.com/photo-1557825835-70d97c4aa567?w=400&q=75", badge:"Trending" },
+  ],
+  laundry: [
+    { id:43, name_en:"Wash & Fold (5kg)",         name_mr:"वॉश & फोल्ड (5kg)",          price:"₹299",  mrp:"₹450",   img:"https://images.unsplash.com/photo-1582735689369-4fe89db7114c?w=400&q=75", badge:"Service" },
+    { id:44, name_en:"Dry Cleaning (3 pcs)",      name_mr:"ड्राय क्लीनिंग (3 कपडे)",   price:"₹399",  mrp:"₹600",   img:"https://images.unsplash.com/photo-1517677208171-0bc6725a3e60?w=400&q=75", badge:null },
+  ],
+  carwash: [
+    { id:45, name_en:"Basic Car Wash",            name_mr:"बेसिक कार वॉश",              price:"₹199",  mrp:"₹299",   img:"https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?w=400&q=75", badge:"Service" },
+    { id:46, name_en:"Full Interior Cleaning",    name_mr:"फुल इंटेरिअर क्लीनिंग",     price:"₹499",  mrp:"₹750",   img:"https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=75", badge:"Popular" },
+  ],
+  sports:  [
+    { id:47, name_en:"Cricket Bat + Ball",        name_mr:"क्रिकेट बॅट + बॉल",          price:"₹899",  mrp:"₹1,399", img:"https://images.unsplash.com/photo-1593341646782-e0b495cff86d?w=400&q=75", badge:null },
+    { id:48, name_en:"Football Size 5",           name_mr:"फुटबॉल साइझ 5",              price:"₹699",  mrp:"₹999",   img:"https://images.unsplash.com/photo-1575361204480-aadea25e6e68?w=400&q=75", badge:"Popular" },
+    { id:49, name_en:"Carrom Board",              name_mr:"कॅरम बोर्ड",                 price:"₹1,299",mrp:"₹1,999", img:"https://images.unsplash.com/photo-1627897591736-a0b37e062e77?w=400&q=75", badge:null },
+  ],
+  jewellery:[
+    { id:50, name_en:"Gold Plated Necklace",      name_mr:"गोल्ड प्लेटेड नेकलेस",      price:"₹999",  mrp:"₹1,599", img:"https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=400&q=75", badge:"Popular" },
+    { id:51, name_en:"Silver Bracelet",           name_mr:"चांदीचे ब्रेसलेट",           price:"₹699",  mrp:"₹1,100", img:"https://images.unsplash.com/photo-1573408301185-9519f94816b5?w=400&q=75", badge:"New" },
+    { id:52, name_en:"Earring Set",               name_mr:"इयरिंग सेट",                 price:"₹299",  mrp:"₹499",   img:"https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=400&q=75", badge:"Trending" },
+  ],
+  toys:    [
+    { id:53, name_en:"Educational Building Blocks",name_mr:"एज्युकेशनल ब्लॉक्स",       price:"₹499",  mrp:"₹799",   img:"https://images.unsplash.com/photo-1587654780291-39c9404d746b?w=400&q=75", badge:"Popular" },
+    { id:54, name_en:"Remote Control Car",         name_mr:"रिमोट कंट्रोल कार",         price:"₹999",  mrp:"₹1,599", img:"https://images.unsplash.com/photo-1536501022668-bfc7d1706eae?w=400&q=75", badge:"New" },
+    { id:55, name_en:"Soft Doll",                  name_mr:"सॉफ्ट डॉल",                 price:"₹349",  mrp:"₹549",   img:"https://images.unsplash.com/photo-1558060370-d644479cb6f7?w=400&q=75", badge:null },
+  ],
+  trophies:[
+    { id:56, name_en:"Gold Trophy 30cm",           name_mr:"गोल्ड ट्रॉफी 30cm",         price:"₹399",  mrp:"₹650",   img:"https://images.unsplash.com/photo-1567427018141-0584cfcbf1b8?w=400&q=75", badge:null },
+    { id:57, name_en:"Crystal Shield Award",       name_mr:"क्रिस्टल शील्ड अवॉर्ड",    price:"₹899",  mrp:"₹1,399", img:"https://images.unsplash.com/photo-1520342868574-5fa3804e551c?w=400&q=75", badge:"Premium" },
+  ],
+  hajj:    [
+    { id:58, name_en:"Hajj Package 30 Days",       name_mr:"हज पॅकेज 30 दिवस",          price:"₹2,80,000",mrp:"₹3,20,000",img:"https://images.unsplash.com/photo-1565351577-aebc217gy123?w=400&q=75", badge:"Limited" },
+    { id:59, name_en:"Umrah Package 15 Days",      name_mr:"उमरा पॅकेज 15 दिवस",        price:"₹85,000",mrp:"₹1,10,000",img:"https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?w=400&q=75", badge:"Popular" },
+  ],
+  hotels:  [
+    { id:60, name_en:"Budget Room (1 Night)",      name_mr:"बजेट रूम (1 रात)",           price:"₹999",  mrp:"₹1,499", img:"https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=400&q=75", badge:null },
+    { id:61, name_en:"Deluxe AC Room",             name_mr:"डिलक्स AC रूम",              price:"₹1,799",mrp:"₹2,499", img:"https://images.unsplash.com/photo-1566073771259-6a8506099945?w=400&q=75", badge:"Popular" },
+  ],
+  mahaseva:[
+    { id:62, name_en:"Aadhaar Update",             name_mr:"आधार अपडेट",                 price:"₹49",   mrp:"₹99",    img:"https://images.unsplash.com/photo-1573164713988-8665fc963095?w=400&q=75", badge:"Service" },
+    { id:63, name_en:"PAN Card",                   name_mr:"पॅन कार्ड",                  price:"₹149",  mrp:"₹250",   img:"https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=400&q=75", badge:null },
+    { id:64, name_en:"Birth / Death Certificate",  name_mr:"जन्म / मृत्यू प्रमाणपत्र",   price:"₹99",   mrp:"₹200",   img:"https://images.unsplash.com/photo-1568667256549-094345857637?w=400&q=75", badge:"Service" },
+  ],
+  printing:[
+    { id:65, name_en:"Business Card 500pc",        name_mr:"बिजनेस कार्ड 500 नग",       price:"₹299",  mrp:"₹500",   img:"https://images.unsplash.com/photo-1574068468668-a05a11f871da?w=400&q=75", badge:null },
+    { id:66, name_en:"Banner Flex 3×5 ft",         name_mr:"बॅनर फ्लेक्स 3×5 फूट",     price:"₹499",  mrp:"₹750",   img:"https://images.unsplash.com/photo-1537457347-9e0028abb18e?w=400&q=75", badge:"Popular" },
+    { id:67, name_en:"Invitation Card (100pc)",    name_mr:"आमंत्रण कार्ड (100 नग)",    price:"₹699",  mrp:"₹999",   img:"https://images.unsplash.com/photo-1512546148165-e50d714a565a?w=400&q=75", badge:null },
+  ],
+  vehicle: [
+    { id:68, name_en:"Tempo (Goods 1 Ton)",        name_mr:"टेम्पो (माल 1 टन)",          price:"₹1,999",mrp:"₹2,999", img:"https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=400&q=75", badge:"Service" },
+    { id:69, name_en:"Truck Transport 5 Ton",      name_mr:"ट्रक वाहतूक 5 टन",          price:"₹5,999",mrp:"₹8,500", img:"https://images.unsplash.com/photo-1519003722824-194d4455a60c?w=400&q=75", badge:null },
+  ],
+};
+
+/* ─── Badge color ────────────────────────────────────────────────────────── */
+const BADGE_COLOR = {
+  Trending:"#db2777", Sale:"#dc2626", New:"#1d4ed8", Popular:"#7c3aed",
+  Organic:"#16a34a", Fresh:"#0891b2", Seasonal:"#d97706",
+  Premium:"#92400e", Service:"#0891b2", Limited:"#dc2626",
+};
+
+/* ─── Helpers ────────────────────────────────────────────────────────────── */
+function FadeIn({ children, delay=0, style={} }) {
+  const ref = useRef(null);
   const [v, setV] = useState(false);
   useEffect(() => {
-    const ob = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setV(true); ob.disconnect(); }}, { threshold: 0.1 });
+    const ob = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setV(true); ob.disconnect(); }}, { threshold:0.06 });
     if (ref.current) ob.observe(ref.current);
     return () => ob.disconnect();
   }, []);
-  const anim = dir === "right" ? "slideRight" : dir === "scale" ? "scaleIn" : "fadeUp";
   return (
-    <div ref={ref} style={{ animation: v ? `${anim} .55s cubic-bezier(.34,1.56,.64,1) ${delay}s both` : "none", opacity: v ? 1 : 0, ...style }}>
+    <div ref={ref} style={{ animation:v?`fadeUp .5s cubic-bezier(.34,1.4,.64,1) ${delay}s both`:"none", opacity:v?1:0, ...style }}>
       {children}
     </div>
   );
 }
 
-// ─── Ticker Tape ──────────────────────────────────────────────────────────────
+const Tricolor = ({ h=4 }) => (
+  <div style={{ display:"flex", height:h }}>
+    {[T.saffron,"#fff",T.green].map((c,i)=><div key={i} style={{ flex:1, background:c }}/>)}
+  </div>
+);
+
+/* ─── Ticker ─────────────────────────────────────────────────────────────── */
 function Ticker({ lang }) {
   const items = [
-    { mr: "🚀 तेज डिलीवरी",        en: "🚀 Fast Delivery" },
-    { mr: "✅ विश्वसनीय सेवा",      en: "✅ Trusted Service" },
-    { mr: "💰 कमी खर्चात",         en: "💰 Low Cost" },
-    { mr: "📦 500+ जुड़ी दुकानें",  en: "📦 500+ Partner Shops" },
-    { mr: "🛵 लोकल डिलीवरी",       en: "🛵 Local Delivery" },
-    { mr: "🏆 10,000+ डिलीवरी/माह", en: "🏆 10K+ Monthly Deliveries" },
-    { mr: "🌿 FMCG उत्पाद",        en: "🌿 FMCG Products" },
-    { mr: "👩 महिला उद्यमी प्रशिक्षण", en: "👩 Women Entrepreneur Training" },
+    { en:"🚀 Fast Delivery",          mr:"🚀 तेज डिलीवरी" },
+    { en:"✅ Trusted Service",        mr:"✅ विश्वसनीय सेवा" },
+    { en:"💰 Best Prices",            mr:"💰 सर्वोत्तम किंमत" },
+    { en:"🏪 500+ Partner Shops",     mr:"🏪 500+ भागीदार दुकाने" },
+    { en:"🛵 Local Delivery Karad",   mr:"🛵 कराड लोकल डिलीवरी" },
+    { en:"👩 Women Entrepreneur",     mr:"👩 महिला उद्योजक" },
+    { en:"🌿 Fresh FMCG Daily",       mr:"🌿 ताजे FMCG दररोज" },
+    { en:"🏆 10,000+ Deliveries/mo",  mr:"🏆 10,000+ डिलीवरी/महिना" },
   ];
-  const doubled = [...items, ...items];
+  const d = [...items,...items];
   return (
-    <div style={{ background: T.green, padding: "8px 0", overflow: "hidden", borderBottom: `3px solid ${T.saffron}` }}>
-      <div className="ticker-track">
-        {doubled.map((item, i) => (
-          <span key={i} style={{ color: "#fff", fontWeight: 600, fontSize: ".82rem", flexShrink: 0 }}>
-            {lang === "mr" ? item.mr : item.en}
-            <span style={{ color: "rgba(255,255,255,.4)", marginLeft: 20 }}>|</span>
+    <div style={{ background:T.green, padding:"7px 0", overflow:"hidden", borderBottom:`3px solid ${T.saffron}` }}>
+      <div className="ticker" style={{ display:"flex", gap:40, whiteSpace:"nowrap", animation:"marqueeL 20s linear infinite" }}>
+        {d.map((item,i)=>(
+          <span key={i} style={{ color:"#fff", fontWeight:600, fontSize:".8rem", flexShrink:0 }}>
+            {lang==="mr"?item.mr:item.en}
+            <span style={{ color:"rgba(255,255,255,.35)", marginLeft:20 }}>|</span>
           </span>
         ))}
       </div>
@@ -188,669 +313,573 @@ function Ticker({ lang }) {
   );
 }
 
-// ─── Tricolor stripe ──────────────────────────────────────────────────────────
-const Tricolor = ({ height = 4 }) => (
-  <div style={{ display: "flex", height }}>
-    {["#e87722","#ffffff","#1a7a3c"].map((c,i) => <div key={i} style={{ flex:1, background:c }}/>)}
-  </div>
-);
+/* ─── Product Card ───────────────────────────────────────────────────────── */
+function ProdCard({ p, lang, catColor }) {
+  const [wish, setWish] = useState(false);
+  const disc = p.mrp ? Math.round((1 - parseInt(p.price.replace(/[^0-9]/g,"")) / parseInt(p.mrp.replace(/[^0-9]/g,""))) * 100) : 0;
+  return (
+    <div className="prod-card" style={{
+      background:T.card,
+      borderRadius:14,
+      border:`1.5px solid ${T.border}`,
+      boxShadow:"0 2px 10px rgba(13,34,54,0.07)",
+      overflow:"hidden",
+      flexShrink:0,
+      width:170,
+      position:"relative",
+      fontFamily:T.font,
+    }}>
+      {/* image */}
+      <div style={{ position:"relative", height:170, overflow:"hidden", background:"#f1f5f9" }}>
+        <img className="prod-img" src={p.img} alt={lang==="mr"?p.name_mr:p.name_en}
+          onError={e => { e.currentTarget.src = `https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=400&q=75`; }}
+        />
+        {/* badge */}
+        {p.badge && (
+          <div style={{
+            position:"absolute", top:8, left:8,
+            background:BADGE_COLOR[p.badge]||T.navy,
+            color:"#fff", fontSize:9, fontWeight:700,
+            padding:"3px 8px", borderRadius:20, letterSpacing:.3,
+          }}>{p.badge}</div>
+        )}
+        {/* discount */}
+        {disc > 0 && (
+          <div style={{
+            position:"absolute", top:8, right:8,
+            background:"#fff",
+            color:T.red, fontSize:9, fontWeight:800,
+            padding:"3px 7px", borderRadius:20,
+            boxShadow:"0 2px 6px rgba(0,0,0,.1)",
+          }}>{disc}% OFF</div>
+        )}
+        {/* wishlist */}
+        <button onClick={()=>setWish(w=>!w)} style={{
+          position:"absolute", bottom:8, right:8,
+          width:28, height:28, borderRadius:"50%",
+          background:"rgba(255,255,255,.92)",
+          border:`1.5px solid ${wish?"#ef4444":T.border}`,
+          display:"flex", alignItems:"center", justifyContent:"center",
+          cursor:"pointer", fontSize:13,
+          transition:"transform .18s",
+          boxShadow:"0 2px 6px rgba(0,0,0,.1)",
+        }}
+          onMouseEnter={e=>e.currentTarget.style.transform="scale(1.2)"}
+          onMouseLeave={e=>e.currentTarget.style.transform="scale(1)"}
+        >{wish?"❤️":"🤍"}</button>
+      </div>
 
-// ─── Main Component ───────────────────────────────────────────────────────────
+      {/* body */}
+      <div style={{ padding:"10px 11px 12px" }}>
+        <div style={{ fontWeight:600, fontSize:12, color:T.navy, lineHeight:1.35, marginBottom:5, overflow:"hidden", display:"-webkit-box", WebkitLineClamp:2, WebkitBoxOrient:"vertical" }}>
+          {lang==="mr"?p.name_mr:p.name_en}
+        </div>
+        {/* price */}
+        <div style={{ display:"flex", alignItems:"baseline", gap:5, marginBottom:9 }}>
+          <span style={{ fontWeight:800, fontSize:14, color:T.navy }}>{p.price}</span>
+          {p.mrp && <span style={{ fontSize:11, color:T.muted, textDecoration:"line-through" }}>{p.mrp}</span>}
+        </div>
+        {/* CTA oval */}
+        <button className="oval" style={{
+          width:"100%", textAlign:"center",
+          background:`linear-gradient(135deg,${catColor},${catColor}bb)`,
+          color:"#fff", borderRadius:20, padding:"7px 10px",
+          fontSize:11, fontWeight:700,
+          boxShadow:`0 3px 10px ${catColor}44`,
+        }}
+          onMouseEnter={e=>{ e.currentTarget.style.boxShadow=`0 5px 16px ${catColor}66`; }}
+          onMouseLeave={e=>{ e.currentTarget.style.boxShadow=`0 3px 10px ${catColor}44`; }}
+        >
+          {lang==="mr"?"कार्टमध्ये":"Add to Cart"} 🛒
+        </button>
+      </div>
+    </div>
+  );
+}
+
+/* ─── Product Carousel Row ───────────────────────────────────────────────── */
+function CarouselRow({ subKey, lang, catColor }) {
+  const products = PRODUCTS[subKey] || [];
+  const ref = useRef(null);
+  const scroll = dir => {
+    if (ref.current) ref.current.scrollBy({ left:dir*190, behavior:"smooth" });
+  };
+  if (!products.length) return null;
+  return (
+    <div style={{ position:"relative" }}>
+      <div ref={ref} className="carousel" style={{ display:"flex", gap:12, padding:"4px 2px 12px", overflowX:"auto" }}>
+        {products.map((p,i)=><ProdCard key={p.id} p={p} lang={lang} catColor={catColor}/>)}
+      </div>
+      {/* scroll arrows */}
+      {products.length > 3 && (
+        <>
+          <button onClick={()=>scroll(-1)} className="oval" style={{
+            position:"absolute", left:-14, top:"40%", transform:"translateY(-50%)",
+            width:30, height:30, borderRadius:"50%",
+            background:"#fff", border:`1.5px solid ${T.border}`,
+            display:"flex", alignItems:"center", justifyContent:"center",
+            fontSize:14, boxShadow:"0 2px 10px rgba(0,0,0,.1)",
+          }}>‹</button>
+          <button onClick={()=>scroll(1)} className="oval" style={{
+            position:"absolute", right:-14, top:"40%", transform:"translateY(-50%)",
+            width:30, height:30, borderRadius:"50%",
+            background:"#fff", border:`1.5px solid ${T.border}`,
+            display:"flex", alignItems:"center", justifyContent:"center",
+            fontSize:14, boxShadow:"0 2px 10px rgba(0,0,0,.1)",
+          }}>›</button>
+        </>
+      )}
+    </div>
+  );
+}
+
+/* ─── Category Section ───────────────────────────────────────────────────── */
+function CatSection({ cat, lang }) {
+  const [activeSub, setActiveSub] = useState(cat.subs[0].key);
+  const sub = cat.subs.find(s=>s.key===activeSub)||cat.subs[0];
+  return (
+    <FadeIn>
+      <div style={{
+        background:T.card,
+        borderRadius:18,
+        border:`1.5px solid ${T.border}`,
+        boxShadow:"0 3px 16px rgba(13,34,54,0.06)",
+        overflow:"hidden",
+        marginBottom:20,
+      }}>
+        {/* section header */}
+        <div style={{
+          background:`linear-gradient(135deg,${T.navy} 0%,${T.navyMd} 100%)`,
+          padding:"14px 20px",
+          display:"flex", alignItems:"center", justifyContent:"space-between",
+        }}>
+          <div style={{ display:"flex", alignItems:"center", gap:12 }}>
+            <div style={{
+              width:40, height:40, borderRadius:10,
+              background:`${cat.color}25`, border:`2px solid ${cat.color}55`,
+              display:"flex", alignItems:"center", justifyContent:"center",
+              fontSize:22,
+            }}>{cat.icon}</div>
+            <div>
+              <div style={{ color:"#fff", fontWeight:800, fontSize:17, letterSpacing:.5 }}>
+                {lang==="mr"?cat.mr:cat.en}
+              </div>
+              <div style={{ color:"rgba(255,255,255,.5)", fontSize:11, marginTop:1 }}>
+                KM Mart · {cat.subs.length} {lang==="mr"?"श्रेणी":"categories"}
+              </div>
+            </div>
+          </div>
+          <button className="oval" style={{
+            background:"transparent", color:"#fff",
+            border:"1.5px solid rgba(255,255,255,.3)",
+            borderRadius:20, padding:"6px 14px",
+            fontSize:11, fontWeight:600,
+          }}
+            onMouseEnter={e=>{ e.currentTarget.style.background="rgba(255,255,255,.12)"; }}
+            onMouseLeave={e=>{ e.currentTarget.style.background="transparent"; }}
+          >
+            {lang==="mr"?"सर्व पाहा →":"View All →"}
+          </button>
+        </div>
+
+        {/* sub-category tab bar */}
+        <div className="catbar" style={{
+          display:"flex", gap:8, padding:"12px 16px 8px",
+          overflowX:"auto", borderBottom:`1px solid ${T.border}`,
+          background:cat.soft,
+        }}>
+          {cat.subs.map(s=>{
+            const active = s.key===activeSub;
+            return (
+              <button key={s.key}
+                className={`cat-tab oval${active?" active-tab":""}`}
+                onClick={()=>setActiveSub(s.key)}
+                style={{
+                  display:"inline-flex", alignItems:"center", gap:6, flexShrink:0,
+                  padding:"8px 16px",
+                  background: active ? cat.color : T.card,
+                  color: active ? "#fff" : T.navy,
+                  border:`1.5px solid ${active?cat.color:T.border}`,
+                  borderRadius:24, fontSize:12, fontWeight:active?700:500,
+                  boxShadow:active?`0 4px 14px ${cat.color}44`:"0 1px 4px rgba(0,0,0,.05)",
+                }}
+              >
+                <span style={{ fontSize:14 }}>{s.icon}</span>
+                {lang==="mr"?s.mr:s.en}
+                {(PRODUCTS[s.key]||[]).length > 0 && (
+                  <span style={{
+                    background:active?"rgba(255,255,255,.25)":T.border,
+                    color:active?"#fff":T.muted,
+                    borderRadius:20, padding:"1px 6px", fontSize:9, fontWeight:700,
+                  }}>{(PRODUCTS[s.key]||[]).length}</span>
+                )}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* carousel */}
+        <div style={{ padding:"14px 20px 16px", position:"relative" }}>
+          {(PRODUCTS[activeSub]||[]).length === 0 ? (
+            <div style={{
+              textAlign:"center", padding:"36px 20px",
+              background:cat.soft, borderRadius:12,
+              border:`1.5px dashed ${cat.color}44`,
+            }}>
+              <div style={{ fontSize:36, marginBottom:8 }}>{sub.icon}</div>
+              <div style={{ fontWeight:600, color:cat.color, fontSize:13 }}>
+                {lang==="mr"?"लवकरच येईल!":"Coming Soon!"}
+              </div>
+            </div>
+          ) : (
+            <CarouselRow subKey={activeSub} lang={lang} catColor={cat.color}/>
+          )}
+        </div>
+      </div>
+    </FadeIn>
+  );
+}
+
+/* ─── Hero Banner ────────────────────────────────────────────────────────── */
+function HeroBanner({ lang }) {
+  const [slide, setSlide] = useState(0);
+  const slides = [
+    { bg:"linear-gradient(135deg,#0d2236 0%,#1a3a52 100%)", emoji:"🛒",
+      head_en:"KM Mart — Your Local Market Online", head_mr:"KM Mart — आपला लोकल मार्केट ऑनलाइन",
+      sub_en:"Fashion · Grocery · Beauty · Services · Travel", sub_mr:"फॅशन · किराणा · सौंदर्य · सेवा · प्रवास",
+      cta_en:"Shop Now →", cta_mr:"खरेदी करा →", color:T.saffron },
+    { bg:"linear-gradient(135deg,#145a2c 0%,#1a7a3c 100%)", emoji:"🌾",
+      head_en:"Fresh Vegetables & Fruits Daily", head_mr:"दररोज ताज्या भाज्या व फळे",
+      sub_en:"Direct from farms to your doorstep", sub_mr:"शेतातून थेट तुमच्या दारापर्यंत",
+      cta_en:"Order Fresh →", cta_mr:"ताजे मागवा →", color:"#fff" },
+    { bg:"linear-gradient(135deg,#7c3aed 0%,#9333ea 100%)", emoji:"💄",
+      head_en:"Beauty & Fashion Festival", head_mr:"सौंदर्य व फॅशन उत्सव",
+      sub_en:"Up to 60% off on top brands", sub_mr:"टॉप ब्रँड्सवर 60% पर्यंत सूट",
+      cta_en:"Explore →", cta_mr:"पाहा →", color:"#fbbf24" },
+  ];
+  useEffect(()=>{ const t=setInterval(()=>setSlide(s=>(s+1)%slides.length),4500); return()=>clearInterval(t); },[]);
+  const s = slides[slide];
+  return (
+    <div style={{ background:s.bg, borderRadius:0, padding:"36px 20px 32px", position:"relative", overflow:"hidden", transition:"background .6s ease" }}>
+      <div style={{ position:"absolute",top:-80,right:-60,width:300,height:300,borderRadius:"50%",background:"rgba(255,255,255,.06)",pointerEvents:"none" }}/>
+      <div style={{ position:"absolute",bottom:-60,left:-60,width:200,height:200,borderRadius:"50%",background:"rgba(255,255,255,.04)",pointerEvents:"none" }}/>
+      <div style={{ maxWidth:1180, margin:"0 auto", position:"relative", zIndex:1, display:"flex", alignItems:"center", justifyContent:"space-between", gap:20 }}>
+        <div style={{ flex:1 }}>
+          <div style={{ display:"inline-flex", alignItems:"center", gap:7, background:"rgba(255,255,255,.12)", borderRadius:20, padding:"4px 13px", border:"1px solid rgba(255,255,255,.2)", marginBottom:14, backdropFilter:"blur(6px)" }}>
+            <span style={{ fontSize:13 }}>🛍️</span>
+            <span style={{ color:"rgba(255,255,255,.85)", fontSize:11, fontWeight:600 }}>
+              {lang==="mr"?"खुशहाल मुशायरा · महाराष्ट्र":"Khushal Mushayra · Maharashtra"}
+            </span>
+          </div>
+          <h1 style={{ margin:"0 0 8px", fontSize:"clamp(1.4rem,4vw,2.4rem)", fontWeight:900, color:"#fff", lineHeight:1.15 }}>
+            {lang==="mr"?s.head_mr:s.head_en}
+          </h1>
+          <p style={{ color:"rgba(255,255,255,.7)", fontSize:"clamp(.8rem,1.8vw,.95rem)", margin:"0 0 22px" }}>
+            {lang==="mr"?s.sub_mr:s.sub_en}
+          </p>
+          <div style={{ display:"flex", gap:10, flexWrap:"wrap" }}>
+            <button className="oval" style={{
+              background:s.color, color:s.color==="#fff"?T.navy:"#fff",
+              borderRadius:24, padding:"11px 22px",
+              fontSize:14, fontWeight:800,
+              boxShadow:`0 4px 18px rgba(0,0,0,.2)`,
+              animation:"pulseSaf 2.5s infinite",
+            }}>
+              {lang==="mr"?s.cta_mr:s.cta_en}
+            </button>
+            <button className="oval" style={{
+              background:"rgba(255,255,255,.12)", color:"#fff",
+              border:"1.5px solid rgba(255,255,255,.3)",
+              borderRadius:24, padding:"11px 22px",
+              fontSize:13, fontWeight:600, backdropFilter:"blur(6px)",
+            }}
+              onMouseEnter={e=>e.currentTarget.style.background="rgba(255,255,255,.22)"}
+              onMouseLeave={e=>e.currentTarget.style.background="rgba(255,255,255,.12)"}
+            >
+              {lang==="mr"?"अधिक जाणून घ्या":"Learn More"}
+            </button>
+          </div>
+        </div>
+        <div style={{ fontSize:"clamp(4rem,10vw,7rem)", animation:"float 3s ease-in-out infinite", flexShrink:0 }} className="hide-mobile">
+          {s.emoji}
+        </div>
+      </div>
+      {/* slide dots */}
+      <div style={{ display:"flex", gap:7, justifyContent:"center", marginTop:20, position:"relative", zIndex:1 }}>
+        {slides.map((_,i)=>(
+          <button key={i} onClick={()=>setSlide(i)} style={{
+            width:i===slide?22:7, height:7,
+            borderRadius:4, border:"none",
+            background:i===slide?"#fff":"rgba(255,255,255,.35)",
+            cursor:"pointer", transition:"all .25s", padding:0,
+          }}/>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ─── Main Category Grid (top nav) ──────────────────────────────────────── */
+function MainCatGrid({ lang, onSelect }) {
+  return (
+    <div style={{ background:"#fff", borderBottom:`1px solid ${T.border}`, padding:"16px 0" }}>
+      <div style={{ maxWidth:1180, margin:"0 auto", padding:"0 16px" }}>
+        <div className="main-cats" style={{ display:"grid", gridTemplateColumns:"repeat(6,1fr)", gap:12 }}>
+          {MAIN_CATS.map((cat,i)=>(
+            <FadeIn key={cat.key} delay={i*.05}>
+              <button onClick={()=>onSelect(cat.key)} className="cat-tab oval" style={{
+                display:"flex", flexDirection:"column", alignItems:"center", gap:6,
+                width:"100%", padding:"12px 8px",
+                background:cat.soft,
+                border:`1.5px solid ${cat.color}22`,
+                borderRadius:14,
+                boxShadow:"0 2px 8px rgba(0,0,0,.04)",
+              }}>
+                <div style={{
+                  width:46, height:46, borderRadius:"50%",
+                  background:`${cat.color}18`, border:`2px solid ${cat.color}30`,
+                  display:"flex", alignItems:"center", justifyContent:"center", fontSize:24,
+                }}>{cat.icon}</div>
+                <div style={{ fontWeight:700, fontSize:11, color:T.navy, textAlign:"center", lineHeight:1.3 }}>
+                  {lang==="mr"?cat.mr:cat.en}
+                </div>
+                <div style={{
+                  background:cat.color, color:"#fff",
+                  borderRadius:20, padding:"2px 8px", fontSize:9, fontWeight:700,
+                }}>
+                  {cat.subs.length} {lang==="mr"?"श्रेणी":"cats"}
+                </div>
+              </button>
+            </FadeIn>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ─── Stats Bar ──────────────────────────────────────────────────────────── */
+function StatsBar({ lang }) {
+  const stats = [
+    { icon:"🏪", val:"500+", en:"Partner Shops",    mr:"भागीदार दुकाने",  color:T.saffron },
+    { icon:"📦", val:"10K+", en:"Monthly Deliveries",mr:"मासिक डिलीवरी", color:T.green   },
+    { icon:"👥", val:"100+", en:"Delivery Partners", mr:"डिलीवरी पार्टनर",color:T.blue    },
+    { icon:"🌿", val:"200+", en:"FMCG Products",     mr:"FMCG उत्पाद",    color:T.purple  },
+  ];
+  return (
+    <div style={{ background:"#fff", borderTop:`1px solid ${T.border}`, borderBottom:`1px solid ${T.border}`, padding:"16px 0" }}>
+      <div style={{ maxWidth:1180, margin:"0 auto", padding:"0 16px" }}>
+        <div className="stats-row" style={{ display:"grid", gridTemplateColumns:"repeat(4,1fr)", gap:12 }}>
+          {stats.map((s,i)=>(
+            <FadeIn key={i} delay={i*.06}>
+              <div style={{
+                display:"flex", alignItems:"center", gap:12,
+                background:`${s.color}09`, border:`1.5px solid ${s.color}22`,
+                borderRadius:14, padding:"14px 16px",
+                boxShadow:"0 2px 8px rgba(0,0,0,.04)",
+                transition:"transform .2s",
+              }}
+                onMouseEnter={e=>e.currentTarget.style.transform="translateY(-2px)"}
+                onMouseLeave={e=>e.currentTarget.style.transform="translateY(0)"}
+              >
+                <div style={{ fontSize:28 }}>{s.icon}</div>
+                <div>
+                  <div style={{ fontWeight:900, fontSize:20, color:s.color, lineHeight:1 }}>{s.val}</div>
+                  <div style={{ fontSize:11, color:T.muted, marginTop:2 }}>{lang==="mr"?s.mr:s.en}</div>
+                </div>
+              </div>
+            </FadeIn>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ─── Promo Banner Strip ─────────────────────────────────────────────────── */
+function PromoBanners({ lang }) {
+  const banners = [
+    { icon:"🎉", bg:`linear-gradient(135deg,${T.saffron},${T.amber})`,
+      en:"First Order — FREE Delivery!", mr:"पहिली ऑर्डर — मोफत डिलीवरी!",
+      sub_en:"Use code: KMFIRST", sub_mr:"कोड वापरा: KMFIRST" },
+    { icon:"👩‍💼", bg:`linear-gradient(135deg,${T.purple},#9333ea)`,
+      en:"Women Entrepreneur Training", mr:"महिला उद्योजक प्रशिक्षण",
+      sub_en:"Register for free workshop", sub_mr:"मोफत वर्कशॉपसाठी नोंदणी करा" },
+    { icon:"🏪", bg:`linear-gradient(135deg,${T.navy},${T.navyMd})`,
+      en:"Partner Your Shop with KM Mart", mr:"KM Mart सोबत दुकान जोडा",
+      sub_en:"Reach 10,000+ customers", sub_mr:"10,000+ ग्राहकांपर्यंत पोहोचा" },
+  ];
+  return (
+    <div style={{ display:"grid", gridTemplateColumns:"repeat(3,1fr)", gap:12 }}>
+      {banners.map((b,i)=>(
+        <FadeIn key={i} delay={i*.07}>
+          <div style={{
+            background:b.bg, borderRadius:14, padding:"16px 18px",
+            display:"flex", alignItems:"center", gap:12, cursor:"pointer",
+            transition:"transform .2s, box-shadow .2s",
+          }}
+            onMouseEnter={e=>{ e.currentTarget.style.transform="translateY(-3px)"; e.currentTarget.style.boxShadow="0 10px 30px rgba(0,0,0,.2)"; }}
+            onMouseLeave={e=>{ e.currentTarget.style.transform="translateY(0)"; e.currentTarget.style.boxShadow="none"; }}
+          >
+            <div style={{ fontSize:32, flexShrink:0 }}>{b.icon}</div>
+            <div>
+              <div style={{ color:"#fff", fontWeight:800, fontSize:13, lineHeight:1.3 }}>
+                {lang==="mr"?b.mr:b.en}
+              </div>
+              <div style={{ color:"rgba(255,255,255,.75)", fontSize:11, marginTop:3 }}>
+                {lang==="mr"?b.sub_mr:b.sub_en}
+              </div>
+            </div>
+          </div>
+        </FadeIn>
+      ))}
+    </div>
+  );
+}
+
+/* ─── Globe FAB ──────────────────────────────────────────────────────────── */
+function GlobeFAB({ lang, setLang }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div style={{ position:"fixed", bottom:24, right:24, zIndex:1000 }}>
+      {open && (
+        <div style={{
+          position:"absolute", bottom:62, right:0,
+          background:"#fff", borderRadius:12,
+          boxShadow:"0 8px 28px rgba(13,34,54,.15)",
+          overflow:"hidden", minWidth:148,
+          border:`1px solid ${T.border}`,
+          animation:"popIn .18s ease both",
+        }}>
+          {[{code:"mr",label:"🇮🇳  मराठी"},{code:"en",label:"🇬🇧  English"}].map(o=>(
+            <button key={o.code} onClick={()=>{ setLang(o.code); setOpen(false); }} style={{
+              display:"flex", alignItems:"center", width:"100%",
+              padding:"10px 16px", border:"none", cursor:"pointer",
+              fontSize:13, fontWeight:lang===o.code?700:500,
+              background:lang===o.code?T.greenLt:"#fff",
+              color:lang===o.code?T.green:"#444",
+              borderLeft:lang===o.code?`3px solid ${T.green}`:"3px solid transparent",
+              fontFamily:T.font, transition:"background .12s",
+            }}>
+              {o.label}
+            </button>
+          ))}
+        </div>
+      )}
+      <button onClick={()=>setOpen(o=>!o)} style={{
+        width:52, height:52, borderRadius:"50%",
+        background:`linear-gradient(135deg,${T.navy},${T.green})`,
+        border:`2px solid ${T.saffron}`, cursor:"pointer",
+        display:"flex", alignItems:"center", justifyContent:"center", fontSize:22,
+        boxShadow:`0 4px 20px ${T.navy}55`,
+        animation:"pulseGrn 3s ease infinite",
+        transition:"transform .2s",
+      }}
+        onMouseEnter={e=>e.currentTarget.style.transform="scale(1.12)"}
+        onMouseLeave={e=>e.currentTarget.style.transform="scale(1)"}
+      >🌐</button>
+    </div>
+  );
+}
+
+/* ─── Main Export ────────────────────────────────────────────────────────── */
 export default function DeliveryHome() {
   const { lang, setLang } = useLang();
-  const [langOpen, setLangOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState(null);
+  const [focusCat, setFocusCat] = useState(null);
+  const catRefs = useRef({});
 
-  // mobile section toggle
-  const toggleSection = (id) => setActiveSection(prev => prev === id ? null : id);
-  const isMobile = () => window.innerWidth < 720;
+  const scrollToCat = (key) => {
+    setFocusCat(key);
+    setTimeout(() => {
+      catRefs.current[key]?.scrollIntoView({ behavior:"smooth", block:"start" });
+    }, 60);
+  };
 
   return (
     <>
-      <style>{STYLES}</style>
-      <Navbar />
-      <Tricolor height={5} />
-      <Ticker lang={lang} />
+      <style>{GS}</style>
+      <Navbar/>
+      <Tricolor h={5}/>
+      <Ticker lang={lang}/>
+      <HeroBanner lang={lang}/>
+      <MainCatGrid lang={lang} onSelect={scrollToCat}/>
 
-      {/* ══════════════════════════════════════════════════════════════════════
-          HERO SECTION
-      ══════════════════════════════════════════════════════════════════════ */}
-      <section style={{
-        background: `linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 40%, #fef9ee 100%)`,
-        position: "relative",
-        overflow: "hidden",
-        paddingTop: 0,
-      }}>
-        {/* decorative blobs */}
-        <div style={{ position:"absolute", top:-80, right:-80, width:360, height:360, background:"rgba(26,122,60,.06)", borderRadius:"50%", pointerEvents:"none" }}/>
-        <div style={{ position:"absolute", bottom:-60, left:-60, width:260, height:260, background:"rgba(232,119,34,.06)", borderRadius:"50%", pointerEvents:"none" }}/>
-
-        <div style={{
-          maxWidth:1180, margin:"0 auto",
-          paddingLeft:"max(20px,env(safe-area-inset-left,0px))",
-          paddingRight:"max(20px,env(safe-area-inset-right,0px))",
-          paddingBlock:"44px 0",
-          position:"relative", zIndex:1,
-        }}>
-          <div className="hero-grid" style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:32, alignItems:"center" }}>
-            {/* LEFT */}
-            <div>
-              {/* badge */}
-              <FadeIn delay={0}>
-                <div style={{ display:"inline-flex", alignItems:"center", gap:8, background:`${T.green}18`, border:`1.5px solid ${T.green}33`, borderRadius:"20px", padding:"6px 14px", marginBottom:14 }}>
-                  <span style={{ fontSize:16 }}>🛵</span>
-                  <span style={{ fontWeight:700, color:T.green, fontSize:".78rem", letterSpacing:".04em" }}>
-                    {lang==="mr" ? "कराड तालुका — तेज डिलीवरी सेवा" : "Karad Taluka — Fast Delivery Service"}
-                  </span>
-                </div>
-              </FadeIn>
-
-              {/* headline */}
-              <FadeIn delay={0.08}>
-                <h1 style={{ margin:"0 0 6px", lineHeight:1.1, fontWeight:900 }}>
-                  <span style={{ display:"block", fontSize:"clamp(2rem,5vw,3rem)", color:T.saffron }}>
-                    {lang==="mr" ? "आपकी दुकान" : "Your Shop"}
-                  </span>
-                  <span style={{ display:"block", fontSize:"clamp(2rem,5vw,3rem)", color:T.green, marginTop:2 }}>
-                    {lang==="mr" ? "हमारी डिलीवरी सेवा" : "Our Delivery Service"}
-                  </span>
-                </h1>
-              </FadeIn>
-
-              <FadeIn delay={0.14}>
-                <p style={{ color:"#4b5563", fontSize:"clamp(.88rem,1.8vw,1rem)", lineHeight:1.7, margin:"12px 0 24px", maxWidth:420 }}>
-                  {lang==="mr"
-                    ? "कराड और आस्पास के क्षेत्र में तेज, सुरक्षित और भरोसेमंद डिलीवरी – अब और आसान।"
-                    : "Fast, safe and reliable delivery in Karad and surrounding areas — now even easier."}
-                </p>
-              </FadeIn>
-
-              {/* feature pills */}
-              <FadeIn delay={0.18}>
-                <div style={{ display:"flex", flexWrap:"wrap", gap:10, marginBottom:28 }}>
-                  {[
-                    { icon:"🛵", label_mr:"लोकल डिलीवरी", label_en:"Local Delivery",   color:T.green },
-                    { icon:"⚡", label_mr:"तेज डिलीवरी",   label_en:"Fast Delivery",    color:T.saffron },
-                    { icon:"🛡️",label_mr:"सुरक्षित हैंडलिंग",label_en:"Safe Handling",  color:T.blue },
-                    { icon:"💰", label_mr:"कम खर्च में",   label_en:"Low Cost",         color:T.amber },
-                  ].map((f,i)=>(
-                    <div key={i} style={{
-                      display:"flex", alignItems:"center", gap:6,
-                      background:"#fff", border:`1.5px solid ${f.color}33`,
-                      borderRadius:"20px", padding:"7px 14px",
-                      boxShadow:`0 2px 8px ${f.color}18`,
-                    }}>
-                      <div style={{ width:30, height:30, borderRadius:"50%", background:`${f.color}15`, display:"flex", alignItems:"center", justifyContent:"center", fontSize:15 }} className="feature-icon">{f.icon}</div>
-                      <span style={{ fontWeight:600, color:T.navy, fontSize:".8rem" }}>{lang==="mr"?f.label_mr:f.label_en}</span>
-                    </div>
-                  ))}
-                </div>
-              </FadeIn>
-
-              {/* CTA buttons */}
-              <FadeIn delay={0.22}>
-                <div style={{ display:"flex", flexWrap:"wrap", gap:12 }}>
-                  <button className="btn-primary" style={{ animation:"pulse 2.8s ease-in-out infinite" }}>
-                    <span>🏪</span>
-                    {lang==="mr" ? "दुकानदार के रूप में जुड़ें →" : "Join as Shopkeeper →"}
-                  </button>
-                  <button className="btn-outline">
-                    <span>ℹ️</span>
-                    {lang==="mr" ? "अधिक जानकारी →" : "Learn More →"}
-                  </button>
-                </div>
-              </FadeIn>
-            </div>
-
-            {/* RIGHT — images */}
-            <FadeIn delay={0.1} dir="scale" style={{ position:"relative" }}>
-              <div style={{ position:"relative", paddingBottom:20 }}>
-                {/* main delivery photo */}
-                <div style={{
-                  borderRadius:T.radiusXl,
-                  overflow:"hidden",
-                  boxShadow:T.shadowLg,
-                  position:"relative",
-                  aspectRatio:"4/3",
-                }}>
-                  <img
-                    src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=600&q=80"
-                    alt="Delivery"
-                    style={{ width:"100%", height:"100%", objectFit:"cover", display:"block" }}
-                  />
-                  <div style={{ position:"absolute", inset:0, background:"linear-gradient(to top, rgba(13,34,54,.3) 0%, transparent 60%)" }}/>
-                  {/* brand badge on image */}
-                  <div style={{
-                    position:"absolute", bottom:16, left:16,
-                    background:"rgba(255,255,255,.92)", backdropFilter:"blur(8px)",
-                    borderRadius:T.radius, padding:"8px 14px",
-                    display:"flex", alignItems:"center", gap:8,
-                    boxShadow:T.shadowMd,
-                  }}>
-                    <span style={{ fontSize:20 }}>🏍️</span>
-                    <div>
-                      <div style={{ fontWeight:700, color:T.green, fontSize:".8rem" }}>{lang==="mr"?"खुशहाल मुआशरा":"Khushhaal Mushaira"}</div>
-                      <div style={{ fontSize:".68rem", color:"#64748b" }}>{lang==="mr"?"Delivery Partner":"Delivery Partner"}</div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* FMCG floating card */}
-                <div style={{
-                  position:"absolute", top:16, right:-16,
-                  background:"#fff", borderRadius:T.radiusLg,
-                  padding:"12px 16px", boxShadow:T.shadowLg,
-                  border:`1px solid ${T.border}`,
-                  minWidth:160, animation:"float 3s ease-in-out infinite",
-                  zIndex:2,
-                }}>
-                  <div style={{ fontWeight:700, color:T.navy, fontSize:".82rem", marginBottom:4 }}>
-                    {lang==="mr"?"हमारे FMCG उत्पाद":"Our FMCG Products"}
-                  </div>
-                  <div style={{ fontSize:".72rem", color:"#64748b", marginBottom:8 }}>
-                    {lang==="mr"?"रोज़मर्रां की जरूरतें":"Daily essentials"}
-                  </div>
-                  <div style={{ display:"flex", gap:6 }}>
-                    {["🌾","🛢️","🧴","🧂"].map((e,i)=>(
-                      <div key={i} style={{ width:28, height:28, borderRadius:"50%", background:`${T.green}18`, display:"flex", alignItems:"center", justifyContent:"center", fontSize:14 }}>{e}</div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* products image */}
-                <div style={{
-                  position:"absolute", bottom:-10, right:0,
-                  width:"45%", borderRadius:T.radius, overflow:"hidden",
-                  boxShadow:T.shadowMd, border:`2px solid ${T.border}`,
-                }}>
-                  <img
-                    src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=300&q=70"
-                    alt="FMCG Products"
-                    style={{ width:"100%", aspectRatio:"4/3", objectFit:"cover", display:"block" }}
-                  />
-                </div>
-
-                {/* "view products" button overlay */}
-                <div style={{
-                  position:"absolute", bottom:6, right:0, width:"45%", display:"flex", justifyContent:"center",
-                }}>
-                  <button className="btn-primary" style={{ fontSize:".72rem", padding:"7px 12px", borderRadius:T.radiusSm, gap:4, whiteSpace:"nowrap" }}>
-                    {lang==="mr"?"हमारे उत्पाद देखें →":"View Products →"}
-                  </button>
-                </div>
-              </div>
-            </FadeIn>
-          </div>
-        </div>
-      </section>
-
-      {/* ══════════════════════════════════════════════════════════════════════
-          4 QUICK CARDS
-      ══════════════════════════════════════════════════════════════════════ */}
-      <section style={{
-        background:"#fff",
-        borderTop:`1px solid ${T.border}`,
-        borderBottom:`1px solid ${T.border}`,
-      }}>
-        <div style={{
-          maxWidth:1180, margin:"0 auto",
-          paddingLeft:"max(16px,env(safe-area-inset-left,0px))",
-          paddingRight:"max(16px,env(safe-area-inset-right,0px))",
-          paddingBlock:"20px",
-        }}>
-          <div className="quick-grid" style={{ display:"grid", gridTemplateColumns:"repeat(4,1fr)", gap:14 }}>
-            {[
-              { icon:"🏪", color:T.orange,  bg:"#fff7ed", title_mr:"दुकानदारों के लिए डिलीवरी सेवा",   title_en:"Delivery for Shopkeepers",    desc_mr:"आपकी दुकान से ग्राहक तक हम पहुंचाएं।", desc_en:"We deliver from your shop to the customer." },
-              { icon:"🛒", color:T.green,   bg:T.greenLight, title_mr:"FMCG उत्पाद खरीदें",         title_en:"Buy FMCG Products",          desc_mr:"घर और दुकानों के लिए गुणवत्तायुक्त उत्पाद।", desc_en:"Quality products for home & shops." },
-              { icon:"👥", color:T.blue,    bg:"#eff6ff", title_mr:"डिलीवरी पार्टनर बनें",           title_en:"Become Delivery Partner",    desc_mr:"रोज़गार का अवसर अपने क्षेत्र में।", desc_en:"Employment opportunity in your area." },
-              { icon:"👩", color:T.purple,  bg:"#f5f3ff", title_mr:"महिला उद्यमी प्रशिक्षण",         title_en:"Women Entrepreneur Training",desc_mr:"घर बैठे बिज़नेस सीखें और आत्मनिर्भर बनें।", desc_en:"Learn business from home, become self-reliant." },
-            ].map((c,i)=>(
-              <FadeIn key={i} delay={i*0.07}>
-                <div className="quick-card" style={{ background:c.bg, borderRadius:T.radiusLg, padding:"18px 16px", border:`1.5px solid ${c.color}20`, boxShadow:T.shadow }}>
-                  <div style={{ display:"flex", justifyContent:"space-between", alignItems:"flex-start", marginBottom:10 }}>
-                    <div className="feature-icon" style={{ width:44, height:44, borderRadius:"50%", background:`${c.color}20`, border:`2px solid ${c.color}30`, display:"flex", alignItems:"center", justifyContent:"center", fontSize:22 }}>{c.icon}</div>
-                    <button className="arrow-btn"
-                      style={{ background:c.color }}
-                    >→</button>
-                  </div>
-                  <div style={{ fontWeight:700, color:T.navy, fontSize:".9rem", marginBottom:5, lineHeight:1.35 }}>
-                    {lang==="mr"?c.title_mr:c.title_en}
-                  </div>
-                  <div style={{ fontSize:".78rem", color:"#6b7280", lineHeight:1.55 }}>
-                    {lang==="mr"?c.desc_mr:c.desc_en}
-                  </div>
-                </div>
-              </FadeIn>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ══════════════════════════════════════════════════════════════════════
-          KIRANA PARTNER SECTION
-      ══════════════════════════════════════════════════════════════════════ */}
-      <section style={{ paddingBlock:"40px 0", background:T.bg }}>
-        <div style={{
-          maxWidth:1180, margin:"0 auto",
-          paddingLeft:"max(16px,env(safe-area-inset-left,0px))",
-          paddingRight:"max(16px,env(safe-area-inset-right,0px))",
-        }}>
-          <div className="kirana-grid" style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:28, alignItems:"center" }}>
-            {/* LEFT */}
-            <FadeIn delay={0} dir="right">
-              <div style={{ background:"#fff", borderRadius:T.radiusXl, overflow:"hidden", boxShadow:T.shadowMd, border:`1px solid ${T.border}` }}>
-                {/* header */}
-                <div style={{ background:`linear-gradient(135deg,${T.green} 0%,${T.greenDark} 100%)`, padding:"18px 22px" }}>
-                  <Tricolor height={3} />
-                  <div style={{ marginTop:10, display:"flex", alignItems:"center", gap:10 }}>
-                    <div style={{ width:42, height:42, borderRadius:"50%", background:"rgba(255,255,255,.2)", display:"flex", alignItems:"center", justifyContent:"center", fontSize:22 }}>🏪</div>
-                    <div>
-                      <h2 style={{ margin:0, color:"#fff", fontSize:"1.15rem", fontWeight:800, lineHeight:1.25 }}>
-                        {lang==="mr"?"दुकानदारों के लिए डिलीवरी पार्टनर सेवा":"Delivery Partner Service for Shopkeepers"}
-                      </h2>
-                    </div>
-                  </div>
-                </div>
-
-                <div style={{ padding:"20px 22px" }}>
-                  {/* kirana store image */}
-                  <div style={{ borderRadius:T.radius, overflow:"hidden", marginBottom:16, position:"relative" }}>
-                    <img
-                      src="https://images.unsplash.com/photo-1604719312566-8912e9227c6a?w=500&q=70"
-                      alt="Kirana Store"
-                      style={{ width:"100%", height:160, objectFit:"cover", display:"block" }}
-                    />
-                    <div style={{ position:"absolute", top:10, left:10, background:"rgba(255,255,255,.92)", backdropFilter:"blur(6px)", borderRadius:T.radiusSm, padding:"4px 12px", fontWeight:700, color:T.orange, fontSize:".8rem" }}>
-                      KIRANA STORE
-                    </div>
-                  </div>
-
-                  {/* checklist */}
-                  {[
-                    { mr:"आपके उत्पाद की पिकअप और डिलीवरी",           en:"Pickup and delivery of your products" },
-                    { mr:"किराने, दवा, सब्ज़ी, FMCG हर प्रकार की दुकान",en:"Grocery, medicine, vegetables, FMCG all shop types" },
-                    { mr:"रियल टाइम ट्रैकिंग",                         en:"Real time tracking" },
-                    { mr:"कम लागत और विश्वसनीय सेवा",                  en:"Low cost and reliable service" },
-                    { mr:"नियमित डिलीवरी पार्टनर नेटवर्क",              en:"Regular delivery partner network" },
-                  ].map((item,i)=>(
-                    <div key={i} className="check-item">
-                      <div className="check-icon">✓</div>
-                      <span>{lang==="mr"?item.mr:item.en}</span>
-                    </div>
-                  ))}
-
-                  <button className="btn-primary" style={{ marginTop:16, width:"100%", justifyContent:"center" }}>
-                    {lang==="mr"?"अभी रजिस्टर करें →":"Register Now →"}
-                  </button>
-                </div>
-              </div>
-            </FadeIn>
-
-            {/* RIGHT */}
-            <FadeIn delay={0.1}>
-              <div style={{ display:"flex", flexDirection:"column", gap:14 }}>
-                {/* sub-service chips */}
-                <div style={{ display:"flex", flexWrap:"wrap", gap:10, marginBottom:4 }}>
-                  {[
-                    { icon:"🛵", label_mr:"लोकल डिलीवरी (कराड और आसपास)", label_en:"Local Delivery (Karad & nearby)", color:T.green },
-                    { icon:"📦", label_mr:"एक ही दिन डिलीवरी",            label_en:"Same Day Delivery",              color:T.saffron },
-                    { icon:"🏭", label_mr:"बल्क ऑर्डर डिलीवरी",           label_en:"Bulk Order Delivery",            color:T.orange },
-                  ].map((chip,i)=>(
-                    <div key={i} className="tag-chip" style={{ color:chip.color, borderColor:`${chip.color}33`, background:`${chip.color}0f` }}>
-                      <span>{chip.icon}</span>
-                      {lang==="mr"?chip.label_mr:chip.label_en}
-                    </div>
-                  ))}
-                </div>
-
-                {/* "How easy?" card */}
-                <div style={{ background:"#fff", borderRadius:T.radiusLg, border:`1px solid ${T.border}`, boxShadow:T.shadow, overflow:"hidden" }}>
-                  <div style={{ background:`${T.navy}`, padding:"12px 18px", display:"flex", alignItems:"center", gap:8 }}>
-                    <Tricolor height={3} />
-                  </div>
-                  <div style={{ padding:"16px 18px" }}>
-                    <div style={{ fontWeight:700, color:T.navy, fontSize:".9rem", marginBottom:14, display:"flex", alignItems:"center", gap:6 }}>
-                      <span>🤔</span> {lang==="mr"?"कितना आसान है?":"How Easy Is It?"}
-                    </div>
-                    <div className="steps-row" style={{ display:"flex", alignItems:"center", gap:6, flexWrap:"wrap" }}>
-                      {[
-                        { n:1, icon:"🏪", label_mr:"दुकानदार रजिस्टर करें",  label_en:"Register as Shopkeeper" },
-                        { n:2, icon:"📋", label_mr:"डिलीवरी अनुरोध बनाएं",    label_en:"Create Delivery Request" },
-                        { n:3, icon:"🛵", label_mr:"हम पिकअप करेंगे",        label_en:"We Pick Up" },
-                        { n:4, icon:"📍", label_mr:"ग्राहक तक डिलीवरी",     label_en:"Customer Delivery" },
-                      ].map((step,i,arr)=>(
-                        <React.Fragment key={i}>
-                          <div className="step-card" style={{
-                            flex:"1 1 70px", textAlign:"center",
-                            background:T.greenLight, borderRadius:T.radius,
-                            padding:"12px 8px", border:`1px solid ${T.green}22`,
-                          }}>
-                            <div style={{
-                              width:34, height:34, borderRadius:"50%",
-                              background:T.green, color:"#fff",
-                              display:"flex", alignItems:"center", justifyContent:"center",
-                              fontSize:16, margin:"0 auto 6px",
-                            }}>{step.icon}</div>
-                            <div style={{ fontWeight:700, color:T.green, fontSize:".68rem" }}>{step.n}</div>
-                            <div style={{ fontSize:".68rem", color:T.navy, lineHeight:1.3, fontWeight:500 }}>
-                              {lang==="mr"?step.label_mr:step.label_en}
-                            </div>
-                          </div>
-                          {i < arr.length-1 && (
-                            <div style={{ color:T.saffron, fontWeight:700, fontSize:"1.1rem", flexShrink:0 }}>→</div>
-                          )}
-                        </React.Fragment>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                {/* delivery partner photo card */}
-                <div style={{ borderRadius:T.radiusLg, overflow:"hidden", boxShadow:T.shadow, position:"relative" }}>
-                  <img
-                    src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500&q=70"
-                    alt="Delivery Partner"
-                    style={{ width:"100%", height:140, objectFit:"cover", display:"block" }}
-                  />
-                  <div style={{ position:"absolute", inset:0, background:"linear-gradient(to right, rgba(13,34,54,.6) 0%, transparent 100%)" }}/>
-                  <div style={{ position:"absolute", inset:0, display:"flex", alignItems:"center", paddingLeft:16 }}>
-                    <div>
-                      <div style={{ color:"#fff", fontWeight:800, fontSize:"1rem" }}>{lang==="mr"?"डिलीवरी पार्टनर":"Delivery Partner"}</div>
-                      <div style={{ color:"rgba(255,255,255,.8)", fontSize:".75rem" }}>{lang==="mr"?"विश्वसनीय टीम":"Trusted Team"}</div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </FadeIn>
-          </div>
-        </div>
-      </section>
-
-      {/* ══════════════════════════════════════════════════════════════════════
-          3-COLUMN: FMCG | ORDER TRACKING | DELIVERY PARTNER
-      ══════════════════════════════════════════════════════════════════════ */}
-      <section style={{ paddingBlock:"40px" }}>
-        <div style={{
-          maxWidth:1180, margin:"0 auto",
-          paddingLeft:"max(16px,env(safe-area-inset-left,0px))",
-          paddingRight:"max(16px,env(safe-area-inset-right,0px))",
-        }}>
-          <div className="three-col" style={{ display:"grid", gridTemplateColumns:"repeat(3,1fr)", gap:20 }}>
-
-            {/* ── FMCG ── */}
-            <FadeIn delay={0}>
-              <div className="card-hover" style={{ background:"#fff", borderRadius:T.radiusXl, overflow:"hidden", boxShadow:T.shadowMd, border:`1px solid ${T.border}`, height:"100%" }}>
-                <div style={{ background:`linear-gradient(135deg,${T.saffron},${T.amber})`, padding:"16px 20px" }}>
-                  <Tricolor height={3} />
-                  <div style={{ marginTop:8, display:"flex", alignItems:"center", gap:8 }}>
-                    <span style={{ fontSize:24 }}>🌾</span>
-                    <div style={{ color:"#fff", fontWeight:800, fontSize:"1.05rem" }}>
-                      {lang==="mr"?"FMCG उत्पाद":"FMCG Products"}
-                    </div>
-                  </div>
-                  <div style={{ color:"rgba(255,255,255,.85)", fontSize:".78rem", marginTop:4 }}>
-                    {lang==="mr"?"हमारे भरोसेमंद और गुणवत्तायुक्त उत्पाद":"Our trusted & quality products"}
-                  </div>
-                </div>
-                <div style={{ padding:"16px 20px" }}>
-                  {/* product image */}
-                  <div style={{ borderRadius:T.radius, overflow:"hidden", marginBottom:14 }}>
-                    <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=400&q=70"
-                      alt="FMCG" style={{ width:"100%", height:130, objectFit:"cover", display:"block" }}/>
-                  </div>
-                  {[
-                    { mr:"किराना सामान",          en:"Grocery Items" },
-                    { mr:"मसाले और अनाज",         en:"Spices & Grains" },
-                    { mr:"खाद्य तेल और Health प्रोडक्ट", en:"Edible Oil & Health Products" },
-                    { mr:"हाइजीन और घरेलू उपयोग उत्पाद", en:"Hygiene & Household Products" },
-                    { mr:"प्रतिस्पर्धी कीमतें",  en:"Competitive Prices" },
-                  ].map((item,i)=>(
-                    <div key={i} className="check-item">
-                      <div className="check-icon" style={{ background:T.saffron }}>✓</div>
-                      <span>{lang==="mr"?item.mr:item.en}</span>
-                    </div>
-                  ))}
-                  <button className="btn-saffron" style={{ marginTop:14, width:"100%", justifyContent:"center" }}>
-                    {lang==="mr"?"सभी उत्पाद देखें →":"View All Products →"}
-                  </button>
-                </div>
-              </div>
-            </FadeIn>
-
-            {/* ── ORDER TRACKING ── */}
-            <FadeIn delay={0.09}>
-              <div className="card-hover" style={{ background:"#fff", borderRadius:T.radiusXl, overflow:"hidden", boxShadow:T.shadowMd, border:`1px solid ${T.border}`, height:"100%" }}>
-                <div style={{ background:`linear-gradient(135deg,${T.blue},#1e40af)`, padding:"16px 20px" }}>
-                  <Tricolor height={3} />
-                  <div style={{ marginTop:8, display:"flex", alignItems:"center", gap:8 }}>
-                    <span style={{ fontSize:24 }}>📍</span>
-                    <div style={{ color:"#fff", fontWeight:800, fontSize:"1.05rem" }}>
-                      {lang==="mr"?"ऑर्डर ट्रैक करें रियल टाइम में":"Track Order in Real Time"}
-                    </div>
-                  </div>
-                  <div style={{ color:"rgba(255,255,255,.85)", fontSize:".78rem", marginTop:4 }}>
-                    {lang==="mr"?"लाइव ट्रैकिंग से जानें आपका ऑर्डर कहाँ है।":"Know where your order is with live tracking."}
-                  </div>
-                </div>
-                <div style={{ padding:"16px 20px" }}>
-                  {/* phone mockup */}
-                  <div style={{ borderRadius:T.radius, overflow:"hidden", marginBottom:14, position:"relative" }}>
-                    <img src="https://images.unsplash.com/photo-1565849904461-04a58ad377e0?w=400&q=70"
-                      alt="Tracking" style={{ width:"100%", height:130, objectFit:"cover", display:"block" }}/>
-                    <div style={{ position:"absolute", inset:0, background:"rgba(29,78,216,.2)" }}/>
-                  </div>
-                  {/* tracking steps */}
-                  {[
-                    { icon:"✅", label_mr:"ऑर्डर कन्फर्म",  label_en:"Order Confirmed",    done:true },
-                    { icon:"📦", label_mr:"पिकअप हो गया",   label_en:"Picked Up",           done:true },
-                    { icon:"🛵", label_mr:"रास्ते में है",   label_en:"On the Way",          done:false },
-                    { icon:"🏠", label_mr:"डिलीवरी पर है",  label_en:"Out for Delivery",    done:false },
-                  ].map((step,i)=>(
-                    <div key={i} style={{ display:"flex", alignItems:"center", gap:10, padding:"7px 0", borderBottom: i<3?`1px dashed ${T.border}`:"none" }}>
-                      <div style={{ width:28, height:28, borderRadius:"50%", background:step.done?`${T.blue}18`:"#f1f5f9", border:`1.5px solid ${step.done?T.blue:T.border}`, display:"flex", alignItems:"center", justifyContent:"center", fontSize:13, flexShrink:0 }}>{step.icon}</div>
-                      <span style={{ fontSize:".8rem", color:step.done?T.navy:"#9ca3af", fontWeight:step.done?600:400 }}>
-                        {lang==="mr"?step.label_mr:step.label_en}
-                      </span>
-                      {step.done && <span style={{ marginLeft:"auto", color:T.blue, fontWeight:700, fontSize:".7rem" }}>✓</span>}
-                    </div>
-                  ))}
-                  <button className="btn-primary" style={{ marginTop:14, width:"100%", justifyContent:"center", background:`linear-gradient(135deg,${T.blue},#1e40af)`, boxShadow:"0 4px 14px rgba(29,78,216,.3)" }}>
-                    {lang==="mr"?"ऑर्डर ट्रैक करें →":"Track Order →"}
-                  </button>
-                </div>
-              </div>
-            </FadeIn>
-
-            {/* ── DELIVERY PARTNER ── */}
-            <FadeIn delay={0.18}>
-              <div className="card-hover" style={{ background:"#fff", borderRadius:T.radiusXl, overflow:"hidden", boxShadow:T.shadowMd, border:`1px solid ${T.border}`, height:"100%" }}>
-                <div style={{ background:`linear-gradient(135deg,${T.green},${T.greenDark})`, padding:"16px 20px" }}>
-                  <Tricolor height={3} />
-                  <div style={{ marginTop:8, display:"flex", alignItems:"center", gap:8 }}>
-                    <span style={{ fontSize:24 }}>🏍️</span>
-                    <div style={{ color:"#fff", fontWeight:800, fontSize:"1.05rem" }}>
-                      {lang==="mr"?"डिलीवरी पार्टनर बनें":"Become Delivery Partner"}
-                    </div>
-                  </div>
-                </div>
-                <div style={{ padding:"16px 20px" }}>
-                  {/* rider photo */}
-                  <div style={{ borderRadius:T.radius, overflow:"hidden", marginBottom:14 }}>
-                    <img src="https://images.unsplash.com/photo-1622640203025-55d77b451ab7?w=400&q=70"
-                      alt="Delivery Partner" style={{ width:"100%", height:130, objectFit:"cover", display:"block" }}/>
-                  </div>
-                  {[
-                    { mr:"अपने क्षेत्र में काम करें",        en:"Work in your area" },
-                    { mr:"लचीले समय",                       en:"Flexible hours" },
-                    { mr:"अतिरिक्त आय का अवसर",             en:"Extra income opportunity" },
-                    { mr:"विश्वसनीय संगठन के साथ",           en:"With a trusted organization" },
-                    { mr:"सुरक्षित और सम्मानजनक काम",       en:"Safe and dignified work" },
-                  ].map((item,i)=>(
-                    <div key={i} className="check-item">
-                      <div className="check-icon">✓</div>
-                      <span>{lang==="mr"?item.mr:item.en}</span>
-                    </div>
-                  ))}
-                  <button className="btn-saffron" style={{ marginTop:14, width:"100%", justifyContent:"center", animation:"pulseSaffron 2.5s infinite" }}>
-                    {lang==="mr"?"अब जुड़ें →":"Join Now →"}
-                  </button>
-                </div>
-              </div>
-            </FadeIn>
-
-          </div>
-        </div>
-      </section>
-
-      {/* ══════════════════════════════════════════════════════════════════════
-          STATS BAR
-      ══════════════════════════════════════════════════════════════════════ */}
-      <section style={{ background:"#fff", borderTop:`1px solid ${T.border}`, borderBottom:`1px solid ${T.border}` }}>
-        <div style={{
-          maxWidth:1180, margin:"0 auto",
-          paddingLeft:"max(16px,env(safe-area-inset-left,0px))",
-          paddingRight:"max(16px,env(safe-area-inset-right,0px))",
-          paddingBlock:"28px",
-        }}>
-          <div className="stats-grid" style={{ display:"grid", gridTemplateColumns:"repeat(4,1fr)", gap:16 }}>
-            {[
-              { icon:"🏪", val:"500+",    label_mr:"जुड़ी हुई दुकानें",    label_en:"Partner Shops",      color:T.orange },
-              { icon:"📦", val:"10,000+", label_mr:"डिलीवरी प्रति माह",   label_en:"Monthly Deliveries", color:T.green },
-              { icon:"👥", val:"100+",    label_mr:"डिलीवरी पार्टनर",     label_en:"Delivery Partners",  color:T.blue },
-              { icon:"🌿", val:"200+",    label_mr:"FMCG उत्पाद",          label_en:"FMCG Products",      color:T.saffron },
-            ].map((s,i)=>(
-              <FadeIn key={i} delay={i*0.07}>
-                <div className="stat-chip" style={{
-                  background:`${s.color}0c`, border:`1.5px solid ${s.color}22`,
-                  borderRadius:T.radiusLg, padding:"20px 16px",
-                  textAlign:"center", boxShadow:T.shadow,
-                }}>
-                  <div style={{ fontSize:32, marginBottom:6 }}>{s.icon}</div>
-                  <div style={{ fontWeight:900, color:s.color, fontSize:"1.8rem", lineHeight:1, fontVariantNumeric:"tabular-nums" }}>{s.val}</div>
-                  <div style={{ fontSize:".78rem", color:"#6b7280", marginTop:4, fontWeight:500 }}>
-                    {lang==="mr"?s.label_mr:s.label_en}
-                  </div>
-                  <div style={{ fontSize:".68rem", color:"#9ca3af", marginTop:2 }}>
-                    {lang==="mr"?"कराड और आसपास के क्षेत्र":"Karad and surrounding area"}
-                  </div>
-                </div>
-              </FadeIn>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ══════════════════════════════════════════════════════════════════════
-          FOOTER CTA
-      ══════════════════════════════════════════════════════════════════════ */}
-      <section style={{ background:`linear-gradient(135deg,${T.navy} 0%,#1a3a5c 50%,${T.greenDark} 100%)`, paddingBlock:"40px" }}>
-        <Tricolor height={4} />
-        <div style={{
-          maxWidth:1180, margin:"0 auto",
-          paddingLeft:"max(20px,env(safe-area-inset-left,0px))",
-          paddingRight:"max(20px,env(safe-area-inset-right,0px))",
-          paddingBlock:"28px 8px",
-        }}>
-          <div className="footer-cta-grid" style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:28, alignItems:"center" }}>
-            {/* left */}
-            <FadeIn>
-              <div style={{ display:"flex", alignItems:"center", gap:14, marginBottom:14 }}>
-                <div style={{ width:56, height:56, borderRadius:"50%", background:"rgba(255,255,255,.15)", border:"2px solid rgba(255,255,255,.3)", display:"flex", alignItems:"center", justifyContent:"center", fontSize:28 }}>🌙</div>
-                <div>
-                  <div style={{ color:"#fff", fontWeight:800, fontSize:"1.1rem", lineHeight:1.2 }}>खुशहाल मुआशरा</div>
-                  <div style={{ color:"rgba(255,255,255,.7)", fontSize:".78rem" }}>Social Welfare &amp; Charitable Trust, Karad</div>
-                  <div style={{ color:"rgba(255,255,255,.55)", fontSize:".72rem" }}>रोज़गार · स्वरोज़गार · व्यापार सहयोग · सामाजिक विकास</div>
-                </div>
-              </div>
-              <p style={{ color:"rgba(255,255,255,.75)", fontSize:".88rem", lineHeight:1.7, margin:"0 0 20px", maxWidth:400 }}>
-                <span style={{ color:"rgba(255,255,255,.4)", fontSize:"1.5rem", lineHeight:0.5, verticalAlign:"middle" }}>"</span>
-                {lang==="mr"
-                  ? " समाज की तरक्की आपके सहयोग से..."
-                  : " Society's progress with your cooperation..."}
-                <span style={{ color:"rgba(255,255,255,.4)", fontSize:"1.5rem", lineHeight:0.5, verticalAlign:"middle" }}>"</span>
-              </p>
-              <button className="btn-saffron" style={{ animation:"pulseSaffron 2.5s infinite" }}>
-                {lang==="mr"?"हमसे जुड़ें →":"Join Us →"}
-              </button>
-            </FadeIn>
-
-            {/* right — values */}
-            <FadeIn delay={0.1}>
-              <div className="values-row" style={{ display:"flex", justifyContent:"flex-end", gap:20, flexWrap:"wrap" }}>
-                {[
-                  { icon:"❤️", label_mr:"विश्वास\nभरोसेमंद सेवा",   label_en:"Trust\nReliable Service",       color:T.saffron },
-                  { icon:"🌱", label_mr:"समाज\nका विकास",          label_en:"Society's\nDevelopment",        color:T.green },
-                  { icon:"👩", label_mr:"महिलाओं\nका सशक्तिकरण",  label_en:"Women's\nEmpowerment",          color:"#db2777" },
-                  { icon:"🏘️", label_mr:"स्थानीय\nरोज़गार",        label_en:"Local\nEmployment",             color:T.blue },
-                ].map((v,i)=>(
-                  <div key={i} style={{ textAlign:"center", minWidth:80 }}>
-                    <div style={{ width:50, height:50, borderRadius:"50%", background:`${v.color}25`, border:`2px solid ${v.color}40`, display:"flex", alignItems:"center", justifyContent:"center", fontSize:24, margin:"0 auto 8px" }}>{v.icon}</div>
-                    <div style={{ color:"rgba(255,255,255,.85)", fontSize:".73rem", fontWeight:600, lineHeight:1.4, whiteSpace:"pre-line" }}>
-                      {lang==="mr"?v.label_mr:v.label_en}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </FadeIn>
-          </div>
-        </div>
-      </section>
-
-      {/* ── Globe FAB ──────────────────────────────────────────────────────── */}
-      <div className="legacy-language-switcher" style={{
-        position:"fixed",
-        bottom:`calc(24px + env(safe-area-inset-bottom,0px))`,
-        right:`calc(24px + env(safe-area-inset-right,0px))`,
-        zIndex:1000,
-      }}>
-        {langOpen && (
-          <div style={{
-            position:"absolute", bottom:62, right:0,
-            background:"white", borderRadius:T.radius,
-            boxShadow:T.shadowLg, overflow:"hidden",
-            minWidth:148, border:`1px solid ${T.border}`,
-            animation:"fadeUp 0.17s ease both",
-          }}>
-            {[{ code:"mr", label:"🇮🇳  मराठी" }, { code:"en", label:"🇬🇧  English" }].map(o => (
-              <button key={o.code}
-                onClick={() => { setLang(o.code); setLangOpen(false); }}
-                style={{
-                  display:"flex", alignItems:"center", width:"100%",
-                  padding:"10px 16px", border:"none", cursor:"pointer",
-                  fontSize:".83rem", fontWeight: lang===o.code ? 700 : 500,
-                  background: lang===o.code ? T.greenLight : "white",
-                  color: lang===o.code ? T.green : "#555",
-                  borderLeft: lang===o.code ? `3px solid ${T.green}` : "3px solid transparent",
-                  fontFamily:T.font, transition:"background 0.12s",
-                }}
-              >
-                {o.label}
-              </button>
-            ))}
-          </div>
-        )}
-        <button
-          className="globe-fab"
-          onClick={() => setLangOpen(o => !o)}
-          style={{
-            width:56, height:56,
-            borderRadius:"50%",
-            background:`linear-gradient(135deg,${T.green},${T.navy})`,
-            color:"#fff",
-            border:`3px solid ${T.saffron}`,
-            boxShadow:T.shadowLg,
-            cursor:"pointer",
-            display:"flex", alignItems:"center", justifyContent:"center",
-            fontSize:22,
-            fontFamily:T.font,
-          }}
-          title={lang==="mr"?"Switch to English":"मराठीत बदला"}
-        >
-          🌐
-        </button>
+      {/* KM Mart brand strip */}
+      <div style={{ background:`linear-gradient(90deg,${T.navy},${T.navyMd})`, padding:"10px 20px", textAlign:"center" }}>
+        <span style={{ color:"#fff", fontWeight:800, fontSize:16, letterSpacing:2 }}>
+          🛒 KM MART
+        </span>
+        <span style={{ color:"rgba(255,255,255,.5)", margin:"0 12px" }}>|</span>
+        <span style={{ color:T.saffron, fontWeight:600, fontSize:12 }}>
+          {lang==="mr"
+            ? "खुशहाल मुशायरा सोशल वेलफेअर & चॅरिटेबल ट्रस्ट, महाराष्ट्र"
+            : "Khushal Mushayra Social Welfare & Charitable Trust, Maharashtra"}
+        </span>
       </div>
 
-      <Footer />
+      {/* Main content */}
+      <div style={{ maxWidth:1180, margin:"0 auto", padding:"24px 16px 60px" }}>
+
+        {/* Promo banners */}
+        <FadeIn>
+          <div style={{ marginBottom:24 }}>
+            <PromoBanners lang={lang}/>
+          </div>
+        </FadeIn>
+
+        {/* Stats */}
+        <div style={{ marginBottom:24 }}>
+          <StatsBar lang={lang}/>
+        </div>
+
+        {/* Category sections */}
+        {MAIN_CATS.map(cat=>(
+          <div key={cat.key} ref={el=>catRefs.current[cat.key]=el}>
+            <CatSection cat={cat} lang={lang}/>
+          </div>
+        ))}
+      </div>
+
+      {/* Footer CTA */}
+      <section style={{ background:`linear-gradient(135deg,${T.navy} 0%,#1a3a5c 50%,${T.greenDk} 100%)`, padding:"36px 20px" }}>
+        <Tricolor h={4}/>
+        <div style={{ maxWidth:900, margin:"0 auto", textAlign:"center", padding:"28px 0 10px" }}>
+          <div style={{ fontSize:48, marginBottom:12, animation:"float 3s ease-in-out infinite" }}>🌙</div>
+          <h2 style={{ color:"#fff", fontWeight:900, fontSize:"clamp(1.3rem,4vw,2rem)", margin:"0 0 8px" }}>
+            {lang==="mr"?"KM Mart सोबत जोडा":"Join KM Mart Today"}
+          </h2>
+          <p style={{ color:"rgba(255,255,255,.65)", fontSize:14, margin:"0 0 24px", maxWidth:520, marginLeft:"auto", marginRight:"auto" }}>
+            {lang==="mr"
+              ? "समाजाच्या प्रगतीसाठी, स्थानिक व्यापार आणि रोजगारासाठी एकत्र येऊया।"
+              : "Together for community progress, local trade, and employment in Maharashtra."}
+          </p>
+          <div style={{ display:"flex", gap:12, justifyContent:"center", flexWrap:"wrap" }}>
+            <button className="oval" style={{
+              background:T.saffron, color:"#fff",
+              borderRadius:24, padding:"13px 28px",
+              fontSize:14, fontWeight:800,
+              boxShadow:`0 4px 18px ${T.saffron}66`,
+              animation:"pulseSaf 2.5s infinite",
+            }}>
+              🏪 {lang==="mr"?"दुकानदार म्हणून सामील व्हा →":"Join as Shopkeeper →"}
+            </button>
+            <button className="oval" style={{
+              background:"rgba(255,255,255,.1)", color:"#fff",
+              border:"1.5px solid rgba(255,255,255,.3)",
+              borderRadius:24, padding:"13px 24px",
+              fontSize:14, fontWeight:600, backdropFilter:"blur(6px)",
+            }}
+              onMouseEnter={e=>e.currentTarget.style.background="rgba(255,255,255,.2)"}
+              onMouseLeave={e=>e.currentTarget.style.background="rgba(255,255,255,.1)"}
+            >
+              🛵 {lang==="mr"?"डिलीवरी पार्टनर बना →":"Become Delivery Partner →"}
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <Footer/>
+     
     </>
   );
 }

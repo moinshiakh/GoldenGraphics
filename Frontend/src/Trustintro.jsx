@@ -763,13 +763,6 @@ export default function TrustIntro() {
       {/* Navbar */}
       <Navbar />
 
-      {/* Maharashtra Tricolor Stripe */}
-      <div style={{ display: "flex", height: 5 }}>
-        <div style={{ flex: 1, background: T.saffron }} />
-        <div style={{ flex: 1, background: T.white }} />
-        <div style={{ flex: 1, background: T.green }} />
-      </div>
-
       {/* Ticker */}
       <Ticker lang={lang} />
 

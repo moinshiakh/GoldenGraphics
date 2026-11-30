@@ -291,8 +291,8 @@ export default function LabourService() {
 
       {/* ── Govt authority header ── */}
       <div style={{
-        background:`linear-gradient(100deg, ${T.govBlue} 0%, #00448f 55%, ${T.govBlueMid} 100%)`,
-        borderBottom:`3px solid ${T.saffron}`,
+        background:`linear-gradient(100deg, #2c4a6e 0%, #3a5f8a 55%, #3d6b9e 100%)`,
+        borderBottom:`2px solid rgba(255,103,31,0.35)`,
         opacity: headerVis ? 1 : 0,
         transform: headerVis ? "none" : "translateY(-10px)",
         transition:"opacity 0.45s ease, transform 0.45s ease",
@@ -300,12 +300,6 @@ export default function LabourService() {
         <div style={{ maxWidth:1100, margin:"0 auto", padding: isMobile ? "18px 14px" : "26px 24px" }}>
           <div style={{ display:"flex", alignItems:"flex-start", justifyContent:"space-between", gap:12 }}>
             <div>
-              {/* Tricolor bar */}
-              <div style={{ display:"flex", gap:4, marginBottom:10 }}>
-                {[T.saffron, "#ffffff", T.green].map((c,i) => (
-                  <div key={i} style={{ width:30, height:5, background:c, borderRadius:2, opacity: c==="#ffffff"?0.7:1 }}/>
-                ))}
-              </div>
               <h1 style={{
                 margin:0, color:"white", fontWeight:900,
                 fontSize:"clamp(1.1rem,4vw,1.75rem)",

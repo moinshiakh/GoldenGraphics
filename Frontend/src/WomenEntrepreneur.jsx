@@ -320,7 +320,6 @@ export default function WomenEntrepreneur() {
     <>
       <style>{STYLES}</style>
       <Navbar />
-      <Tricolor h={5} />
 
       {/* ── Ticker ─────────────────────────────────────────────────────── */}
       <div className="ticker-wrap" style={{ padding:"7px 0" }}>

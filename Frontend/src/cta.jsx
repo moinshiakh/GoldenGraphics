@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { useLang } from "./useLang";
 
-const TelegramIcon = ({ className = "w-12 h-12" }) => (
+const TelegramIcon = ({ className = "w-10 h-10" }) => (
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="white" className={className}>
     <path d="M5.83 23.616L42.128 9.232c1.112-.432 2.088.268 1.8 1.756l-5.656 26.636c-.412 1.828-1.492 2.28-3.024 1.42l-8.232-6.072-3.972 3.828c-.448.444-.824.816-1.672.816l.584-8.452 15.404-13.916c.672-.596-.144-.928-1.04-.332L14.284 28.104l-8.032-2.512c-1.748-.548-1.788-1.748.36-2.576z" />
   </svg>
@@ -118,9 +118,9 @@ export default function CTA() {
         .email-input:focus { outline: none; }
       `}</style>
 
-      <section ref={sectionRef} className="cta-root w-full py-6 px-4 sm:px-6">
-        <div style={{ maxWidth: 1200, margin: "0 auto" }}>
-        <div className={`cta-card relative rounded-[24px] overflow-hidden shadow-2xl min-h-[205px] ${visible ? "in" : ""}`}>
+      <section ref={sectionRef} className="cta-root w-full py-5 px-4 sm:px-6">
+        <div style={{ maxWidth: 1120, margin: "0 auto" }}>
+        <div className={`cta-card relative rounded-[20px] overflow-hidden shadow-xl min-h-[185px] ${visible ? "in" : ""}`}>
 
           {/* ══════════════════════════════════════════
               DESKTOP LAYOUT — side by side with SVG diagonal divider
@@ -128,10 +128,10 @@ export default function CTA() {
           ══════════════════════════════════════════ */}
 
           {/* ── Desktop: single SVG background that draws BOTH halves + diagonal ── */}
-          <div className="hidden md:block absolute inset-0 w-full h-full">
+          <div className="hidden lg:block absolute inset-0 w-full h-full">
             <svg
               className="w-full h-full"
-              viewBox="0 0 1000 205"
+              viewBox="0 0 1000 185"
               preserveAspectRatio="none"
               xmlns="http://www.w3.org/2000/svg"
             >
@@ -148,37 +148,37 @@ export default function CTA() {
                 </linearGradient>
               </defs>
               {/* Left pink-red panel */}
-              <polygon points="0,0 560,0 510,205 0,205" fill="url(#leftGrad)" />
+              <polygon points="0,0 560,0 510,185 0,185" fill="url(#leftGrad)" />
               {/* Right blue-teal panel — covers the rest including behind the slant */}
-              <polygon points="510,0 1000,0 1000,205 460,205" fill="url(#rightGrad)" />
+              <polygon points="510,0 1000,0 1000,185 460,185" fill="url(#rightGrad)" />
               {/* Dark blue overlap strip that sits on the seam */}
-              <polygon points="500,0 560,0 510,205 450,205" fill="#1f4dbb" />
+              <polygon points="500,0 560,0 510,185 450,185" fill="#1f4dbb" />
             </svg>
           </div>
 
           {/* ── Mobile: two stacked colour blocks ── */}
-          <div className="md:hidden absolute inset-0 flex flex-col">
+          <div className="lg:hidden absolute inset-0 flex flex-col">
             <div className="flex-1" style={{ background: "linear-gradient(135deg,#ff006e 0%,#ff3d4d 60%,#ff623d 100%)" }} />
             <div className="flex-1" style={{ background: "linear-gradient(135deg,#1a45b0 0%,#1f87d7 60%,#25c5cf 100%)" }} />
           </div>
 
           {/* ── Content ── */}
-          <div className="relative z-10 flex flex-col md:flex-row h-full">
+          <div className="relative z-10 flex flex-col lg:flex-row h-full">
 
             {/* LEFT — Donate */}
-            <div className={`fade-left md:w-[50%] flex items-center px-6 sm:px-10 py-8 ${visible ? "in" : ""}`}>
-              <div className="mr-5 sm:mr-6 flex-shrink-0 float">
-                <TelegramIcon className="w-12 h-12 sm:w-14 sm:h-14" />
+            <div className={`fade-left lg:w-[50%] flex items-center px-5 sm:px-8 py-6 ${visible ? "in" : ""}`}>
+              <div className="mr-4 sm:mr-5 flex-shrink-0 float">
+                <TelegramIcon className="w-10 h-10 sm:w-11 sm:h-11" />
               </div>
               <div>
-                <h2 className="text-white text-[20px] sm:text-[26px] lg:text-[29px] font-extrabold leading-snug">
+                <h2 className="text-white text-[18px] sm:text-[22px] lg:text-[24px] font-bold leading-tight">
                   {isEnglish ? "Be part of this change today!" : "आजच आपणही या परिवर्तनाचा भाग व्हा!"}
                 </h2>
-                <p className="text-white/90 mt-2 text-[14px] sm:text-[16px] lg:text-[17px]">
+                <p className="text-white/90 mt-1.5 text-[13px] sm:text-[14px] lg:text-[15px]">
                   {isEnglish ? "One step from you can brighten many lives." : "आपले एक पाऊल, अनेकांचे जीवन उजळेल."}
                 </p>
                 <button
-                  className={`donate-btn mt-4 sm:mt-5 bg-[#f4c43d] text-black font-bold text-[14px] sm:text-[17px] px-7 sm:px-9 py-[10px] sm:py-3 rounded-full ${btnPulse ? "donate-pulse" : ""}`}
+                  className={`donate-btn mt-3 sm:mt-4 bg-[#f4c43d] text-black font-semibold text-[13px] sm:text-[14px] px-6 sm:px-8 py-[9px] sm:py-[10px] rounded-full ${btnPulse ? "donate-pulse" : ""}`}
                 >
                   {isEnglish ? "Donate and help ❤️" : "दान करा आणि मदत करा ❤️"}
                 </button>
@@ -186,41 +186,41 @@ export default function CTA() {
             </div>
 
             {/* RIGHT — Subscribe */}
-            <div className={`fade-right md:w-[50%] flex items-center px-6 sm:px-10 py-8 ${visible ? "in" : ""}`}>
-              <div className="mr-5 sm:mr-6 flex-shrink-0">
-                <div className="mail-ring w-14 h-14 sm:w-[62px] sm:h-[62px] rounded-full border-2 border-white flex items-center justify-center">
+            <div className={`fade-right lg:w-[50%] flex items-center px-5 sm:px-8 py-6 ${visible ? "in" : ""}`}>
+              <div className="mr-4 sm:mr-5 flex-shrink-0">
+                <div className="mail-ring w-12 h-12 sm:w-[50px] sm:h-[50px] rounded-full border-2 border-white flex items-center justify-center">
                   <MailIcon />
                 </div>
               </div>
 
               <div className="flex-1 min-w-0">
-                <h2 className="text-white text-[20px] sm:text-[26px] lg:text-[29px] font-extrabold leading-snug">
+                <h2 className="text-white text-[18px] sm:text-[22px] lg:text-[24px] font-bold leading-tight">
                   {isEnglish ? "Get the latest updates" : "नवीन अपडेट्स मिळवा"}
                 </h2>
-                <p className="text-white/90 mt-2 mb-4 sm:mb-5 text-[14px] sm:text-[16px] lg:text-[17px]">
+                <p className="text-white/90 mt-1.5 mb-3 sm:mb-4 text-[13px] sm:text-[14px] lg:text-[15px]">
                   {isEnglish ? "Receive news about our initiatives by email." : "आमच्या उपक्रमांची माहिती तुमच्या ईमेलवर मिळवा."}
                 </p>
 
                 {subscribed ? (
-                  <div className="success-pop bg-white/20 backdrop-blur-sm text-white font-semibold text-[15px] px-5 py-4 rounded-md">
+                  <div className="success-pop bg-white/20 backdrop-blur-sm text-white font-semibold text-[14px] px-4 py-3 rounded-md">
                     {isEnglish ? "✅ Subscription successful! Thank you 🙏" : "✅ सबस्क्रिप्शन यशस्वी! धन्यवाद 🙏"}
                   </div>
                 ) : (
-                  <div className="flex w-full max-w-[500px] overflow-hidden rounded-[6px] shadow-lg">
+                  <div className="flex w-full max-w-[440px] overflow-hidden rounded-[6px] shadow-md">
                     <input
                       type="email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       onKeyDown={(e) => e.key === "Enter" && handleSubscribe()}
                       placeholder={isEnglish ? "Enter your email" : "आपला ईमेल प्रविष्ट करा"}
-                      className="email-input flex-1 h-[50px] sm:h-[56px] px-4 sm:px-5 text-[14px] sm:text-[16px] text-gray-600 bg-white"
+                      className="email-input flex-1 h-[44px] sm:h-[48px] px-3 sm:px-4 text-[13px] sm:text-[14px] text-gray-600 bg-white"
                     />
                     <button
                       onClick={handleSubscribe}
-                      className="sub-btn h-[50px] sm:h-[56px] px-4 sm:px-7 bg-[#061c74] text-white font-bold text-[13px] sm:text-[15px] whitespace-nowrap flex items-center gap-2"
+                      className="sub-btn h-[44px] sm:h-[48px] px-3 sm:px-5 bg-[#061c74] text-white font-semibold text-[12px] sm:text-[13px] whitespace-nowrap flex items-center gap-1.5"
                     >
                       {isEnglish ? "Subscribe" : "सबस्क्राईब करा"}
-                      <TelegramIcon className="w-4 h-4" />
+                      <TelegramIcon className="w-3.5 h-3.5" />
                     </button>
                   </div>
                 )}

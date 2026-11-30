@@ -39,76 +39,51 @@ const DONORS = [
     id: 1,
     name_mr: "श्री. रमेश पाटील",
     name_en: "Shri. Ramesh Patil",
-    role_mr: "समाजसेवक, कराड",
-    role_en: "Social Worker, Karad",
-    since_mr: "२०१८ पासून दाता",
-    since_en: "Donor since 2018",
+    phone: "98765 43210",
     avatar: "https://randomuser.me/api/portraits/men/32.jpg",
     avatarFallback: "RP",
-    accentColor: "#d97706",
-    accentSoft:  "#fef3c7",
-    accentBorder:"#fcd34d",
-    docs: [
-      "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=400&q=75",
-      "https://images.unsplash.com/photo-1509099836639-18ba1795216d?w=400&q=75",
-      "https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=400&q=75",
-      "https://images.unsplash.com/photo-1593113598332-cd288d649433?w=400&q=75",
-      "https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?w=400&q=75",
-      "https://images.unsplash.com/photo-1416339306562-f3d12fefd36f?w=400&q=75",
-    ],
-    bank: { name_mr: "बँक ऑफ महाराष्ट्र", name_en: "Bank of Maharashtra", acNo: "12340100012345", ifsc: "MAHB0001234", upi: "ramesh.patil@upi" },
     total_mr: "₹२,४५,०००+", total_en: "₹2,45,000+",
-    helped_mr: "४५० कुटुंबे", helped_en: "450 Families",
+    accentColor: "#d97706",
   },
   {
     id: 2,
     name_mr: "सौ. सुनीता देशमुख",
     name_en: "Sau. Sunita Deshmukh",
-    role_mr: "उद्योजिका, सातारा",
-    role_en: "Entrepreneur, Satara",
-    since_mr: "२०२० पासून दाता",
-    since_en: "Donor since 2020",
+    phone: "91234 56789",
     avatar: "https://randomuser.me/api/portraits/women/44.jpg",
     avatarFallback: "SD",
-    accentColor: "#7c3aed",
-    accentSoft:  "#ede9fe",
-    accentBorder:"#c4b5fd",
-    docs: [
-      "https://images.unsplash.com/photo-1497486751825-1233686d5d80?w=400&q=75",
-      "https://images.unsplash.com/photo-1544027993-37dbfe43562a?w=400&q=75",
-      "https://images.unsplash.com/photo-1524069290683-0457abfe42c3?w=400&q=75",
-      "https://images.unsplash.com/photo-1549923746-c502d488b3ea?w=400&q=75",
-      "https://images.unsplash.com/photo-1567427017947-545c5f8d16ad?w=400&q=75",
-      "https://images.unsplash.com/photo-1542810634-71277d95dcbb?w=400&q=75",
-    ],
-    bank: { name_mr: "स्टेट बँक ऑफ इंडिया", name_en: "State Bank of India", acNo: "56780200056789", ifsc: "SBIN0005678", upi: "sunita.deshmukh@sbi" },
     total_mr: "₹१,८०,०००+", total_en: "₹1,80,000+",
-    helped_mr: "३२० कुटुंबे", helped_en: "320 Families",
+    accentColor: "#7c3aed",
   },
   {
     id: 3,
     name_mr: "डॉ. अनिल जोशी",
     name_en: "Dr. Anil Joshi",
-    role_mr: "डॉक्टर, पुणे",
-    role_en: "Doctor, Pune",
-    since_mr: "२०१९ पासून दाता",
-    since_en: "Donor since 2019",
+    phone: "90011 22334",
     avatar: "https://randomuser.me/api/portraits/men/67.jpg",
     avatarFallback: "AJ",
-    accentColor: "#0891b2",
-    accentSoft:  "#cffafe",
-    accentBorder:"#67e8f9",
-    docs: [
-      "https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=400&q=75",
-      "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=400&q=75",
-      "https://images.unsplash.com/photo-1584515933487-779824d29309?w=400&q=75",
-      "https://images.unsplash.com/photo-1578496479914-7ef3b0193be3?w=400&q=75",
-      "https://images.unsplash.com/photo-1573497620053-ea5300f94f21?w=400&q=75",
-      "https://images.unsplash.com/photo-1551884170-09fb70a3a2ed?w=400&q=75",
-    ],
-    bank: { name_mr: "HDFC बँक", name_en: "HDFC Bank", acNo: "91230300091234", ifsc: "HDFC0009123", upi: "anil.joshi@hdfc" },
     total_mr: "₹३,१०,०००+", total_en: "₹3,10,000+",
-    helped_mr: "५८० कुटुंबे", helped_en: "580 Families",
+    accentColor: "#0891b2",
+  },
+  {
+    id: 4,
+    name_mr: "श्री. विजय शिंदे",
+    name_en: "Shri. Vijay Shinde",
+    phone: "87654 32109",
+    avatar: "https://randomuser.me/api/portraits/men/45.jpg",
+    avatarFallback: "VS",
+    total_mr: "₹९५,०००+", total_en: "₹95,000+",
+    accentColor: "#16a34a",
+  },
+  {
+    id: 5,
+    name_mr: "सौ. मीरा पाटील",
+    name_en: "Sau. Meera Patil",
+    phone: "99887 76655",
+    avatar: "https://randomuser.me/api/portraits/women/62.jpg",
+    avatarFallback: "MP",
+    total_mr: "₹१,२०,०००+", total_en: "₹1,20,000+",
+    accentColor: "#dc2626",
   },
 ];
 
@@ -190,6 +165,81 @@ const NEEDY = [
     helped_mr: "एकटी राहते", helped_en: "Lives alone",
   },
 ];
+
+// ── Donor Carousel ───────────────────────────────────────────────────────────
+function DonorCarousel({ donors, lang }) {
+  const [cur, setCur] = useState(0);
+  const [imgErr, setImgErr] = useState({});
+
+  useEffect(() => {
+    const t = setInterval(() => setCur(c => (c + 1) % donors.length), 3000);
+    return () => clearInterval(t);
+  }, [donors.length]);
+
+  const d = donors[cur];
+
+  return (
+    <div style={{ background: "rgba(255,255,255,0.08)", borderRadius: 14, border: "1px solid rgba(255,255,255,0.15)", padding: "18px", backdropFilter: "blur(8px)", display: "flex", flexDirection: "column", gap: 14 }}>
+      {/* Header label */}
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+        <span style={{ fontSize: "0.67rem", fontWeight: 800, color: "#fbbf24", letterSpacing: "1px", fontFamily: T.font, textTransform: "uppercase" }}>
+          💛 {lang === "mr" ? "आमचे दाते" : "Our Donors"}
+        </span>
+        <div style={{ display: "flex", gap: 4 }}>
+          {donors.map((_, i) => (
+            <button key={i} onClick={() => setCur(i)}
+              style={{ width: i === cur ? 18 : 7, height: 7, borderRadius: 4, border: "none", cursor: "pointer", padding: 0, background: i === cur ? "#fbbf24" : "rgba(255,255,255,0.3)", transition: "all 0.22s ease" }}
+            />
+          ))}
+        </div>
+      </div>
+
+      {/* Card */}
+      <div key={cur} style={{ display: "flex", alignItems: "center", gap: 14, animation: "slideIn 0.3s ease" }}>
+        {/* Avatar */}
+        <div style={{ width: 64, height: 64, borderRadius: "50%", flexShrink: 0, border: `3px solid ${d.accentColor}`, overflow: "hidden", background: "rgba(255,255,255,0.1)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+          {!imgErr[d.id] ? (
+            <img src={d.avatar} alt={d.name_en} onError={() => setImgErr(p => ({ ...p, [d.id]: true }))}
+              style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+          ) : (
+            <span style={{ fontWeight: 900, fontSize: "1.2rem", color: d.accentColor }}>{d.avatarFallback}</span>
+          )}
+        </div>
+
+        {/* Info */}
+        <div style={{ flex: 1, minWidth: 0 }}>
+          <div style={{ fontFamily: T.font, fontWeight: 800, fontSize: "0.92rem", color: "white", lineHeight: 1.2, marginBottom: 3 }}>
+            {lang === "mr" ? d.name_mr : d.name_en}
+          </div>
+          <div style={{ display: "flex", alignItems: "center", gap: 5, fontSize: "0.72rem", color: "rgba(255,255,255,0.65)", fontFamily: T.font, marginBottom: 6 }}>
+            <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" strokeWidth="2"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+            {d.phone}
+          </div>
+          <div style={{ display: "inline-flex", alignItems: "center", gap: 5, background: `${d.accentColor}33`, border: `1px solid ${d.accentColor}66`, borderRadius: 20, padding: "3px 10px" }}>
+            <span style={{ fontSize: "0.7rem", fontWeight: 800, color: "#fbbf24", fontFamily: "monospace" }}>
+              {lang === "mr" ? d.total_mr : d.total_en}
+            </span>
+            <span style={{ fontSize: "0.62rem", color: "rgba(255,255,255,0.55)", fontFamily: T.font }}>
+              {lang === "mr" ? "दान" : "donated"}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      {/* Prev / Next */}
+      <div style={{ display: "flex", justifyContent: "flex-end", gap: 6 }}>
+        <button onClick={() => setCur(c => (c - 1 + donors.length) % donors.length)}
+          style={{ width: 28, height: 28, borderRadius: "50%", background: "rgba(255,255,255,0.1)", border: "1px solid rgba(255,255,255,0.2)", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <svg viewBox="0 0 24 24" width="13" height="13" stroke="white" strokeWidth="2.5" fill="none"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <button onClick={() => setCur(c => (c + 1) % donors.length)}
+          style={{ width: 28, height: 28, borderRadius: "50%", background: "rgba(255,255,255,0.1)", border: "1px solid rgba(255,255,255,0.2)", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <svg viewBox="0 0 24 24" width="13" height="13" stroke="white" strokeWidth="2.5" fill="none"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+    </div>
+  );
+}
 
 // ── Lightbox ──────────────────────────────────────────────────────────────────
 function Lightbox({ images, startIndex, onClose }) {
@@ -604,8 +654,6 @@ export default function DonatePoor() {
   const [langOpen, setLangOpen]   = useState(false);
   const [isMobile, setIsMobile]   = useState(false);
   const [headerVis, setHeaderVis] = useState(false);
-  const [selectedAmt, setSelectedAmt] = useState(501);
-  const [customAmt,   setCustomAmt]   = useState("");
 
   useEffect(() => {
     const check = () => setIsMobile(window.innerWidth < 720);
@@ -615,27 +663,20 @@ export default function DonatePoor() {
   }, []);
   useEffect(() => { const t = setTimeout(() => setHeaderVis(true), 60); return () => clearTimeout(t); }, []);
 
-  const finalAmt = customAmt || selectedAmt;
-
-  return (
+return (
     <div style={{ minHeight:"100vh", background:T.bg, fontFamily:T.font, color:T.text }}>
       <Navbar/>
 
       {/* ── Hero ── */}
       <div style={{
-        background:"linear-gradient(135deg,#0f1c3a 0%,#1a2d55 55%,#16a34a 100%)",
-        borderBottom:"3px solid #d97706",
+        background:"linear-gradient(135deg,#2c4a6e 0%,#3d6b9e 55%,#2d6a4f 100%)",
+        borderBottom:"2px solid rgba(217,119,6,0.3)",
         padding: isMobile ? "22px 14px 20px" : "32px 24px 26px",
         opacity: headerVis ? 1 : 0,
         transform: headerVis ? "none" : "translateY(-10px)",
         transition:"opacity 0.45s ease, transform 0.45s ease",
       }}>
         <div style={{ maxWidth:1100, margin:"0 auto" }}>
-          <div style={{ display:"flex", gap:0, marginBottom:12 }}>
-            {["#ff9933","#ffffff","#138808"].map((c,i)=>
-              <div key={i} style={{ flex:1, height:4, background:c }}/>
-            )}
-          </div>
           <div style={{ display:"grid", gridTemplateColumns: isMobile?"1fr":"1fr 1fr", gap:24, alignItems:"center" }}>
             <div>
               <span style={{ display:"inline-block", background:"rgba(217,119,6,0.2)", border:"1px solid rgba(217,119,6,0.4)", color:"#fbbf24", fontSize:"0.67rem", fontWeight:800, padding:"3px 12px", borderRadius:20, letterSpacing:"1px", marginBottom:12, fontFamily:T.font }}>
@@ -667,36 +708,9 @@ export default function DonatePoor() {
               </div>
             </div>
 
-            {/* Quick donate widget */}
-            <div style={{ background:"rgba(255,255,255,0.06)", borderRadius:14, border:"1px solid rgba(255,255,255,0.12)", padding:"20px", backdropFilter:"blur(8px)" }}>
-              <div style={{ fontFamily:T.font, fontWeight:800, color:"white", fontSize:"0.92rem", marginBottom:12 }}>
-                {lang==="mr" ? "⚡ त्वरित दान करा" : "⚡ Quick Donate"}
-              </div>
-              <div style={{ display:"grid", gridTemplateColumns:"repeat(4,1fr)", gap:7, marginBottom:10 }}>
-                {[251,501,1101,2501].map(amt => (
-                  <button key={amt} onClick={() => { setSelectedAmt(amt); setCustomAmt(""); }}
-                    style={{ padding:"8px 4px", borderRadius:8, border:"none", cursor:"pointer", fontFamily:T.font, fontSize:"0.75rem", fontWeight:700, transition:"all 0.15s",
-                      background: selectedAmt===amt && !customAmt ? "linear-gradient(135deg,#d97706,#f59e0b)" : "rgba(255,255,255,0.1)",
-                      color: selectedAmt===amt && !customAmt ? "white" : "rgba(255,255,255,0.75)",
-                      boxShadow: selectedAmt===amt && !customAmt ? "0 3px 10px rgba(217,119,6,0.4)" : "none",
-                    }}>
-                    ₹{amt.toLocaleString("en-IN")}
-                  </button>
-                ))}
-              </div>
-              <div style={{ position:"relative", marginBottom:10 }}>
-                <span style={{ position:"absolute", left:11, top:"50%", transform:"translateY(-50%)", color:"rgba(255,255,255,0.5)", fontSize:"0.85rem" }}>₹</span>
-                <input type="number" min="1" placeholder={lang==="mr"?"रक्कम लिहा":"Custom amount"} value={customAmt} onChange={e=>setCustomAmt(e.target.value)}
-                  style={{ width:"100%", padding:"9px 11px 9px 26px", background:"rgba(255,255,255,0.08)", border:"1px solid rgba(255,255,255,0.18)", borderRadius:8, color:"white", fontFamily:T.font, fontSize:"0.84rem", outline:"none", boxSizing:"border-box" }}/>
-              </div>
-              <button style={{ width:"100%", padding:"11px", background:"linear-gradient(135deg,#d97706,#f59e0b)", border:"none", borderRadius:24, color:"white", fontFamily:T.font, fontWeight:800, fontSize:"0.88rem", cursor:"pointer", boxShadow:"0 3px 14px rgba(217,119,6,0.45)", transition:"transform 0.15s" }}
-                onMouseEnter={e=>e.currentTarget.style.transform="scale(1.02)"}
-                onMouseLeave={e=>e.currentTarget.style.transform="scale(1)"}>
-                ₹{Number(finalAmt||0).toLocaleString("en-IN")} {lang==="mr" ? "दान करा →" : "Donate →"}
-              </button>
-              <p style={{ margin:"8px 0 0", textAlign:"center", fontSize:"0.63rem", color:"rgba(255,255,255,0.4)", fontFamily:T.font }}>
-                🔒 {lang==="mr" ? "८०जी करमुक्त · सुरक्षित पेमेंट" : "80G Tax Exempt · Secure Payment"}
-              </p>
+            {/* Right column: Donor Carousel */}
+            <div>
+              <DonorCarousel donors={DONORS} lang={lang} />
             </div>
           </div>
         </div>
@@ -704,33 +718,6 @@ export default function DonatePoor() {
 
       {/* ── Main body ── */}
       <div style={{ maxWidth:1100, margin:"0 auto", padding: isMobile?"14px 12px 80px":"26px 24px 80px", display:"flex", flexDirection:"column", gap:28 }}>
-
-        {/* ════ DONORS SECTION ════ */}
-        <div id="donors">
-          <SectionHead
-            mr="आमचे दाते — उदार हृदयाचे माणसे"
-            en="Our Generous Donors"
-            lang={lang}
-            accent="#d97706"
-          />
-          <CollapsibleSection
-            id="donors-grid"
-            title={lang==="mr" ? "दाते" : "Donors"}
-            icon="💛"
-            accentColor="#fef3c7"
-            isMobile={isMobile}
-            defaultOpen
-          >
-            <div style={{ display:"grid", gridTemplateColumns: isMobile ? "1fr" : "repeat(3,1fr)", gap:16 }}>
-              {DONORS.map((d,i) => (
-                <PersonCard key={d.id} person={d} index={i} lang={lang} mode="donor"/>
-              ))}
-            </div>
-          </CollapsibleSection>
-        </div>
-
-        {/* Divider */}
-        <div style={{ height:1, background:`linear-gradient(90deg,transparent,${T.borderDk},transparent)` }}/>
 
         {/* ════ NEEDY SECTION ════ */}
         <div id="needy">

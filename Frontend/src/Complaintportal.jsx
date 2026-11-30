@@ -46,7 +46,14 @@ const CATEGORIES = [
   { id:"trees",     icon:<Trees size={20}/>,         en:"Trees",           mr:"झाडे",            color:"#388e3c", soft:"#f1f8e9" },
   { id:"parking",   icon:<Car size={20}/>,           en:"Parking",         mr:"पार्किंग",        color:"#6a1b9a", soft:"#f3e5f5" },
   { id:"building",  icon:<Building size={20}/>,      en:"Construction",    mr:"बांधकाम",         color:"#795548", soft:"#efebe9" },
-  { id:"encroach",  icon:<ShieldAlert size={20}/>,   en:"Encroachment",    mr:"अतिक्रमण",        color:"#c62828", soft:"#ffebee" },
+  { id:"drainage",  icon:<Droplets size={20}/>,     en:"Drainage",        mr:"गटार",           color:"#1565c0", soft:"#e8f0fe" },
+  { id:"water",     icon:<Droplets size={20}/>,     en:"Water Supply",    mr:"पाणीपुरवठा",      color:"#0277bd", soft:"#e1f5fe" },
+  { id:"road",      icon:<Construction size={20}/>, en:"Roads",           mr:"रस्ते",           color:"#4527a0", soft:"#ede7f6" },
+  { id:"lights",    icon:<Zap size={20}/>,           en:"Street Lights",   mr:"दिवे",            color:"#e65100", soft:"#fff3e0" },
+  { id:"garbage",   icon:<Trash2 size={20}/>,        en:"Garbage",         mr:"कचरा",            color:"#2e7d32", soft:"#e8f5e9" },
+  { id:"trees",     icon:<Trees size={20}/>,         en:"Trees",           mr:"झाडे",            color:"#388e3c", soft:"#f1f8e9" },
+  { id:"parking",   icon:<Car size={20}/>,           en:"Parking",         mr:"पार्किंग",        color:"#6a1b9a", soft:"#f3e5f5" },
+  { id:"building",  icon:<Building size={20}/>,      en:"Construction",    mr:"बांधकाम",         color:"#795548", soft:"#efebe9" },
   { id:"noise",     icon:<WifiOff size={20}/>,       en:"Noise",           mr:"आवाज",            color:"#00838f", soft:"#e0f7fa" },
   { id:"stray",     icon:<MoreHorizontal size={20}/>,en:"Stray Animals",   mr:"भटके प्राणी",     color:"#558b2f", soft:"#f9fbe7" },
   { id:"other",     icon:<FileText size={20}/>,      en:"Other",           mr:"इतर",             color:"#455a64", soft:"#eceff1" },
@@ -210,7 +217,7 @@ function CatButton({ cat, selected, onClick, lang }) {
 
 // ─── Registration Form ────────────────────────────────────────────────────────
 function ComplaintForm({ lang, onClose }) {
-  const [form, setForm] = useState({ name:"", type:"", address:"", phone:"", photo:null });
+  const [form, setForm] = useState({ name:"", type:"", address:"", ward:"", photo:null });
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading]     = useState(false);
   const [trackId, setTrackId]     = useState("");
@@ -219,7 +226,7 @@ function ComplaintForm({ lang, onClose }) {
     name:    lang==="mr" ? "नांव"              : "Full Name",
     type:    lang==="mr" ? "कामाचे स्वरूप"    : "Complaint Type",
     address: lang==="mr" ? "पत्ता"            : "Address",
-    phone:   lang==="mr" ? "मो."              : "Mobile No.",
+    ward:    lang==="mr" ? "वॉर्ड नं."           : "Ward No.",
     photo:   lang==="mr" ? "फोटो अपलोड करा"  : "Upload Photo",
     submit:  lang==="mr" ? "तक्रार नोंदवा"    : "Submit Complaint",
     whatsapp:lang==="mr" ? "तुमची तक्रार अपलोड करा. तक्रारीच्या खाली दिनांक दिसली पाहिजे" : "Upload your complaint. The date should appear below the complaint.",
@@ -242,7 +249,7 @@ function ComplaintForm({ lang, onClose }) {
 
   const handleSubmit = e => {
     e.preventDefault();
-    if (!form.name || !form.phone) return;
+    if (!form.name || !form.ward) return;
     setLoading(true);
     const id = "NMC-2024-" + Math.floor(1000 + Math.random()*9000);
     setTimeout(() => { setLoading(false); setTrackId(id); setSubmitted(true); }, 1300);
@@ -276,7 +283,7 @@ function ComplaintForm({ lang, onClose }) {
       <p style={{ margin:"12px 0 0", fontSize:"0.76rem", color:T.textMuted }}>
         {lang==="mr" ? "हा क्रमांक जतन करा. तुमची तक्रार ७–१० कार्यदिवसांत सोडवली जाईल." : "Save this number. Your complaint will be resolved in 7–10 working days."}
       </p>
-      <button onClick={() => { setSubmitted(false); setForm({name:"",type:"",address:"",phone:"",photo:null}); }}
+      <button onClick={() => { setSubmitted(false); setForm({name:"",type:"",address:"",ward:"",photo:null}); }}
         style={{
           marginTop:18, background:T.govBlue, color:"white",
           border:"none", borderRadius:6, padding:"9px 20px",
@@ -432,8 +439,8 @@ export default function ComplaintPortal() {
 
       {/* ── Govt header bar ── */}
       <div style={{
-        background:`linear-gradient(90deg, ${T.govBlue} 0%, #00428a 50%, ${T.govBlueMid} 100%)`,
-        borderBottom:`3px solid ${T.accent}`,
+        background:`linear-gradient(90deg, #2c4a6e 0%, #3a5f8a 50%, #3d6b9e 100%)`,
+        borderBottom:`2px solid rgba(245,166,35,0.35)`,
         opacity: headerVis ? 1 : 0,
         transform: headerVis ? "none" : "translateY(-10px)",
         transition:"opacity 0.45s ease, transform 0.45s ease",
@@ -443,12 +450,6 @@ export default function ComplaintPortal() {
 
             {/* Title block */}
             <div>
-              {/* Govt stripe */}
-              <div style={{ display:"flex", gap:4, marginBottom:8 }}>
-                {["#ff9933","#ffffff","#138808"].map((c,i) => (
-                  <div key={i} style={{ width:28, height:5, background:c, borderRadius:2 }}/>
-                ))}
-              </div>
               <h1 style={{
                 margin:0, color:"white", fontWeight:900,
                 fontSize:"clamp(1.15rem,4vw,1.8rem)", lineHeight:1.2,
