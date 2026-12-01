@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { useState, useEffect } from 'react'
 import { useLang } from './useLang'
 
 const T = {
@@ -28,6 +29,48 @@ const TwitterSVG = () => (
     <path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/>
   </svg>
 );
+
+function ViewerCounter() {
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    const stored = parseInt(localStorage.getItem('site_visitors') || '0', 10);
+    const visited = sessionStorage.getItem('visited');
+    const next = visited ? stored : stored + 1;
+    if (!visited) {
+      localStorage.setItem('site_visitors', next);
+      sessionStorage.setItem('visited', '1');
+    }
+    setCount(next);
+  }, []);
+
+  return (
+    <div style={{ marginTop: 16 }}>
+      <h4 style={{ color: "white", fontWeight: 700, fontSize: "0.93rem", margin: "0 0 10px", fontFamily: T.font, display: "flex", alignItems: "center", gap: 6 }}>
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="white" strokeWidth="2">
+          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+          <circle cx="12" cy="12" r="3"/>
+        </svg>
+        Viewer
+      </h4>
+      <div style={{
+        display: "inline-flex", alignItems: "center", gap: 8,
+        background: "rgba(255,255,255,0.08)",
+        border: "1px solid rgba(255,255,255,0.18)",
+        borderRadius: 10, padding: "8px 16px",
+        width: "100%", boxSizing: "border-box",
+      }}>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#4ade80" strokeWidth="2">
+          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+          <circle cx="12" cy="12" r="3"/>
+        </svg>
+        <span style={{ color: "white", fontSize: "1rem", fontWeight: 900, letterSpacing: "0.5px", fontFamily: T.font }}>
+          {count.toLocaleString()}
+        </span>
+      </div>
+    </div>
+  );
+}
 
 export default function Footer() {
   const { t } = useLang();
@@ -142,6 +185,7 @@ export default function Footer() {
             }}>
               {t.quickContactBtn}
             </button>
+            <ViewerCounter />
           </div>
         </div>
       </div>

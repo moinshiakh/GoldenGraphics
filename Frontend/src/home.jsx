@@ -170,7 +170,7 @@ function HadeesTicker({ isEnglish }) {
             {items.map((h, i) => (
               <span
                 key={i}
-                className="inline-flex items-center gap-3 whitespace-nowrap italic"
+                className="inline-flex items-center gap-3 whitespace-nowrap"
                 style={{
                   padding: "0 32px",
                   color: "rgba(255,255,255,0.88)",

@@ -584,6 +584,7 @@ export default function JobPortal() {
       }}>
         <div style={{ maxWidth:1080, margin:"0 auto" }}>
           <div style={{ display:"flex", alignItems:"flex-start", justifyContent:"space-between", gap:12, marginBottom:18 }}>
+            <div>
               <h1 style={{
                 margin:0, fontSize:"clamp(1.5rem,5vw,2.1rem)",
                 fontWeight:900, color:"white", letterSpacing:"-0.5px",

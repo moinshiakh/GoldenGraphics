@@ -51,7 +51,7 @@ const TRANSLATIONS = {
   },
   mr: {
     // Navbar
-    brandName: "खुशहाल मुशायरा",
+    brandName: "खुशहाल मुशायरा (सुसंपन्न समाज)",
     brandSub: "सोशल वेलफेअर & चॅरिटेबल ट्रस्ट, महाराष्ट्र",
     donate: "दान करा",
     nav: {
