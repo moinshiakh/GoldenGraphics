@@ -1,768 +1,522 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useMemo, useState } from "react";
 import Navbar from "./navbar";
 import Footer from "./footer";
 import { useLang } from "./useLang";
 
-// ─── Design Tokens ────────────────────────────────────────────────────────────
-const T = {
-  bg:           "#f8faf5",
-  card:         "#ffffff",
-  border:       "#e2e8d8",
-  navy:         "#0d2236",
-  green:        "#1a6b35",
-  greenDark:    "#0f4a22",
-  greenMid:     "#22863a",
-  greenLight:   "#e8f5ee",
-  greenPale:    "#f0faf4",
-  saffron:      "#e87722",
-  saffronLight: "#fff3e0",
-  amber:        "#d97706",
-  gold:         "#f59e0b",
-  red:          "#dc2626",
-  pink:         "#db2777",
-  purple:       "#7c3aed",
-  teal:         "#0891b2",
-  font:         "'Noto Sans Devanagari','Inter','Segoe UI',system-ui,sans-serif",
-  shadow:       "0 2px 12px rgba(13,34,54,0.08)",
-  shadowMd:     "0 4px 20px rgba(13,34,54,0.12)",
-  shadowLg:     "0 8px 40px rgba(13,34,54,0.16)",
-  radius:       "12px",
-  radiusSm:     "8px",
-  radiusLg:     "18px",
-  radiusXl:     "24px",
+/*
+ * Tailwind CSS version of the Khushhaal Muashara marketplace.
+ * Keeps the original MAIN_CATS and PRODUCTS data below.
+ * Make sure Tailwind is configured in your React project.
+ */
+
+const MAIN_CATS = [
+  {
+    key:"handicrafts", icon:"🧵", color:"#db2777", soft:"#fdf2f8",
+    en:"Handicrafts & Textiles", mr:"हस्तकला व कापड",
+    subs:[
+      { key:"embroidery", icon:"🪡", en:"Embroidery & Zari",    mr:"भरतकाम व जरी"   },
+      { key:"handloom",   icon:"🧶", en:"Handloom Sarees",      mr:"हातमाग साड्या"   },
+      { key:"crochet",    icon:"🧷", en:"Crochet & Knitting",   mr:"क्रोशे व विणकाम"},
+      { key:"patchwork",  icon:"🪢", en:"Patchwork & Quilts",   mr:"पॅचवर्क व रजाई" },
+    ],
+  },
+  {
+    key:"food", icon:"🍱", color:"#d97706", soft:"#fffbeb",
+    en:"Home Food Products", mr:"घरगुती खाद्यपदार्थ",
+    subs:[
+      { key:"masala",   icon:"🌶️", en:"Spices & Masala",    mr:"मसाले"           },
+      { key:"pickle",   icon:"🫙", en:"Pickles & Chutney",  mr:"लोणचे व चटणी"   },
+      { key:"snacks",   icon:"🍘", en:"Snacks & Farsan",    mr:"स्नॅक्स व फरसाण" },
+      { key:"sweets",   icon:"🍮", en:"Sweets & Mithai",    mr:"मिठाई"           },
+    ],
+  },
+  {
+    key:"beauty", icon:"💄", color:"#9333ea", soft:"#faf5ff",
+    en:"Beauty & Wellness", mr:"सौंदर्य व आरोग्य",
+    subs:[
+      { key:"skincare",  icon:"🧴", en:"Skincare Products",  mr:"त्वचा काळजी"    },
+      { key:"haircare",  icon:"💆", en:"Hair Care",          mr:"केस काळजी"      },
+      { key:"herbal",    icon:"🌿", en:"Herbal Remedies",    mr:"हर्बल उपाय"     },
+      { key:"soap",      icon:"🧼", en:"Natural Soaps",      mr:"नैसर्गिक साबण"  },
+    ],
+  },
+  {
+    key:"fashion", icon:"👗", color:"#e11d48", soft:"#fff1f2",
+    en:"Fashion & Accessories", mr:"फॅशन व दागिने",
+    subs:[
+      { key:"jewellery", icon:"💍", en:"Jewellery",          mr:"दागिने"          },
+      { key:"bags",      icon:"👜", en:"Bags & Purses",      mr:"बॅग्ज"           },
+      { key:"dupatta",   icon:"🧣", en:"Dupattas & Stoles",  mr:"दुपट्टे व स्टोल"},
+      { key:"footwear",  icon:"👡", en:"Footwear",           mr:"पादत्राणे"       },
+    ],
+  },
+  {
+    key:"training", icon:"📚", color:"#0891b2", soft:"#ecfeff",
+    en:"Training & Courses", mr:"प्रशिक्षण",
+    subs:[
+      { key:"stitching",  icon:"🪡", en:"Tailoring & Stitching", mr:"शिवणकाम"       },
+      { key:"baking",     icon:"🎂", en:"Baking & Cooking",      mr:"बेकिंग"        },
+      { key:"beauty_crs", icon:"💅", en:"Beauty Course",         mr:"ब्यूटी कोर्स"  },
+      { key:"digital",    icon:"💻", en:"Digital Skills",        mr:"डिजिटल कौशल्य" },
+    ],
+  },
+  {
+    key:"home", icon:"🏠", color:"#16a34a", soft:"#f0fdf4",
+    en:"Home Decor & Gifts", mr:"घर सजावट व भेटवस्तू",
+    subs:[
+      { key:"decor",   icon:"🪔", en:"Home Decor Items",    mr:"घर सजावट"        },
+      { key:"gifts",   icon:"🎁", en:"Gift Packs & Combos", mr:"गिफ्ट पॅक"       },
+      { key:"candles", icon:"🕯️", en:"Candles & Diyas",     mr:"मेणबत्त्या व दिवे"},
+      { key:"pottery", icon:"🏺", en:"Pottery & Ceramics",  mr:"मातीकाम"         },
+    ],
+  },
+];
+
+/* ─── Products per sub-category ─────────────────────────────────────────── */
+const PRODUCTS = {
+  embroidery: [
+    { id:1,  name_en:"Phulkari Dupatta",       name_mr:"फुलकारी दुपट्टा",        price:"₹899",  mrp:"₹1,400", img:"https://images.unsplash.com/photo-1610189020876-25c2d5ff0c01?w=400&q=75", badge:"Handmade" },
+    { id:2,  name_en:"Embroidered Cushion",    name_mr:"भरतकाम उशी",             price:"₹499",  mrp:"₹750",   img:"https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400&q=75", badge:"Popular"  },
+    { id:3,  name_en:"Zari Work Blouse",       name_mr:"जरी वर्क ब्लाऊज",        price:"₹699",  mrp:"₹1,100", img:"https://images.unsplash.com/photo-1583338851170-8a21f92ce577?w=400&q=75", badge:"New"      },
+    { id:4,  name_en:"Hand Embroidered Bag",   name_mr:"हस्तनिर्मित बॅग",         price:"₹599",  mrp:"₹999",   img:"https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=400&q=75", badge:null       },
+  ],
+  handloom:   [
+    { id:5,  name_en:"Cotton Handloom Saree",  name_mr:"कापूस हातमाग साडी",      price:"₹1,299",mrp:"₹2,000", img:"https://images.unsplash.com/photo-1610189020876-25c2d5ff0c01?w=400&q=75", badge:"Trending" },
+    { id:6,  name_en:"Paithani Dupatta",       name_mr:"पैठणी दुपट्टा",          price:"₹2,499",mrp:"₹3,500", img:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=400&q=75", badge:"Premium"  },
+    { id:7,  name_en:"Silk Stole",             name_mr:"सिल्क स्टोल",            price:"₹799",  mrp:"₹1,200", img:"https://images.unsplash.com/photo-1562572159-4efd90ac7f19?w=400&q=75", badge:null       },
+  ],
+  crochet:    [
+    { id:8,  name_en:"Crochet Clutch Bag",     name_mr:"क्रोशे क्लच बॅग",        price:"₹349",  mrp:"₹550",   img:"https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=400&q=75", badge:"New"      },
+    { id:9,  name_en:"Woolen Baby Blanket",    name_mr:"लोकरी बाळ ब्लँकेट",      price:"₹549",  mrp:"₹850",   img:"https://images.unsplash.com/photo-1522771930-78848d9293e8?w=400&q=75", badge:"Popular"  },
+  ],
+  patchwork:  [
+    { id:10, name_en:"Patchwork Quilt",        name_mr:"पॅचवर्क रजाई",           price:"₹1,499",mrp:"₹2,200", img:"https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400&q=75", badge:"Handmade" },
+    { id:11, name_en:"Patchwork Tote Bag",     name_mr:"पॅचवर्क टोट बॅग",        price:"₹449",  mrp:"₹700",   img:"https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=400&q=75", badge:null       },
+  ],
+  masala:     [
+    { id:12, name_en:"Home Masala Set 5 Types",name_mr:"घरगुती मसाला सेट",        price:"₹299",  mrp:"₹449",   img:"https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=400&q=75", badge:"Bestseller"},
+    { id:13, name_en:"Garam Masala 100g",      name_mr:"गरम मसाला 100g",         price:"₹89",   mrp:"₹130",   img:"https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?w=400&q=75", badge:"Fresh"    },
+    { id:14, name_en:"Biryani Masala 50g",     name_mr:"बिर्याणी मसाला 50g",     price:"₹69",   mrp:"₹99",    img:"https://images.unsplash.com/photo-1562967914-608f82629710?w=400&q=75", badge:"Popular"  },
+    { id:15, name_en:"Chaat Masala 100g",      name_mr:"चाट मसाला 100g",         price:"₹59",   mrp:"₹90",    img:"https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=400&q=75", badge:null       },
+  ],
+  pickle:     [
+    { id:16, name_en:"Mixed Pickle 500g",      name_mr:"मिश्रित लोणचे 500g",      price:"₹149",  mrp:"₹220",   img:"https://images.unsplash.com/photo-1571680322279-a226e6a4cc2a?w=400&q=75", badge:"Popular"  },
+    { id:17, name_en:"Mango Pickle 500g",      name_mr:"आंबा लोणचे 500g",         price:"₹169",  mrp:"₹250",   img:"https://images.unsplash.com/photo-1553279768-865429fa0078?w=400&q=75", badge:"Trending" },
+    { id:18, name_en:"Green Chilli Chutney",   name_mr:"हिरवी मिरची चटणी",        price:"₹79",   mrp:"₹120",   img:"https://images.unsplash.com/photo-1540420773420-3366772f4999?w=400&q=75", badge:null       },
+  ],
+  snacks:     [
+    { id:19, name_en:"Millet Cookies 250g",    name_mr:"मिलेट कुकीज 250g",        price:"₹149",  mrp:"₹199",   img:"https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=400&q=75", badge:"Healthy"  },
+    { id:20, name_en:"Chakli Pack 200g",       name_mr:"चकली पॅक 200g",           price:"₹99",   mrp:"₹150",   img:"https://images.unsplash.com/photo-1626804475297-41608ea09aeb?w=400&q=75", badge:"Popular"  },
+    { id:21, name_en:"Ladoo Mix Box",          name_mr:"लाडू मिक्स बॉक्स",        price:"₹299",  mrp:"₹450",   img:"https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=75", badge:"Festive"  },
+  ],
+  sweets:     [
+    { id:22, name_en:"Puran Poli (6 pcs)",     name_mr:"पुरण पोळी 6 नग",          price:"₹199",  mrp:"₹299",   img:"https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=400&q=75", badge:"Homemade" },
+    { id:23, name_en:"Modak Box (12 pcs)",     name_mr:"मोदक बॉक्स 12 नग",        price:"₹299",  mrp:"₹450",   img:"https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=75", badge:"Popular"  },
+  ],
+  skincare:   [
+    { id:24, name_en:"Haldi-Chandan Face Pack",name_mr:"हळद-चंदन फेस पॅक",       price:"₹199",  mrp:"₹299",   img:"https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=400&q=75", badge:"Natural"  },
+    { id:25, name_en:"Rose Water 100ml",       name_mr:"गुलाब पाणी 100ml",        price:"₹99",   mrp:"₹150",   img:"https://images.unsplash.com/photo-1541643600914-78b084683702?w=400&q=75", badge:"Popular"  },
+    { id:26, name_en:"Aloe Vera Gel 150g",     name_mr:"कोरफड जेल 150g",         price:"₹149",  mrp:"₹220",   img:"https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=400&q=75", badge:"Organic"  },
+  ],
+  haircare:   [
+    { id:27, name_en:"Amla Hair Oil 200ml",    name_mr:"आवळा केस तेल 200ml",      price:"₹149",  mrp:"₹220",   img:"https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=400&q=75", badge:"Popular"  },
+    { id:28, name_en:"Brahmi Powder 100g",     name_mr:"ब्राह्मी पावडर 100g",     price:"₹99",   mrp:"₹149",   img:"https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=400&q=75", badge:"Herbal"   },
+  ],
+  herbal:     [
+    { id:29, name_en:"Tulsi-Ginger Kadha",     name_mr:"तुळस-आले काढा",           price:"₹129",  mrp:"₹199",   img:"https://images.unsplash.com/photo-1534353436294-0dbd4bdac845?w=400&q=75", badge:"Immunity" },
+    { id:30, name_en:"Herbal Tea 100g",        name_mr:"हर्बल चहा 100g",          price:"₹149",  mrp:"₹220",   img:"https://images.unsplash.com/photo-1565357023885-6be8f2e72bc3?w=400&q=75", badge:"Healthy"  },
+  ],
+  soap:       [
+    { id:31, name_en:"Neem Handmade Soap",     name_mr:"कडुनिंब हस्तनिर्मित साबण",price:"₹89",   mrp:"₹130",   img:"https://images.unsplash.com/photo-1602928321679-560bb453f190?w=400&q=75", badge:"Handmade" },
+    { id:32, name_en:"Lavender Soap Pack 3",   name_mr:"लॅव्हेंडर साबण पॅक 3",   price:"₹199",  mrp:"₹299",   img:"https://images.unsplash.com/photo-1612817288484-6f916006741a?w=400&q=75", badge:"Popular"  },
+    { id:33, name_en:"Charcoal Detox Soap",    name_mr:"चारकोल डिटॉक्स साबण",    price:"₹99",   mrp:"₹149",   img:"https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?w=400&q=75", badge:null       },
+  ],
+  jewellery:  [
+    { id:34, name_en:"Terracotta Earrings",    name_mr:"टेराकोटा इयरिंग",         price:"₹199",  mrp:"₹299",   img:"https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=400&q=75", badge:"Handmade" },
+    { id:35, name_en:"Thread Bangle Set",      name_mr:"धागा बांगडी सेट",         price:"₹149",  mrp:"₹220",   img:"https://images.unsplash.com/photo-1573408301185-9519f94816b5?w=400&q=75", badge:"Popular"  },
+    { id:36, name_en:"Meenakari Necklace",     name_mr:"मीनाकारी नेकलेस",         price:"₹599",  mrp:"₹899",   img:"https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=400&q=75", badge:"Trending" },
+  ],
+  bags:       [
+    { id:37, name_en:"Jute Shoulder Bag",      name_mr:"ज्यूट शोल्डर बॅग",        price:"₹349",  mrp:"₹550",   img:"https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=400&q=75", badge:"Eco-Friendly"},
+    { id:38, name_en:"Embroidered Clutch",     name_mr:"भरतकाम क्लच",             price:"₹299",  mrp:"₹450",   img:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=400&q=75", badge:"Popular"  },
+  ],
+  dupatta:    [
+    { id:39, name_en:"Bandhani Dupatta",       name_mr:"बंधानी दुपट्टा",           price:"₹499",  mrp:"₹750",   img:"https://images.unsplash.com/photo-1562572159-4efd90ac7f19?w=400&q=75", badge:"Trending" },
+    { id:40, name_en:"Chiffon Printed Stole",  name_mr:"शिफॉन प्रिंटेड स्टोल",    price:"₹299",  mrp:"₹450",   img:"https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=400&q=75", badge:"Popular"  },
+  ],
+  footwear:   [
+    { id:41, name_en:"Kolhapuri Chappal",      name_mr:"कोल्हापुरी चप्पल",         price:"₹699",  mrp:"₹1,100", img:"https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=400&q=75", badge:"Craft"    },
+    { id:42, name_en:"Embroidered Juttis",     name_mr:"भरतकाम जुत्ती",           price:"₹599",  mrp:"₹899",   img:"https://images.unsplash.com/photo-1515955656352-a1fa3ffcd111?w=400&q=75", badge:"Handmade" },
+  ],
+  stitching:  [
+    { id:43, name_en:"Tailoring Basics (1 Mo)",name_mr:"शिवणकाम बेसिक (1 महिना)", price:"₹1,500",mrp:"₹2,500", img:"https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=400&q=75", badge:"Enroll"   },
+    { id:44, name_en:"Advanced Blouse Design", name_mr:"अॅडव्हान्स ब्लाऊज डिझाइन",price:"₹2,000",mrp:"₹3,000", img:"https://images.unsplash.com/photo-1483985988355-763728e1935b?w=400&q=75", badge:"Popular"  },
+  ],
+  baking:     [
+    { id:45, name_en:"Home Baking Course",     name_mr:"होम बेकिंग कोर्स",         price:"₹1,200",mrp:"₹2,000", img:"https://images.unsplash.com/photo-1486427944299-d1955d23e34d?w=400&q=75", badge:"Trending" },
+    { id:46, name_en:"Cake Decoration Class",  name_mr:"केक डेकोरेशन क्लास",      price:"₹800",  mrp:"₹1,200", img:"https://images.unsplash.com/photo-1587563871167-1ee9c731aefb?w=400&q=75", badge:"Popular"  },
+  ],
+  beauty_crs: [
+    { id:47, name_en:"Makeup Artist Course",   name_mr:"मेकअप आर्टिस्ट कोर्स",    price:"₹3,000",mrp:"₹5,000", img:"https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=400&q=75", badge:"Enroll"   },
+    { id:48, name_en:"Mehendi Design Course",  name_mr:"मेहेंदी डिझाइन कोर्स",    price:"₹1,500",mrp:"₹2,500", img:"https://images.unsplash.com/photo-1557825835-70d97c4aa567?w=400&q=75", badge:"Popular"  },
+  ],
+  digital:    [
+    { id:49, name_en:"Social Media Marketing", name_mr:"सोशल मीडिया मार्केटिंग",   price:"₹2,000",mrp:"₹3,500", img:"https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?w=400&q=75", badge:"Trending" },
+    { id:50, name_en:"Basic Computer Skills",  name_mr:"बेसिक कॉम्प्युटर कोर्स",   price:"₹1,000",mrp:"₹1,800", img:"https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=400&q=75", badge:"Enroll"   },
+  ],
+  decor:      [
+    { id:51, name_en:"Terracotta Diya Set",    name_mr:"टेराकोटा दिवा सेट",        price:"₹299",  mrp:"₹450",   img:"https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=400&q=75", badge:"Festive"  },
+    { id:52, name_en:"Warli Art Frame",        name_mr:"वारली आर्ट फ्रेम",          price:"₹499",  mrp:"₹750",   img:"https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=400&q=75", badge:"Handmade" },
+    { id:53, name_en:"Macramé Wall Hanging",   name_mr:"मॅक्रेमे वॉल हँगिंग",      price:"₹699",  mrp:"₹1,100", img:"https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=400&q=75", badge:"Popular"  },
+  ],
+  gifts:      [
+    { id:54, name_en:"Festive Hamper Box",     name_mr:"उत्सव हॅम्पर बॉक्स",       price:"₹999",  mrp:"₹1,500", img:"https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=400&q=75", badge:"Popular"  },
+    { id:55, name_en:"Women's Gift Set",       name_mr:"महिला गिफ्ट सेट",           price:"₹699",  mrp:"₹1,000", img:"https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=400&q=75", badge:"New"      },
+  ],
+  candles:    [
+    { id:56, name_en:"Soy Wax Candle Set",     name_mr:"सोय वॅक्स मेणबत्ती सेट",   price:"₹349",  mrp:"₹550",   img:"https://images.unsplash.com/photo-1602874801006-eda98eb8b4a1?w=400&q=75", badge:"Handmade" },
+    { id:57, name_en:"Terracotta Diya 12pc",   name_mr:"टेराकोटा दिवे 12 नग",      price:"₹199",  mrp:"₹299",   img:"https://images.unsplash.com/photo-1571580486319-7a37dcbff4ff?w=400&q=75", badge:"Festive"  },
+  ],
+  pottery:    [
+    { id:58, name_en:"Hand-painted Pot",       name_mr:"हाताने रंगवलेले भांडे",     price:"₹499",  mrp:"₹750",   img:"https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=400&q=75", badge:"Craft"    },
+    { id:59, name_en:"Clay Cup Set (6 pcs)",   name_mr:"मातीचे कप 6 नग",            price:"₹399",  mrp:"₹600",   img:"https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=400&q=75", badge:"Handmade" },
+  ],
 };
 
-// ─── Global Styles ────────────────────────────────────────────────────────────
-const STYLES = `
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800;900&display=swap');
-*,*::before,*::after{box-sizing:border-box;}
-body{font-family:${T.font};background:${T.bg};margin:0;}
 
-@keyframes fadeUp    {from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
-@keyframes fadeLeft  {from{opacity:0;transform:translateX(20px);}to{opacity:1;transform:translateX(0);}}
-@keyframes fadeRight {from{opacity:0;transform:translateX(-20px);}to{opacity:1;transform:translateX(0);}}
-@keyframes scaleIn   {from{opacity:0;transform:scale(.88);}to{opacity:1;transform:scale(1);}}
-@keyframes float     {0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
-@keyframes pulse     {0%,100%{box-shadow:0 0 0 0 rgba(26,107,53,.45);}50%{box-shadow:0 0 0 14px rgba(26,107,53,0);}}
-@keyframes pulseSaffron{0%,100%{box-shadow:0 0 0 0 rgba(232,119,34,.45);}50%{box-shadow:0 0 0 14px rgba(232,119,34,0);}}
-@keyframes shimmer   {0%{background-position:-600px 0;}100%{background-position:600px 0;}}
-@keyframes globeBounce{0%,100%{transform:translateY(0) scale(1);}50%{transform:translateY(-5px) scale(1.07);}}
-@keyframes spin      {from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
-@keyframes leafSway  {0%,100%{transform:rotate(-6deg);}50%{transform:rotate(6deg);}}
-@keyframes cartBounce{0%{transform:scale(1);}40%{transform:scale(1.25);}70%{transform:scale(.9);}100%{transform:scale(1);}}
-@keyframes marqueeL  {from{transform:translateX(0);}to{transform:translateX(-50%);}}
-@keyframes badgePop  {0%{transform:scale(.7);opacity:0;}60%{transform:scale(1.15);}100%{transform:scale(1);opacity:1;}}
 
-/* buttons */
-.btn-green{background:linear-gradient(135deg,${T.green} 0%,${T.greenDark} 100%);color:#fff;border:none;border-radius:${T.radius};padding:13px 26px;font-family:${T.font};font-weight:700;font-size:.9rem;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:all .22s ease;box-shadow:0 4px 16px rgba(26,107,53,.3);}
-.btn-green:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(26,107,53,.45);}
-.btn-saffron{background:linear-gradient(135deg,${T.saffron},${T.amber});color:#fff;border:none;border-radius:${T.radius};padding:11px 22px;font-family:${T.font};font-weight:700;font-size:.88rem;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:all .2s ease;box-shadow:0 4px 16px rgba(232,119,34,.3);}
-.btn-saffron:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(232,119,34,.45);}
-.btn-outline-green{background:transparent;color:${T.green};border:2px solid ${T.green};border-radius:${T.radius};padding:10px 20px;font-family:${T.font};font-weight:600;font-size:.85rem;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:all .2s ease;}
-.btn-outline-green:hover{background:${T.green};color:#fff;}
-.btn-cart{background:${T.green};color:#fff;border:none;border-radius:${T.radiusSm};padding:8px 14px;font-family:${T.font};font-weight:700;font-size:.8rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;width:100%;transition:all .2s ease;}
-.btn-cart:hover{background:${T.greenDark};transform:scale(1.02);}
-.btn-cart:active .cart-icon{animation:cartBounce .35s ease;}
+const BADGE_COLOR = {
+  Bestseller: "bg-rose-50 text-rose-700", Popular: "bg-violet-50 text-violet-700",
+  New: "bg-sky-50 text-sky-700", Trending: "bg-pink-50 text-pink-700",
+  Handmade: "bg-fuchsia-50 text-fuchsia-700", Healthy: "bg-green-50 text-green-700",
+  Organic: "bg-emerald-50 text-emerald-700", Natural: "bg-cyan-50 text-cyan-700",
+  Herbal: "bg-green-50 text-green-700", Festive: "bg-amber-50 text-amber-700",
+  Premium: "bg-orange-50 text-orange-700", Fresh: "bg-teal-50 text-teal-700",
+  Enroll: "bg-sky-50 text-sky-700", Craft: "bg-yellow-50 text-yellow-800",
+  Immunity: "bg-lime-50 text-lime-700", "Eco-Friendly": "bg-green-50 text-green-700",
+  Homemade: "bg-purple-50 text-purple-700",
+};
 
-/* cards */
-.product-card{transition:transform .22s ease,box-shadow .22s ease;cursor:pointer;}
-.product-card:hover{transform:translateY(-5px);box-shadow:${T.shadowLg};}
-.cat-circle{transition:transform .2s cubic-bezier(.34,1.56,.64,1),box-shadow .2s ease;cursor:pointer;}
-.cat-circle:hover{transform:scale(1.09);box-shadow:${T.shadowMd};}
-.benefit-card{transition:transform .18s ease,box-shadow .18s ease;}
-.benefit-card:hover{transform:translateY(-3px);box-shadow:${T.shadowMd};}
-.testimonial-card{transition:transform .2s ease,box-shadow .2s ease;}
-.testimonial-card:hover{transform:translateY(-4px);box-shadow:${T.shadowLg};}
+const TEXT = {
+  en: {
+    topOffer: "A little something special — discover products made by women entrepreneurs",
+    search: "Search products, categories and more",
+    heroKicker: "KHUSHHAAL MUASHARA MARKETPLACE",
+    heroTitle: "Beautifully made.\nMeaningfully chosen.",
+    heroText: "Discover handmade treasures, homemade favourites and creative work from women entrepreneurs across Maharashtra.",
+    shopNow: "Shop now", explore: "Explore collections",
+    shopCategory: "Shop by category", categorySub: "Find something special in every collection",
+    offers: "Offers & highlights", offerOne: "Special finds, made with love", offerOneSub: "Discover unique handmade products",
+    offerTwo: "Support local women entrepreneurs", offerTwoSub: "Every purchase makes a difference",
+    offerThree: "Learn a skill. Build a future.", offerThreeSub: "Explore our training programmes",
+    shopPrice: "Shop by price", under500: "Under ₹500", range500: "₹500 – ₹1,000", range1000: "₹1,000 – ₹2,000", above2000: "Above ₹2,000",
+    best: "Bestsellers", bestSub: "Loved by our community",
+    new: "New arrivals", newSub: "Fresh finds from our latest collections",
+    viewAll: "View all", add: "Add to cart", added: "Added", wishlist: "Add to wishlist",
+    all: "All products", products: "products", noResults: "No products found. Try another search.",
+    story: "Made by her. Chosen by you.", storyText: "Behind every product is a woman with a skill, a story and a dream. Your purchase helps her take the next step.",
+    meet: "Discover the community", joinTitle: "Are you a woman entrepreneur?",
+    joinText: "Showcase your creations and reach customers who value handmade, homegrown and thoughtfully crafted products.",
+    join: "Become a seller", trust: "Khushhaal Muashara Social Welfare & Charitable Trust · Maharashtra",
+    promise1: "Thoughtfully made", promise2: "Women-led businesses", promise3: "Made with care",
+    searchResults: "Search results", clear: "Clear filters",
+  },
+  mr: {
+    topOffer: "महिला उद्योजकांनी तयार केलेली खास उत्पादने शोधा",
+    search: "उत्पादने आणि श्रेणी शोधा",
+    heroKicker: "खुशहाल मुआशरा मार्केटप्लेस",
+    heroTitle: "सुंदर निर्मिती.\nमनापासून निवड.",
+    heroText: "महाराष्ट्रातील महिला उद्योजकांनी तयार केलेली हस्तनिर्मित उत्पादने, घरगुती पदार्थ आणि कलात्मक वस्तू शोधा.",
+    shopNow: "आता खरेदी करा", explore: "सर्व संग्रह पाहा",
+    shopCategory: "श्रेणीनुसार खरेदी", categorySub: "प्रत्येक संग्रहात काहीतरी खास",
+    offers: "ऑफर्स आणि खास वैशिष्ट्ये", offerOne: "प्रेमाने तयार केलेली खास उत्पादने", offerOneSub: "अनोखी हस्तनिर्मित उत्पादने पाहा",
+    offerTwo: "स्थानिक महिला उद्योजकांना साथ द्या", offerTwoSub: "तुमची प्रत्येक खरेदी महत्त्वाची",
+    offerThree: "कौशल्य शिका. भविष्य घडवा.", offerThreeSub: "प्रशिक्षण कार्यक्रम पाहा",
+    shopPrice: "किमतीनुसार खरेदी", under500: "₹५०० पेक्षा कमी", range500: "₹५०० – ₹१,०००", range1000: "₹१,००० – ₹२,०००", above2000: "₹२,००० पेक्षा जास्त",
+    best: "लोकप्रिय उत्पादने", bestSub: "आपल्या ग्राहकांची पसंती",
+    new: "नवीन उत्पादने", newSub: "नवीन संग्रहातील खास वस्तू",
+    viewAll: "सर्व पाहा", add: "कार्टमध्ये जोडा", added: "जोडले", wishlist: "विशलिस्टमध्ये जोडा",
+    all: "सर्व उत्पादने", products: "उत्पादने", noResults: "उत्पादने सापडली नाहीत. पुन्हा शोधा.",
+    story: "तिची निर्मिती. तुमची पसंती.", storyText: "प्रत्येक उत्पादनामागे एका महिलेचे कौशल्य, कथा आणि स्वप्न आहे. तुमची खरेदी तिच्या प्रगतीला हातभार लावते.",
+    meet: "समुदाय जाणून घ्या", joinTitle: "तुम्ही महिला उद्योजक आहात का?",
+    joinText: "तुमची उत्पादने सादर करा आणि हस्तनिर्मित व मनापासून तयार केलेल्या वस्तूंची कदर करणाऱ्या ग्राहकांपर्यंत पोहोचा.",
+    join: "विक्रेता म्हणून सामील व्हा", trust: "खुशहाल मुआशरा सोशल वेलफेअर अँड चॅरिटेबल ट्रस्ट · महाराष्ट्र",
+    promise1: "काळजीपूर्वक निर्मिती", promise2: "महिला उद्योजकांचा व्यवसाय", promise3: "मनापासून तयार केलेले",
+    searchResults: "शोध परिणाम", clear: "फिल्टर काढा",
+  },
+};
 
-/* ticker */
-.ticker-wrap{overflow:hidden;background:${T.green};border-bottom:3px solid ${T.saffron};}
-.ticker-track{display:flex;gap:48px;white-space:nowrap;animation:marqueeL 20s linear infinite;}
-.ticker-track:hover{animation-play-state:paused;}
+const money = (value) => Number(String(value || "").replace(/[^\d.]/g, "")) || 0;
+const allProducts = Object.entries(PRODUCTS).flatMap(([subcategory, items]) =>
+  items.map((item) => ({ ...item, subcategory }))
+);
 
-/* check items */
-.chk{display:flex;align-items:flex-start;gap:8px;margin-bottom:7px;font-size:.84rem;color:#374151;}
-.chk-dot{width:18px;height:18px;border-radius:50%;background:${T.green};color:#fff;display:flex;align-items:center;justify-content:center;font-size:10px;flex-shrink:0;margin-top:1px;}
-
-/* section title flourish */
-.section-title{text-align:center;margin-bottom:20px;}
-.section-title h2{font-size:clamp(1.2rem,3vw,1.6rem);color:${T.navy};fontWeight:800;margin:0 0 4px;display:inline-flex;align-items:center;gap:10px;}
-.section-title .leaf{font-size:1.1rem;animation:leafSway 2.5s ease-in-out infinite;display:inline-block;}
-
-/* globefab */
-.globe-fab{animation:globeBounce 3s ease-in-out infinite;transition:box-shadow .15s ease;}
-.globe-fab:hover{animation:none;transform:scale(1.12);box-shadow:0 6px 24px rgba(232,119,34,.55)!important;}
-
-/* badge */
-.bestseller-badge{animation:badgePop .4s cubic-bezier(.34,1.56,.64,1) both;}
-
-@media(max-width:720px){
-  .desktop-only{display:none!important;}
-  .hero-grid{grid-template-columns:1fr!important;}
-  .cats-grid{grid-template-columns:repeat(5,1fr)!important;}
-  .products-grid{grid-template-columns:repeat(2,1fr)!important;}
-  .benefits-grid{grid-template-columns:repeat(2,1fr)!important;}
-  .two-col{grid-template-columns:1fr!important;}
-  .stats-grid{grid-template-columns:repeat(2,1fr)!important;}
-  .footer-cta-grid{grid-template-columns:1fr!important;}
-  .testimonials-grid{grid-template-columns:1fr!important;}
-}
-@media(min-width:721px){.mobile-only{display:none!important;}}
-`;
-
-// ─── Data ─────────────────────────────────────────────────────────────────────
-const CATEGORIES = [
-  { id:1,  icon:"🌶️", img:"https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=200&q=70", name_mr:"मसाला और पाउडर",          name_en:"Spices & Powder",        color:"#dc2626" },
-  { id:2,  icon:"🥭", img:"https://images.unsplash.com/photo-1571680322279-a226e6a4cc2a?w=200&q=70", name_mr:"आचार, चटनी और सॉस",        name_en:"Pickles, Chutney & Sauce",color:"#d97706" },
-  { id:3,  icon:"🌾", img:"https://images.unsplash.com/photo-1586201375761-83865001e31c?w=200&q=70", name_mr:"अनाज और दालें",            name_en:"Grains & Pulses",         color:"#ca8a04" },
-  { id:4,  icon:"🍃", img:"https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=200&q=70", name_mr:"हेल्दी स्नैक्स और मिलेट",    name_en:"Healthy Snacks & Millets", color:"#16a34a" },
-  { id:5,  icon:"🍵", img:"https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=200&q=70", name_mr:"हर्बल टी और हेल्थ ड्रिंक",  name_en:"Herbal Tea & Health Drink",color:"#0891b2" },
-  { id:6,  icon:"🛢️", img:"https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=200&q=70", name_mr:"तेल और घरेलू उत्पाद",       name_en:"Oil & Household Products", color:"#ea580c" },
-  { id:7,  icon:"🧴", img:"https://images.unsplash.com/photo-1556228720-195a672e8a03?w=200&q=70", name_mr:"पर्सनल केयर उत्पाद",         name_en:"Personal Care Products",  color:"#db2777" },
-  { id:8,  icon:"🧹", img:"https://images.unsplash.com/photo-1563453392212-326f5e854473?w=200&q=70", name_mr:"हाउसहोल्ड क्लीनिंग",        name_en:"Household Cleaning",      color:"#7c3aed" },
-  { id:9,  icon:"🤲", img:"https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=200&q=70", name_mr:"हस्तनिर्मित उत्पाद",         name_en:"Handmade Products",       color:"#b45309" },
-  { id:10, icon:"🎁", img:"https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=200&q=70", name_mr:"गिफ्ट पैक और कॉम्बो",       name_en:"Gift Packs & Combos",     color:"#e11d48" },
-];
-
-const PRODUCTS = [
-  { id:1, name_mr:"घरगुती मसाला सेट (5 प्रकार)",    name_en:"Home Masala Set (5 Types)",      price:299, mrp:349, img:"https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=300&q=75", badge_mr:"बेस्टसेलर", badge_en:"Bestseller", badgeColor:T.saffron, unit_mr:"1 सेट",    unit_en:"1 Set" },
-  { id:2, name_mr:"होममेड मिक्स आचार (500 gm)",     name_en:"Homemade Mix Pickle (500 gm)",   price:199, mrp:249, img:"https://images.unsplash.com/photo-1571680322279-a226e6a4cc2a?w=300&q=75", badge_mr:"नई",       badge_en:"New",       badgeColor:T.green,   unit_mr:"500 gm",  unit_en:"500 gm" },
-  { id:3, name_mr:"मिलेट कुकीज़ (250 gm)",           name_en:"Millet Cookies (250 gm)",        price:149, mrp:199, img:"https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=300&q=75", badge_mr:"हेल्दी",   badge_en:"Healthy",   badgeColor:T.teal,    unit_mr:"250 gm",  unit_en:"250 gm" },
-  { id:4, name_mr:"हर्बल टी (100 gm)",               name_en:"Herbal Tea (100 gm)",            price:129, mrp:169, img:"https://images.unsplash.com/photo-1534353436294-0dbd4bdac845?w=300&q=75", badge_mr:"नेचुरल",   badge_en:"Natural",   badgeColor:"#16a34a", unit_mr:"100 gm",  unit_en:"100 gm" },
-  { id:5, name_mr:"कोल्ड प्रेस्ड तेल (1 Ltr)",       name_en:"Cold Pressed Oil (1 Ltr)",       price:299, mrp:349, img:"https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=300&q=75", badge_mr:"ऑर्गेनिक", badge_en:"Organic",   badgeColor:T.green,   unit_mr:"1 Ltr",   unit_en:"1 Ltr" },
-  { id:6, name_mr:"नेचुरल हर्बल साबुन (Pack of 4)",  name_en:"Natural Herbal Soap (Pack of 4)", price:199, mrp:249, img:"https://images.unsplash.com/photo-1602928321679-560bb453f190?w=300&q=75", badge_mr:"हस्तनिर्मित",badge_en:"Handmade",  badgeColor:T.purple,  unit_mr:"Pack of 4",unit_en:"Pack of 4" },
-];
-
-const BENEFITS = [
-  { icon:"👩",  color:T.pink,    bg:"#fdf2f8", title_mr:"महिलाओं के लिए विशेष अवसर",   title_en:"Special Opportunities for Women"  },
-  { icon:"📈",  color:T.green,   bg:T.greenPale, title_mr:"घरेलू व्यवसाय की ट्रेनिंग", title_en:"Home Business Training"           },
-  { icon:"💰",  color:T.saffron, bg:T.saffronLight, title_mr:"कम निवेश अधिक आय",       title_en:"Low Investment High Income"       },
-  { icon:"🏠",  color:T.blue,    bg:"#eff6ff", title_mr:"घर बैठे काम की सुविधा",       title_en:"Work from Home Convenience"       },
-  { icon:"🌿",  color:T.teal,    bg:"#f0fdfa", title_mr:"गुणवत्तापूर्ण FMCG उत्पाद",   title_en:"Quality FMCG Products"            },
-  { icon:"❤️",  color:T.red,     bg:"#fef2f2", title_mr:"सामाजिक उद्देश्य से जुड़ाव",  title_en:"Connection to Social Purpose"     },
-];
-
-const TESTIMONIALS = [
-  { name_mr:"सना शेख",    name_en:"Sana Shaikh",   city_mr:"कराड, महाराष्ट्र", city_en:"Karad, Maharashtra", stars:5, img:"https://i.pravatar.cc/80?img=47", color:T.pink,
-    text_mr:"ट्रस्ट की ट्रेनिंग से मैंने घर से मसाला बनाकर ऑनलाइन बेचना शुरू किया। अब मैं आत्मनिर्भर हूँ।",
-    text_en:"With the Trust's training I started making spices at home and selling online. Now I'm self-reliant." },
-  { name_mr:"फरहीन खान",  name_en:"Farheen Khan",  city_mr:"कराड, महाराष्ट्र", city_en:"Karad, Maharashtra", stars:5, img:"https://i.pravatar.cc/80?img=44", color:T.purple,
-    text_mr:"कम निवेश में अच्छा व्यवसाय शुरू हुआ। ट्रस्ट का समर्थन और मार्गदर्शन बहुत उपयोगी रहा।",
-    text_en:"Started a good business with low investment. The Trust's support and guidance was very useful." },
-];
-
-const TRAINING_POINTS = [
-  { mr:"उत्पाद बनाने की ट्रेनिंग",      en:"Product manufacturing training" },
-  { mr:"पैकेजिंग और ब्रांडिंग",          en:"Packaging and branding" },
-  { mr:"ऑनलाइन और ऑफलाइन बिक्री",       en:"Online and offline selling" },
-  { mr:"मार्केटिंग और ग्राहक प्रबंधन",  en:"Marketing and customer management" },
-  { mr:"ट्रस्ट का पूर्ण सहयोग",         en:"Full support from the Trust" },
-];
-
-// ─── FadeIn helper ────────────────────────────────────────────────────────────
-function FadeIn({ children, delay = 0, dir = "up", style = {} }) {
-  const ref = useRef(null);
-  const [v, setV] = useState(false);
-  useEffect(() => {
-    const ob = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setV(true); ob.disconnect(); }}, { threshold: 0.1 });
-    if (ref.current) ob.observe(ref.current);
-    return () => ob.disconnect();
-  }, []);
-  const anim = dir === "right" ? "fadeRight" : dir === "left" ? "fadeLeft" : dir === "scale" ? "scaleIn" : "fadeUp";
+function SectionHeading({ eyebrow, title, subtitle, action }) {
   return (
-    <div ref={ref} style={{ animation: v ? `${anim} .55s cubic-bezier(.34,1.56,.64,1) ${delay}s both` : "none", opacity: v ? 1 : 0, ...style }}>
-      {children}
+    <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+      <div>
+        {eyebrow && <p className="mb-1 text-[10px] font-bold uppercase tracking-[.22em] text-rose-600">{eyebrow}</p>}
+        <h2 className="text-2xl font-semibold tracking-tight text-stone-900 sm:text-3xl">{title}</h2>
+        {subtitle && <p className="mt-1.5 text-sm text-stone-500">{subtitle}</p>}
+      </div>
+      {action}
     </div>
   );
 }
 
-// ─── Tricolor helper ──────────────────────────────────────────────────────────
-const Tricolor = ({ h = 4 }) => (
-  <div style={{ display:"flex", height:h }}>
-    {["#e87722","#ffffff","#1a7a3c"].map((c,i) => <div key={i} style={{ flex:1, background:c }}/>)}
-  </div>
-);
-
-// ─── Section header ───────────────────────────────────────────────────────────
-function SectionTitle({ mr, en, lang, sub_mr, sub_en }) {
+function ProductCard({ product, lang, onAdd, isWishlisted, onWishlist }) {
+  const [imageFailed, setImageFailed] = useState(false);
+  const name = lang === "mr" ? product.name_mr : product.name_en;
   return (
-    <div className="section-title">
-      <h2>
-        <span className="leaf">🌿</span>
-        {lang === "mr" ? mr : en}
-        <span className="leaf" style={{ animationDelay:".4s" }}>🌿</span>
-      </h2>
-      {(sub_mr || sub_en) && (
-        <p style={{ color:"#64748b", fontSize:".85rem", margin:"4px 0 0" }}>
-          {lang === "mr" ? sub_mr : sub_en}
-        </p>
-      )}
+    <article className="group min-w-0 overflow-hidden rounded-xl border border-stone-200/80 bg-white transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-stone-900/10">
+      <div className="relative aspect-[4/4.5] overflow-hidden bg-stone-100">
+        {!imageFailed ? (
+          <img src={product.img} alt={name} loading="lazy"
+            onError={() => setImageFailed(true)}
+            className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+        ) : (
+          <div className="flex h-full items-center justify-center bg-gradient-to-br from-rose-50 to-amber-50 text-5xl">✿</div>
+        )}
+        {product.badge && <span className={`absolute left-3 top-3 rounded-full px-2.5 py-1 text-[10px] font-semibold ${BADGE_COLOR[product.badge] || "bg-white text-stone-700"}`}>{product.badge}</span>}
+        <button type="button" onClick={() => onWishlist(product.id)}
+          aria-label={isWishlisted ? "Remove from wishlist" : "Add to wishlist"}
+          className={`absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-white/95 text-lg shadow-sm transition hover:scale-105 ${isWishlisted ? "text-rose-600" : "text-stone-500"}`}>
+          {isWishlisted ? "♥" : "♡"}
+        </button>
+        <button type="button" onClick={() => onAdd(product.id)}
+          className="absolute inset-x-3 bottom-3 translate-y-3 rounded-lg bg-stone-900 py-2.5 text-xs font-semibold text-white opacity-0 shadow-lg transition duration-300 hover:bg-rose-700 group-hover:translate-y-0 group-hover:opacity-100 focus:translate-y-0 focus:opacity-100">
+          {lang === "mr" ? "कार्टमध्ये जोडा" : "ADD TO CART"}
+        </button>
+      </div>
+      <div className="p-3.5 sm:p-4">
+        <p className="line-clamp-1 text-sm font-medium text-stone-800">{name}</p>
+        <div className="mt-2 flex items-center gap-2">
+          <span className="text-sm font-bold text-stone-950">{product.price}</span>
+          <span className="text-xs text-stone-400 line-through">{product.mrp}</span>
+        </div>
+        <button type="button" onClick={() => onAdd(product.id)}
+          className="mt-3 w-full rounded-md border border-stone-300 py-2 text-[11px] font-semibold uppercase tracking-wider text-stone-700 transition hover:border-stone-900 hover:bg-stone-900 hover:text-white sm:hidden">
+          {lang === "mr" ? "कार्टमध्ये जोडा" : "Add to cart"}
+        </button>
+      </div>
+    </article>
+  );
+}
+
+function ProductGrid({ products, lang, onAdd, wishlist, onWishlist }) {
+  if (!products.length) return <div className="rounded-xl bg-stone-50 px-5 py-14 text-center text-sm text-stone-500">{TEXT[lang].noResults}</div>;
+  return (
+    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4 xl:grid-cols-5">
+      {products.map((product) => <ProductCard key={product.id} product={product} lang={lang} onAdd={onAdd} isWishlisted={wishlist.includes(product.id)} onWishlist={onWishlist} />)}
     </div>
   );
 }
 
-// ─── View-all button ──────────────────────────────────────────────────────────
-const ViewAll = ({ lang, color = T.green }) => (
-  <button className="btn-outline-green" style={{ color, borderColor:color }}>
-    {lang==="mr" ? "सभी देखें →" : "View All →"}
-  </button>
-);
-
-// ─── Product Card ─────────────────────────────────────────────────────────────
-function ProductCard({ item, lang, index }) {
-  const [added, setAdded] = useState(false);
-  const [imgErr, setImgErr] = useState(false);
-  const disc = Math.round(((item.mrp - item.price) / item.mrp) * 100);
-
-  const handleCart = () => {
-    setAdded(true);
-    setTimeout(() => setAdded(false), 1600);
-  };
-
-  return (
-    <FadeIn delay={index * 0.06}>
-      <div className="product-card" style={{ background:T.card, borderRadius:T.radiusLg, overflow:"hidden", boxShadow:T.shadow, border:`1px solid ${T.border}`, display:"flex", flexDirection:"column" }}>
-        {/* image */}
-        <div style={{ position:"relative", height:160, background:"#f9fafb", overflow:"hidden" }}>
-          {imgErr ? (
-            <div style={{ height:"100%", display:"flex", alignItems:"center", justifyContent:"center", fontSize:48 }}>{item.icon||"📦"}</div>
-          ) : (
-            <img src={item.img} alt="" onError={()=>setImgErr(true)}
-              style={{ width:"100%", height:"100%", objectFit:"cover", display:"block", transition:"transform .35s ease" }}
-              onMouseEnter={e=>e.currentTarget.style.transform="scale(1.07)"}
-              onMouseLeave={e=>e.currentTarget.style.transform="scale(1)"}
-            />
-          )}
-          {/* badge */}
-          <div className="bestseller-badge" style={{
-            position:"absolute", top:10, left:10,
-            background:item.badgeColor, color:"#fff",
-            fontSize:".68rem", fontWeight:700,
-            padding:"3px 10px", borderRadius:"20px",
-            boxShadow:`0 2px 8px ${item.badgeColor}44`,
-          }}>
-            {lang==="mr" ? item.badge_mr : item.badge_en}
-          </div>
-          {/* discount badge */}
-          <div style={{
-            position:"absolute", top:10, right:10,
-            background:"#dc2626", color:"#fff",
-            fontSize:".68rem", fontWeight:700,
-            padding:"3px 8px", borderRadius:"20px",
-          }}>
-            {disc}% OFF
-          </div>
-        </div>
-
-        {/* content */}
-        <div style={{ padding:"12px 12px 14px", flex:1, display:"flex", flexDirection:"column" }}>
-          <div style={{ fontWeight:700, color:T.navy, fontSize:".88rem", lineHeight:1.4, marginBottom:4, flex:1 }}>
-            {lang==="mr" ? item.name_mr : item.name_en}
-          </div>
-          <div style={{ fontSize:".72rem", color:"#94a3b8", marginBottom:8 }}>
-            {lang==="mr" ? item.unit_mr : item.unit_en}
-          </div>
-          {/* price row */}
-          <div style={{ display:"flex", alignItems:"center", gap:8, marginBottom:10 }}>
-            <span style={{ fontWeight:900, color:T.green, fontSize:"1.15rem" }}>₹{item.price}</span>
-            <span style={{ fontWeight:500, color:"#94a3b8", fontSize:".82rem", textDecoration:"line-through" }}>₹{item.mrp}</span>
-          </div>
-          <button
-            className="btn-cart"
-            onClick={handleCart}
-            style={{ background: added ? T.saffron : T.green }}
-          >
-            <span className="cart-icon">{added ? "✓" : "🛒"}</span>
-            {added
-              ? (lang==="mr" ? "जोड़ा गया!" : "Added!")
-              : (lang==="mr" ? "कार्ट में जोड़ें" : "Add to Cart")}
-          </button>
-        </div>
-      </div>
-    </FadeIn>
-  );
-}
-
-// ─── Category Circle ──────────────────────────────────────────────────────────
-function CategoryCircle({ item, lang, index }) {
-  const [imgErr, setImgErr] = useState(false);
-  return (
-    <FadeIn delay={index * 0.045}>
-      <div className="cat-circle" style={{ textAlign:"center", cursor:"pointer" }}>
-        <div style={{
-          width:"clamp(68px,10vw,86px)", height:"clamp(68px,10vw,86px)",
-          borderRadius:"50%",
-          overflow:"hidden",
-          border:`3px solid ${item.color}44`,
-          boxShadow:`0 4px 14px ${item.color}25`,
-          margin:"0 auto 7px",
-          background:`${item.color}12`,
-        }}>
-          {imgErr ? (
-            <div style={{ width:"100%", height:"100%", display:"flex", alignItems:"center", justifyContent:"center", fontSize:28, background:`${item.color}18` }}>{item.icon}</div>
-          ) : (
-            <img src={item.img} alt="" onError={()=>setImgErr(true)} style={{ width:"100%", height:"100%", objectFit:"cover", display:"block" }} />
-          )}
-        </div>
-        <div style={{ fontSize:".72rem", color:T.navy, fontWeight:600, lineHeight:1.35, maxWidth:80, margin:"0 auto" }}>
-          {lang==="mr" ? item.name_mr : item.name_en}
-        </div>
-      </div>
-    </FadeIn>
-  );
-}
-
-// ─── Main ─────────────────────────────────────────────────────────────────────
 export default function WomenEntrepreneur() {
   const { lang, setLang } = useLang();
+  const t = TEXT[lang] || TEXT.en;
+  const [query, setQuery] = useState("");
+  const [activeCategory, setActiveCategory] = useState("all");
+  const [priceRange, setPriceRange] = useState("all");
   const [cartCount, setCartCount] = useState(0);
+  const [wishlist, setWishlist] = useState([]);
+  const [notice, setNotice] = useState("");
+  const [showAllBest, setShowAllBest] = useState(false);
+
+  const categoryProducts = (key) => {
+    const category = MAIN_CATS.find((item) => item.key === key);
+    const subKeys = category?.subs.map((sub) => sub.key) || [];
+    return allProducts.filter((product) => subKeys.includes(product.subcategory));
+  };
+
+  const filteredProducts = useMemo(() => {
+    let items = activeCategory === "all" ? allProducts : categoryProducts(activeCategory);
+    if (query.trim()) {
+      const q = query.toLowerCase();
+      items = items.filter((p) => `${p.name_en} ${p.name_mr} ${p.subcategory}`.toLowerCase().includes(q));
+    }
+    if (priceRange !== "all") {
+      items = items.filter((p) => {
+        const price = money(p.price);
+        if (priceRange === "under500") return price < 500;
+        if (priceRange === "500to1000") return price >= 500 && price <= 1000;
+        if (priceRange === "1000to2000") return price > 1000 && price <= 2000;
+        return price > 2000;
+      });
+    }
+    return items;
+  }, [activeCategory, query, priceRange]);
+
+  const bestsellers = allProducts.filter((p) => ["Bestseller", "Popular", "Trending", "Handmade"].includes(p.badge));
+  const newArrivals = allProducts.filter((p) => ["New", "Fresh", "Premium"].includes(p.badge));
+  const addToCart = (id) => {
+    setCartCount((count) => count + 1);
+    setNotice(lang === "mr" ? "उत्पादन कार्टमध्ये जोडले" : "Added to your cart");
+    window.setTimeout(() => setNotice(""), 2200);
+  };
+  const toggleWishlist = (id) => setWishlist((items) => items.includes(id) ? items.filter((item) => item !== id) : [...items, id]);
+  const scrollTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  const chooseCategory = (key) => {
+    setActiveCategory(key);
+    setPriceRange("all");
+    scrollTo("product-browser");
+  };
+
+  const offers = [
+    { icon: "✦", title: t.offerOne, sub: t.offerOneSub, tone: "bg-rose-50", iconTone: "text-rose-600" },
+    { icon: "♡", title: t.offerTwo, sub: t.offerTwoSub, tone: "bg-amber-50", iconTone: "text-amber-700" },
+    { icon: "✧", title: t.offerThree, sub: t.offerThreeSub, tone: "bg-emerald-50", iconTone: "text-emerald-700" },
+  ];
+  const priceTiles = [
+    { key: "under500", label: t.under500, hint: "Everyday favourites", icon: "₹" },
+    { key: "500to1000", label: t.range500, hint: "Thoughtful gifts", icon: "✦" },
+    { key: "1000to2000", label: t.range1000, hint: "Special selections", icon: "✧" },
+    { key: "above2000", label: t.above2000, hint: "Premium craft", icon: "◇" },
+  ];
 
   return (
-    <>
-      <style>{STYLES}</style>
+    <div className="min-h-screen bg-[#fcfaf7] text-stone-900">
       <Navbar />
-
-      {/* ── Ticker ─────────────────────────────────────────────────────── */}
-      <div className="ticker-wrap" style={{ padding:"7px 0" }}>
-        <div className="ticker-track">
-          {[...Array(2)].map((_,ri)=>(
-            [
-              "🌿 गुणवत्तापूर्ण FMCG उत्पाद",
-              "👩 महिला उद्यमी प्रशिक्षण",
-              "🏠 घर से शुरू करें व्यवसाय",
-              "💰 कम निवेश अधिक आय",
-              "🚀 तेज़ डिलीवरी",
-              "✅ विश्वसनीय संगठन",
-              "🎁 500+ उत्पाद",
-            ].map((t,i)=>(
-              <span key={`${ri}-${i}`} style={{ color:"#fff", fontWeight:600, fontSize:".8rem", flexShrink:0 }}>
-                {t}<span style={{ color:"rgba(255,255,255,.35)", marginLeft:24 }}>|</span>
-              </span>
-            ))
-          ))}
+      <div className="border-b border-stone-200 bg-white">
+        <div className="mx-auto flex max-w-7xl items-center justify-end gap-3 px-4 py-3 sm:px-6">
+          <div className="flex shrink-0 items-center gap-3 text-xs text-stone-600">
+            <button type="button" onClick={() => scrollTo("product-browser")} className="hidden sm:block hover:text-rose-700">♡ {wishlist.length}</button>
+            <button type="button" onClick={() => scrollTo("product-browser")} className="text-base font-bold text-stone-900">Bag ({cartCount})</button>
+          </div>
         </div>
+        <nav className="mx-auto flex max-w-7xl items-center gap-6 overflow-x-auto px-4 pb-3 text-sm font-semibold uppercase tracking-[.14em] text-stone-600 sm:justify-center sm:px-6">
+          <button onClick={() => { setActiveCategory("all"); scrollTo("product-browser"); }}>{t.all}</button>
+          {MAIN_CATS.map((cat) => <button key={cat.key} onClick={() => chooseCategory(cat.key)} className="whitespace-nowrap transition hover:text-rose-700">{lang === "mr" ? cat.mr : cat.en}</button>)}
+        </nav>
       </div>
 
-      {/* ══════════════════════════════════════════════════════════════════
-          HERO
-      ══════════════════════════════════════════════════════════════════ */}
-      <section style={{
-        background:`linear-gradient(160deg,#f0faf4 0%,#fefdf5 50%,#fdf2e8 100%)`,
-        position:"relative", overflow:"hidden",
-      }}>
-        {/* leaf decorations */}
-        <div style={{ position:"absolute", top:20, left:-30, fontSize:60, opacity:.08, animation:"leafSway 3s ease-in-out infinite", pointerEvents:"none" }}>🌿</div>
-        <div style={{ position:"absolute", bottom:30, right:20, fontSize:80, opacity:.06, animation:"leafSway 3s ease-in-out infinite .8s", pointerEvents:"none" }}>🌿</div>
-
-        <div style={{
-          maxWidth:1180, margin:"0 auto",
-          paddingLeft:"max(20px,env(safe-area-inset-left,0px))",
-          paddingRight:"max(20px,env(safe-area-inset-right,0px))",
-          paddingBlock:"48px 0",
-          position:"relative", zIndex:1,
-        }}>
-          <div className="hero-grid" style={{ display:"grid", gridTemplateColumns:"55% 45%", gap:28, alignItems:"center" }}>
-
-            {/* LEFT TEXT */}
-            <div>
-              <FadeIn delay={0}>
-                <div style={{ display:"inline-flex", alignItems:"center", gap:8, background:"rgba(26,107,53,.12)", border:`1.5px solid ${T.green}30`, borderRadius:"20px", padding:"6px 16px", marginBottom:16 }}>
-                  <span style={{ fontSize:16 }}>🌟</span>
-                  <span style={{ fontWeight:700, color:T.green, fontSize:".78rem", letterSpacing:".04em" }}>
-                    {lang==="mr" ? "खुशहाल मुआशरा ट्रस्ट, कराड" : "Khush-hal Muashra Trust, Karad"}
-                  </span>
-                </div>
-              </FadeIn>
-
-              <FadeIn delay={0.07}>
-                <h1 style={{ margin:"0 0 4px", lineHeight:1.1 }}>
-                  <span style={{ display:"block", fontWeight:900, fontSize:"clamp(1.9rem,5vw,3.2rem)", color:T.navy }}>
-                    {lang==="mr" ? "घर से शुरू करें" : "Start From Home"}
-                  </span>
-                  <span style={{ display:"block", fontWeight:900, fontSize:"clamp(1.9rem,5vw,3.2rem)", color:T.saffron }}>
-                    {lang==="mr" ? "अपना व्यवसाय" : "Your Own Business"}
-                  </span>
-                </h1>
-              </FadeIn>
-
-              <FadeIn delay={0.13}>
-                <p style={{ color:"#4b5563", fontSize:".95rem", lineHeight:1.75, margin:"14px 0 22px", maxWidth:420 }}>
-                  {lang==="mr"
-                    ? "ट्रस्ट के सहयोग से महिलाओं के लिए घरेलू व्यवसाय और गुणवत्तापूर्ण FMCG उत्पाद अब आपके घर तक।"
-                    : "With the Trust's support, home business for women and quality FMCG products delivered to your doorstep."}
-                </p>
-              </FadeIn>
-
-              {/* mini feature pills */}
-              <FadeIn delay={0.17}>
-                <div style={{ display:"flex", flexWrap:"wrap", gap:10, marginBottom:26 }}>
-                  {[
-                    { icon:"📚", color:T.green,   label_mr:"प्रशिक्षण और मार्गदर्शन",   label_en:"Training & Guidance" },
-                    { icon:"💰", color:T.saffron,  label_mr:"कम निवेश अधिक आय",         label_en:"Low Investment, High Income" },
-                    { icon:"👩", color:T.pink,     label_mr:"महिलाओं का आर्थिक सशक्तिकरण", label_en:"Women's Economic Empowerment" },
-                  ].map((f,i)=>(
-                    <div key={i} style={{ display:"flex", alignItems:"center", gap:7, background:"#fff", border:`1.5px solid ${f.color}28`, borderRadius:"20px", padding:"7px 14px", boxShadow:`0 2px 8px ${f.color}15` }}>
-                      <div style={{ width:28, height:28, borderRadius:"50%", background:`${f.color}15`, display:"flex", alignItems:"center", justifyContent:"center", fontSize:14 }}>{f.icon}</div>
-                      <span style={{ fontWeight:600, color:T.navy, fontSize:".78rem" }}>{lang==="mr"?f.label_mr:f.label_en}</span>
-                    </div>
-                  ))}
-                </div>
-              </FadeIn>
-
-              <FadeIn delay={0.22}>
-                <div style={{ display:"flex", flexWrap:"wrap", gap:12 }}>
-                  <button className="btn-saffron" style={{ animation:"pulseSaffron 2.8s infinite" }}>
-                    <span>🚀</span>
-                    {lang==="mr" ? "अभी जुड़ें →" : "Join Now →"}
-                  </button>
-                </div>
-              </FadeIn>
+      {/* Editorial hero banner */}
+      <section className="relative isolate overflow-hidden bg-[#49352e]">
+        <div className="absolute inset-0 -z-20 bg-[url('https://images.unsplash.com/photo-1604881988758-f76ad2f7aad1?w=2000&q=85')] bg-cover bg-center" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#211914]/90 via-[#2b211b]/65 to-[#2b211b]/10" />
+        <div className="mx-auto grid min-h-[430px] max-w-7xl items-center px-5 py-16 sm:min-h-[510px] sm:px-8 lg:grid-cols-[1.05fr_.95fr]">
+          <div className="max-w-2xl text-white">
+            <p className="mb-5 text-[10px] font-bold uppercase tracking-[.28em] text-amber-200">{t.heroKicker}</p>
+            <h1 className="whitespace-pre-line text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">{t.heroTitle}</h1>
+            <p className="mt-5 max-w-xl text-sm leading-7 text-white/80 sm:text-base">{t.heroText}</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <button onClick={() => scrollTo("product-browser")} className="rounded-sm bg-white px-7 py-3.5 text-[11px] font-bold uppercase tracking-[.16em] text-stone-900 transition hover:bg-amber-100">{t.shopNow}</button>
+              <button onClick={() => scrollTo("shop-categories")} className="rounded-sm border border-white/70 px-7 py-3.5 text-[11px] font-bold uppercase tracking-[.16em] text-white transition hover:bg-white/10">{t.explore}</button>
             </div>
-
-            {/* RIGHT — woman hero image */}
-            <FadeIn delay={0.1} dir="left" style={{ position:"relative" }}>
-              <div style={{ position:"relative" }}>
-                {/* main image */}
-                <div style={{ borderRadius:`${T.radiusXl} ${T.radiusXl} 0 0`, overflow:"hidden", boxShadow:T.shadowLg, position:"relative" }}>
-                  <img
-                    src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&q=80"
-                    alt="Women Entrepreneur"
-                    style={{ width:"100%", height:380, objectFit:"cover", objectPosition:"top", display:"block" }}
-                  />
-                  <div style={{ position:"absolute", inset:0, background:"linear-gradient(to bottom,transparent 55%,rgba(26,107,53,.15) 100%)" }}/>
-                </div>
-
-                {/* floating text card top-right */}
-                <div style={{
-                  position:"absolute", top:20, right:-12,
-                  background:"rgba(255,255,255,.95)", backdropFilter:"blur(8px)",
-                  borderRadius:T.radiusLg, padding:"12px 14px",
-                  boxShadow:T.shadowLg, border:`1px solid ${T.border}`,
-                  animation:"float 3.5s ease-in-out infinite",
-                  minWidth:140, zIndex:2,
-                }}>
-                  <div style={{ fontWeight:800, color:T.green, fontSize:".82rem", marginBottom:4 }}>
-                    {lang==="mr"?"घर की मेहनत से बने":"Hard work from home"}
-                  </div>
-                  <div style={{ fontWeight:900, color:T.saffron, fontSize:"1rem" }}>
-                    {lang==="mr"?"खुशहाल कल ✨":"Bright Tomorrow ✨"}
-                  </div>
-                </div>
-
-                {/* 4 check items card bottom-left */}
-                <div style={{
-                  position:"absolute", bottom:20, left:12,
-                  background:"rgba(255,255,255,.92)", backdropFilter:"blur(8px)",
-                  borderRadius:T.radius, padding:"12px 14px",
-                  boxShadow:T.shadowMd, border:`1px solid ${T.border}`,
-                  zIndex:2, minWidth:160,
-                }}>
-                  {[
-                    { mr:"गुणवत्तापूर्ण उत्पाद", en:"Quality products" },
-                    { mr:"विश्वास और भरोसा",    en:"Trust & reliability" },
-                    { mr:"महिलाओं के लिए विशेष",en:"Special for women" },
-                    { mr:"घरेलू व्यवसाय के अवसर",en:"Home biz opportunities" },
-                  ].map((p,i)=>(
-                    <div key={i} className="chk">
-                      <div className="chk-dot">✓</div>
-                      <span style={{ fontSize:".73rem" }}>{lang==="mr"?p.mr:p.en}</span>
-                    </div>
-                  ))}
-                </div>
-
-                {/* brand circle */}
-                <div style={{
-                  position:"absolute", bottom:14, right:14,
-                  width:72, height:72, borderRadius:"50%",
-                  background:T.green, color:"#fff",
-                  display:"flex", flexDirection:"column",
-                  alignItems:"center", justifyContent:"center",
-                  fontSize:".62rem", fontWeight:700, textAlign:"center",
-                  boxShadow:T.shadowMd, zIndex:2, lineHeight:1.3,
-                  animation:"float 4s ease-in-out infinite .5s",
-                }}>
-                  <span style={{ fontSize:22 }}>🌙</span>
-                  <span style={{ fontSize:".58rem" }}>खुशहाल</span>
-                  <span style={{ fontSize:".58rem" }}>मुआशरा</span>
-                </div>
-              </div>
-            </FadeIn>
           </div>
-        </div>
-      </section>
-
-      {/* ══════════════════════════════════════════════════════════════════
-          PRODUCT CATEGORIES
-      ══════════════════════════════════════════════════════════════════ */}
-      <section style={{ background:"#fff", paddingBlock:"36px 32px", borderBottom:`1px solid ${T.border}` }}>
-        <div style={{
-          maxWidth:1180, margin:"0 auto",
-          paddingLeft:"max(16px,env(safe-area-inset-left,0px))",
-          paddingRight:"max(16px,env(safe-area-inset-right,0px))",
-        }}>
-          <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", flexWrap:"wrap", gap:10, marginBottom:20 }}>
-            <SectionTitle mr="हमारे उत्पाद श्रेणी" en="Our Product Categories" lang={lang} />
-            <ViewAll lang={lang} />
-          </div>
-          <div className="cats-grid" style={{ display:"grid", gridTemplateColumns:"repeat(10,1fr)", gap:10 }}>
-            {CATEGORIES.map((cat,i)=>(
-              <CategoryCircle key={cat.id} item={cat} lang={lang} index={i} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ══════════════════════════════════════════════════════════════════
-          POPULAR PRODUCTS
-      ══════════════════════════════════════════════════════════════════ */}
-      <section style={{ paddingBlock:"36px" }}>
-        <div style={{
-          maxWidth:1180, margin:"0 auto",
-          paddingLeft:"max(16px,env(safe-area-inset-left,0px))",
-          paddingRight:"max(16px,env(safe-area-inset-right,0px))",
-        }}>
-          <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", flexWrap:"wrap", gap:10, marginBottom:20 }}>
-            <SectionTitle mr="लोकप्रिय उत्पाद" en="Popular Products" lang={lang} sub_mr="सीधे महिला उद्यमियों द्वारा बनाए गए" sub_en="Made directly by women entrepreneurs" />
-            <ViewAll lang={lang} />
-          </div>
-          <div className="products-grid" style={{ display:"grid", gridTemplateColumns:"repeat(6,1fr)", gap:16 }}>
-            {PRODUCTS.map((p,i)=>(
-              <ProductCard key={p.id} item={p} lang={lang} index={i} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ══════════════════════════════════════════════════════════════════
-          BENEFITS ROW
-      ══════════════════════════════════════════════════════════════════ */}
-      <section style={{ background:"#fff", paddingBlock:"36px", borderTop:`1px solid ${T.border}`, borderBottom:`1px solid ${T.border}` }}>
-        <div style={{
-          maxWidth:1180, margin:"0 auto",
-          paddingLeft:"max(16px,env(safe-area-inset-left,0px))",
-          paddingRight:"max(16px,env(safe-area-inset-right,0px))",
-        }}>
-          <SectionTitle mr="हमारे साथ जुड़ने के फायदे" en="Benefits of Joining Us" lang={lang} />
-          <div className="benefits-grid" style={{ display:"grid", gridTemplateColumns:"repeat(6,1fr)", gap:14 }}>
-            {BENEFITS.map((b,i)=>(
-              <FadeIn key={i} delay={i*0.06}>
-                <div className="benefit-card" style={{ background:b.bg, borderRadius:T.radiusLg, padding:"18px 12px", textAlign:"center", border:`1.5px solid ${b.color}20`, boxShadow:T.shadow }}>
-                  <div style={{ width:48, height:48, borderRadius:"50%", background:`${b.color}20`, border:`2px solid ${b.color}30`, display:"flex", alignItems:"center", justifyContent:"center", fontSize:22, margin:"0 auto 10px" }}>{b.icon}</div>
-                  <div style={{ fontWeight:700, color:T.navy, fontSize:".8rem", lineHeight:1.4 }}>
-                    {lang==="mr"?b.title_mr:b.title_en}
-                  </div>
-                </div>
-              </FadeIn>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ══════════════════════════════════════════════════════════════════
-          TRAINING + TESTIMONIALS
-      ══════════════════════════════════════════════════════════════════ */}
-      <section style={{ paddingBlock:"40px" }}>
-        <div style={{
-          maxWidth:1180, margin:"0 auto",
-          paddingLeft:"max(16px,env(safe-area-inset-left,0px))",
-          paddingRight:"max(16px,env(safe-area-inset-right,0px))",
-        }}>
-          <div className="two-col" style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:22 }}>
-
-            {/* TRAINING */}
-            <FadeIn dir="right">
-              <div style={{ background:"#fff", borderRadius:T.radiusXl, overflow:"hidden", boxShadow:T.shadowMd, border:`1px solid ${T.border}` }}>
-                <Tricolor h={4} />
-                {/* header */}
-                <div style={{ background:`linear-gradient(135deg,${T.green},${T.greenDark})`, padding:"16px 20px", display:"flex", alignItems:"center", gap:10 }}>
-                  <span style={{ fontSize:24 }}>📚</span>
-                  <div>
-                    <div style={{ color:"#fff", fontWeight:800, fontSize:"1.05rem" }}>
-                      {lang==="mr"?"घरेलू व्यवसाय प्रशिक्षण कार्यक्रम":"Home Business Training Programme"}
-                    </div>
-                    <div style={{ color:"rgba(255,255,255,.8)", fontSize:".75rem" }}>
-                      {lang==="mr"?"सीखें • बनाएं • बेचें • कमाएं":"Learn • Make • Sell • Earn"}
-                    </div>
-                  </div>
-                </div>
-
-                <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:0 }}>
-                  {/* left checklist */}
-                  <div style={{ padding:"18px 18px 18px" }}>
-                    {TRAINING_POINTS.map((p,i)=>(
-                      <div key={i} className="chk">
-                        <div className="chk-dot">✓</div>
-                        <span>{lang==="mr"?p.mr:p.en}</span>
-                      </div>
-                    ))}
-                    <button className="btn-saffron" style={{ marginTop:16, whiteSpace:"nowrap" }}>
-                      {lang==="mr"?"अधिक जानकारी →":"Learn More →"}
-                    </button>
-                  </div>
-                  {/* right image */}
-                  <div style={{ position:"relative", overflow:"hidden", minHeight:240 }}>
-                    <img
-                      src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&q=70"
-                      alt="Training"
-                      style={{ width:"100%", height:"100%", objectFit:"cover", display:"block" }}
-                    />
-                    <div style={{ position:"absolute", inset:0, background:"linear-gradient(to right,rgba(26,107,53,.2) 0%,transparent 60%)" }}/>
-                  </div>
-                </div>
-              </div>
-            </FadeIn>
-
-            {/* TESTIMONIALS + JOIN CARD */}
-            <div style={{ display:"flex", flexDirection:"column", gap:16 }}>
-              {/* Join CTA card */}
-              <FadeIn delay={0.07}>
-                <div style={{
-                  background:`linear-gradient(135deg,${T.green},${T.greenDark})`,
-                  borderRadius:T.radiusXl, padding:"0", overflow:"hidden",
-                  boxShadow:T.shadowMd, display:"grid", gridTemplateColumns:"1fr auto",
-                }}>
-                  <div style={{ padding:"20px 20px 20px" }}>
-                    <div style={{ color:"#fff", fontWeight:800, fontSize:"1.05rem", marginBottom:10, lineHeight:1.35 }}>
-                      {lang==="mr"?"आजा ही जुड़ें स्वावलंबी महिला अभियान से":"Join the Self-Reliant Women Mission Today"}
-                    </div>
-                    <button className="btn-saffron" style={{ animation:"pulseSaffron 2.5s infinite" }}>
-                      {lang==="mr"?"रजिस्टर करें →":"Register →"}
-                    </button>
-                  </div>
-                  <div style={{ width:110, overflow:"hidden", position:"relative" }}>
-                    <img
-                      src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200&q=70"
-                      alt=""
-                      style={{ width:"100%", height:"100%", objectFit:"cover", display:"block" }}
-                    />
-                    <div style={{ position:"absolute", inset:0, background:"linear-gradient(to right,rgba(26,107,53,.6) 0%,transparent 40%)" }}/>
-                  </div>
-                </div>
-              </FadeIn>
-
-              {/* testimonials header */}
-              <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", marginTop:4 }}>
-                <div style={{ display:"flex", alignItems:"center", gap:8 }}>
-                  <span style={{ fontSize:20 }}>💬</span>
-                  <span style={{ fontWeight:700, color:T.navy, fontSize:"1rem" }}>
-                    {lang==="mr"?"हमारी उद्यमी महिलाओं की कहानी":"Our Women Entrepreneurs' Stories"}
-                  </span>
-                </div>
-                <ViewAll lang={lang} />
-              </div>
-
-              {/* testimonial cards */}
-              <div className="testimonials-grid" style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:14 }}>
-                {TESTIMONIALS.map((t,i)=>(
-                  <FadeIn key={i} delay={i*0.1+0.1}>
-                    <div className="testimonial-card" style={{ background:"#fff", borderRadius:T.radiusLg, padding:"16px", border:`1px solid ${T.border}`, boxShadow:T.shadow }}>
-                      {/* stars */}
-                      <div style={{ display:"flex", gap:2, marginBottom:8 }}>
-                        {Array.from({length:t.stars}).map((_,j)=>(
-                          <span key={j} style={{ color:T.gold, fontSize:14 }}>★</span>
-                        ))}
-                      </div>
-                      {/* quote */}
-                      <div style={{ fontSize:".8rem", color:"#374151", lineHeight:1.6, marginBottom:12, fontStyle:"italic" }}>
-                        <span style={{ color:`${t.color}`, fontSize:"1.2rem", lineHeight:0, verticalAlign:"middle" }}>"</span>
-                        {lang==="mr"?t.text_mr:t.text_en}
-                        <span style={{ color:`${t.color}`, fontSize:"1.2rem", lineHeight:0, verticalAlign:"middle" }}>"</span>
-                      </div>
-                      {/* author */}
-                      <div style={{ display:"flex", alignItems:"center", gap:8 }}>
-                        <img src={t.img} alt="" onError={e=>e.currentTarget.style.display="none"} style={{ width:36, height:36, borderRadius:"50%", objectFit:"cover", border:`2px solid ${t.color}44` }} />
-                        <div>
-                          <div style={{ fontWeight:700, color:T.navy, fontSize:".8rem" }}>{lang==="mr"?t.name_mr:t.name_en}</div>
-                          <div style={{ fontSize:".68rem", color:"#94a3b8" }}>{lang==="mr"?t.city_mr:t.city_en}</div>
-                        </div>
-                      </div>
-                    </div>
-                  </FadeIn>
-                ))}
-              </div>
+          <div className="hidden items-end justify-end lg:flex">
+            <div className="max-w-xs border border-white/30 bg-white/10 p-6 text-white backdrop-blur-sm">
+              <p className="text-3xl">✳</p>
+              <p className="mt-5 text-xl font-medium">{t.story}</p>
+              <p className="mt-2 text-xs leading-6 text-white/75">{t.storyText}</p>
             </div>
-
           </div>
         </div>
+        <div className="absolute bottom-5 right-6 hidden gap-2 sm:flex"><span className="h-1 w-8 bg-white"></span><span className="h-1 w-3 bg-white/40"></span><span className="h-1 w-3 bg-white/40"></span></div>
       </section>
 
-      {/* ══════════════════════════════════════════════════════════════════
-          STATS BAR
-      ══════════════════════════════════════════════════════════════════ */}
-      <section style={{ background:`linear-gradient(135deg,${T.green},${T.greenDark})`, paddingBlock:"24px" }}>
-        <Tricolor h={4} />
-        <div style={{
-          maxWidth:1180, margin:"0 auto",
-          paddingLeft:"max(16px,env(safe-area-inset-left,0px))",
-          paddingRight:"max(16px,env(safe-area-inset-right,0px))",
-          paddingTop:20,
-        }}>
-          <div className="stats-grid" style={{ display:"grid", gridTemplateColumns:"repeat(5,1fr)", gap:14 }}>
-            {[
-              { icon:"👩", val:"500+", label_mr:"प्रशिक्षित महिलाएं",  label_en:"Trained Women",      color:T.pink },
-              { icon:"📦", val:"50+",  label_mr:"घरेलू उत्पाद",        label_en:"Home Products",       color:T.gold },
-              { icon:"😊", val:"1000+",label_mr:"खुश ग्राहक",          label_en:"Happy Customers",     color:T.teal },
-              { icon:"👥", val:"10+",  label_mr:"व्यवसाय समूह",        label_en:"Business Groups",     color:"#a78bfa" },
-              { icon:"🚀", val:"",     label_mr:"आप भी जुड़ें हमारे साथ",label_en:"Join Us Today",     color:T.saffron, cta:true },
-            ].map((s,i)=>(
-              <FadeIn key={i} delay={i*0.07}>
-                {s.cta ? (
-                  <div style={{
-                    background:T.saffron, borderRadius:T.radiusLg,
-                    padding:"16px 14px", textAlign:"center",
-                    boxShadow:"0 4px 18px rgba(232,119,34,.45)",
-                    display:"flex", flexDirection:"column", alignItems:"center", gap:6,
-                    cursor:"pointer",
-                  }}>
-                    <div style={{ fontSize:28 }}>{s.icon}</div>
-                    <div style={{ color:"#fff", fontWeight:800, fontSize:".88rem", lineHeight:1.35 }}>
-                      {lang==="mr"?s.label_mr:s.label_en}
-                    </div>
-                    <button className="btn-outline-green" style={{ color:"#fff", borderColor:"rgba(255,255,255,.8)", fontSize:".75rem", padding:"5px 14px" }}>
-                      {lang==="mr"?"जुड़ें →":"Join →"}
-                    </button>
+      <main className="mx-auto max-w-7xl px-4 pb-16 sm:px-6">
+        {/* Category tiles */}
+        <section id="shop-categories" className="scroll-mt-8 py-14 sm:py-16">
+          <SectionHeading eyebrow="Explore the marketplace" title={t.shopCategory} subtitle={t.categorySub} />
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-6">
+            {MAIN_CATS.map((cat) => (
+              <button key={cat.key} onClick={() => chooseCategory(cat.key)} className="group text-left">
+                <div className="relative aspect-[4/4.6] overflow-hidden rounded-lg bg-stone-100 transition duration-300 group-hover:-translate-y-1 group-hover:shadow-lg">
+                  <div className="absolute inset-0 flex items-center justify-center text-5xl transition duration-500 group-hover:scale-110">{cat.icon}</div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-stone-900/70 via-transparent to-transparent" />
+                  <div className="absolute inset-x-3 bottom-3 text-white">
+                    <p className="text-sm font-semibold leading-snug">{lang === "mr" ? cat.mr : cat.en}</p>
+                    <p className="mt-1 text-[10px] text-white/75">{cat.subs.length} {t.products}</p>
                   </div>
-                ) : (
-                  <div style={{
-                    background:"rgba(255,255,255,.12)", backdropFilter:"blur(8px)",
-                    border:"1px solid rgba(255,255,255,.2)", borderRadius:T.radiusLg,
-                    padding:"16px 14px", textAlign:"center",
-                  }}>
-                    <div style={{ fontSize:28, marginBottom:4 }}>{s.icon}</div>
-                    <div style={{ fontWeight:900, color:s.color, fontSize:"1.6rem", lineHeight:1 }}>{s.val}</div>
-                    <div style={{ color:"rgba(255,255,255,.82)", fontSize:".75rem", marginTop:4, fontWeight:500 }}>
-                      {lang==="mr"?s.label_mr:s.label_en}
-                    </div>
-                  </div>
-                )}
-              </FadeIn>
+                </div>
+              </button>
             ))}
           </div>
+        </section>
+
+        {/* Offers / benefits tiles */}
+        <section className="border-y border-stone-200 py-7">
+          <SectionHeading eyebrow="A marketplace with a purpose" title={t.offers} />
+          <div className="grid gap-3 md:grid-cols-3">
+            {offers.map((offer) => (
+              <div key={offer.title} className={`flex items-center gap-4 rounded-lg ${offer.tone} px-5 py-5`}>
+                <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-full bg-white text-2xl ${offer.iconTone}`}>{offer.icon}</span>
+                <div><h3 className="text-sm font-semibold text-stone-800">{offer.title}</h3><p className="mt-1 text-xs text-stone-500">{offer.sub}</p></div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Shop by price */}
+        <section className="py-14">
+          <SectionHeading eyebrow="Find your perfect pick" title={t.shopPrice} />
+          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+            {priceTiles.map((tile, index) => (
+              <button key={tile.key} onClick={() => { setPriceRange(tile.key); setActiveCategory("all"); scrollTo("product-browser"); }}
+                className={`group flex min-h-32 items-center justify-between rounded-lg border p-5 text-left transition hover:-translate-y-1 hover:shadow-md ${priceRange === tile.key ? "border-stone-900 bg-stone-900 text-white" : "border-stone-200 bg-white text-stone-800"}`}>
+                <div><p className="text-lg font-semibold">{tile.label}</p><p className={`mt-1 text-xs ${priceRange === tile.key ? "text-white/60" : "text-stone-400"}`}>{tile.hint}</p></div>
+                <span className={`text-3xl ${priceRange === tile.key ? "text-amber-200" : "text-rose-300"}`}>{tile.icon}</span>
+              </button>
+            ))}
+          </div>
+        </section>
+
+        {/* Product rails */}
+        <section className="py-5">
+          <SectionHeading eyebrow="Customer favourites" title={t.best} subtitle={t.bestSub}
+            action={<button onClick={() => setShowAllBest((v) => !v)} className="text-xs font-semibold uppercase tracking-wider text-rose-700 underline underline-offset-4">{showAllBest ? (lang === "mr" ? "कमी पाहा" : "Show less") : t.viewAll}</button>} />
+          <ProductGrid products={showAllBest ? bestsellers : bestsellers.slice(0, 5)} lang={lang} onAdd={addToCart} wishlist={wishlist} onWishlist={toggleWishlist} />
+        </section>
+
+        <section className="py-14">
+          <SectionHeading eyebrow="Just arrived" title={t.new} subtitle={t.newSub} />
+          <ProductGrid products={newArrivals.slice(0, 5)} lang={lang} onAdd={addToCart} wishlist={wishlist} onWishlist={toggleWishlist} />
+        </section>
+
+        {/* Story strip */}
+        <section className="my-8 grid overflow-hidden rounded-xl bg-[#eee7df] md:grid-cols-2">
+          <div className="flex min-h-64 flex-col justify-center p-7 sm:p-12">
+            <p className="text-[10px] font-bold uppercase tracking-[.2em] text-rose-700">Our community</p>
+            <h2 className="mt-3 text-3xl font-semibold leading-tight text-stone-900">{t.story}</h2>
+            <p className="mt-4 max-w-lg text-sm leading-7 text-stone-600">{t.storyText}</p>
+            <button onClick={() => scrollTo("join-community")} className="mt-6 w-fit border-b border-stone-900 pb-1 text-xs font-bold uppercase tracking-widest">{t.meet} →</button>
+          </div>
+          <div className="relative min-h-64 bg-[url('https://images.unsplash.com/photo-1590736969955-71cc94901144?w=1200&q=80')] bg-cover bg-center">
+            <div className="absolute inset-0 bg-stone-900/10" />
+          </div>
+        </section>
+
+        {/* Full product browser */}
+        <section id="product-browser" className="scroll-mt-8 py-12">
+          <SectionHeading eyebrow="Browse the collection" title={query ? t.searchResults : (activeCategory === "all" ? t.all : (MAIN_CATS.find((c) => c.key === activeCategory)?.[lang] || t.all))}
+            subtitle={`${filteredProducts.length} ${t.products}`}
+            action={(query || activeCategory !== "all" || priceRange !== "all") && <button onClick={() => { setQuery(""); setActiveCategory("all"); setPriceRange("all"); }} className="text-xs font-semibold text-rose-700 underline underline-offset-4">{t.clear}</button>} />
+          <div className="mb-6 flex gap-2 overflow-x-auto pb-2">
+            <button onClick={() => setActiveCategory("all")} className={`whitespace-nowrap rounded-full px-4 py-2 text-xs font-semibold ${activeCategory === "all" ? "bg-stone-900 text-white" : "border border-stone-200 bg-white text-stone-600"}`}>{t.all}</button>
+            {MAIN_CATS.map((cat) => <button key={cat.key} onClick={() => setActiveCategory(cat.key)} className={`whitespace-nowrap rounded-full px-4 py-2 text-xs font-semibold ${activeCategory === cat.key ? "bg-stone-900 text-white" : "border border-stone-200 bg-white text-stone-600"}`}>{lang === "mr" ? cat.mr : cat.en}</button>)}
+          </div>
+          <ProductGrid products={filteredProducts} lang={lang} onAdd={addToCart} wishlist={wishlist} onWishlist={toggleWishlist} />
+        </section>
+      </main>
+
+      {/* Seller call to action */}
+      <section id="join-community" className="bg-[#2c2420] px-5 py-16 text-center text-white">
+        <div className="mx-auto max-w-3xl">
+          <p className="text-[10px] font-bold uppercase tracking-[.25em] text-amber-200">{t.trust}</p>
+          <h2 className="mt-4 text-3xl font-semibold sm:text-4xl">{t.joinTitle}</h2>
+          <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-white/70">{t.joinText}</p>
+          <button className="mt-8 rounded-sm bg-white px-8 py-3.5 text-xs font-bold uppercase tracking-[.16em] text-stone-900 transition hover:bg-amber-100">{t.join}</button>
         </div>
       </section>
 
-      {/* ── Globe FAB ─────────────────────────────────────────────────── */}
-      <button
-        className="globe-fab legacy-language-switcher"
-        onClick={()=>setLang(l=>l==="mr"?"en":"mr")}
-        style={{
-          position:"fixed",
-          bottom:`calc(24px + env(safe-area-inset-bottom,0px))`,
-          right:`calc(24px + env(safe-area-inset-right,0px))`,
-          zIndex:1000, width:56, height:56, borderRadius:"50%",
-          background:`linear-gradient(135deg,${T.saffron},${T.amber})`,
-          color:"#fff", border:"3px solid #fff",
-          boxShadow:"0 4px 20px rgba(232,119,34,.45)",
-          cursor:"pointer", display:"flex", alignItems:"center",
-          justifyContent:"center", flexDirection:"column",
-          gap:0, padding:0, fontFamily:T.font,
-        }}
-        title={lang==="mr"?"Switch to English":"मराठीत बदला"}
-      >
-        <span style={{ fontSize:22, lineHeight:1 }}>🌐</span>
-        <span style={{ fontSize:".6rem", fontWeight:700 }}>{lang==="mr"?"EN":"मर"}</span>
-      </button>
-
+      {/* Trust strip */}
+      <div className="grid grid-cols-1 divide-y divide-stone-200 border-b border-stone-200 bg-white px-4 py-5 text-center text-[10px] font-semibold uppercase tracking-[.13em] text-stone-600 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+        <div className="py-2">✧ {t.promise1}</div><div className="py-2">♡ {t.promise2}</div><div className="py-2">◇ {t.promise3}</div>
+      </div>
+      {notice && <div role="status" className="fixed bottom-5 left-1/2 z-[60] -translate-x-1/2 rounded-full bg-stone-900 px-5 py-3 text-xs font-semibold text-white shadow-xl">{notice}</div>}
       <Footer />
-    </>
+
+    </div>
   );
 }

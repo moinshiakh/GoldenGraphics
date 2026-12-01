@@ -291,8 +291,8 @@ export default function LabourService() {
 
       {/* ── Govt authority header ── */}
       <div style={{
-        background:`linear-gradient(100deg, #2c4a6e 0%, #3a5f8a 55%, #3d6b9e 100%)`,
-        borderBottom:`2px solid rgba(255,103,31,0.35)`,
+        background:"linear-gradient(135deg, #eff6ff 0%, #dbeafe 55%, #eff6ff 100%)",
+        borderBottom:"2px solid #bfdbfe",
         opacity: headerVis ? 1 : 0,
         transform: headerVis ? "none" : "translateY(-10px)",
         transition:"opacity 0.45s ease, transform 0.45s ease",
@@ -301,26 +301,27 @@ export default function LabourService() {
           <div style={{ display:"flex", alignItems:"flex-start", justifyContent:"space-between", gap:12 }}>
             <div>
               <h1 style={{
-                margin:0, color:"white", fontWeight:900,
+                margin:0, color:"#1e3a8a", fontWeight:900,
                 fontSize:"clamp(1.1rem,4vw,1.75rem)",
                 lineHeight:1.2, fontFamily:T.font, letterSpacing:"-0.3px",
               }}>
                 {L.title}
               </h1>
-              <p style={{ margin:"5px 0 0", color:"rgba(255,255,255,0.6)", fontSize:"0.8rem" }}>
+              <p style={{ margin:"5px 0 0", color:"#2563EB", fontSize:"0.8rem", fontWeight:600 }}>
                 {L.subtitle}
               </p>
             </div>
             {/* Ministry badge */}
             <div style={{
-              flexShrink:0, background:"rgba(255,255,255,0.1)",
-              border:"1px solid rgba(255,255,255,0.2)",
+              flexShrink:0, background:"white",
+              border:"1px solid #bfdbfe",
               borderRadius:8, padding:"8px 14px", textAlign:"center",
+              boxShadow:"0 1px 4px rgba(37,99,235,0.08)",
             }}>
-              <div style={{ fontSize:"0.62rem", color:"rgba(255,255,255,0.55)", marginBottom:2, letterSpacing:"0.3px" }}>
+              <div style={{ fontSize:"0.62rem", color:"#64748b", marginBottom:2, letterSpacing:"0.3px" }}>
                 {lang==="mr" ? "अंतर्गत" : "Under"}
               </div>
-              <div style={{ fontSize:"0.75rem", color:"white", fontWeight:700, lineHeight:1.3 }}>
+              <div style={{ fontSize:"0.75rem", color:"#1e3a8a", fontWeight:700, lineHeight:1.3 }}>
                 {lang==="mr" ? "कामगार मंत्रालय" : "Ministry of Labour"}
               </div>
             </div>
@@ -334,12 +335,13 @@ export default function LabourService() {
               { label:L.total,      value:CATEGORIES.length },
             ].map((s,i) => (
               <div key={i} style={{
-                background:"rgba(255,255,255,0.08)", borderRadius:6,
+                background:"white", borderRadius:6,
                 padding: isMobile ? "8px 10px" : "10px 16px",
-                border:"1px solid rgba(255,255,255,0.12)", textAlign:"center",
+                border:"1px solid #bfdbfe", textAlign:"center",
+                boxShadow:"0 1px 4px rgba(37,99,235,0.07)",
               }}>
-                <div style={{ fontSize:"clamp(1.1rem,3vw,1.5rem)", fontWeight:900, color:"white", lineHeight:1 }}>{s.value}</div>
-                <div style={{ fontSize:"0.66rem", color:"rgba(255,255,255,0.5)", marginTop:3 }}>{s.label}</div>
+                <div style={{ fontSize:"clamp(1.1rem,3vw,1.5rem)", fontWeight:900, color:"#2563EB", lineHeight:1 }}>{s.value}</div>
+                <div style={{ fontSize:"0.66rem", color:"#475569", marginTop:3 }}>{s.label}</div>
               </div>
             ))}
           </div>
@@ -362,7 +364,7 @@ export default function LabourService() {
             style={{
               padding:"12px 16px",
               display:"flex", alignItems:"center", justifyContent:"space-between",
-              background:`linear-gradient(90deg,${T.govBlue},${T.govBlueMid})`,
+              background:`linear-gradient(90deg,#2563EB,#3b82f6)`,
               cursor: isMobile ? "pointer" : "default",
               userSelect:"none",
             }}

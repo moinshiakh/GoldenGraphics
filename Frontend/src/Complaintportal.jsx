@@ -46,14 +46,6 @@ const CATEGORIES = [
   { id:"trees",     icon:<Trees size={20}/>,         en:"Trees",           mr:"झाडे",            color:"#388e3c", soft:"#f1f8e9" },
   { id:"parking",   icon:<Car size={20}/>,           en:"Parking",         mr:"पार्किंग",        color:"#6a1b9a", soft:"#f3e5f5" },
   { id:"building",  icon:<Building size={20}/>,      en:"Construction",    mr:"बांधकाम",         color:"#795548", soft:"#efebe9" },
-  { id:"drainage",  icon:<Droplets size={20}/>,     en:"Drainage",        mr:"गटार",           color:"#1565c0", soft:"#e8f0fe" },
-  { id:"water",     icon:<Droplets size={20}/>,     en:"Water Supply",    mr:"पाणीपुरवठा",      color:"#0277bd", soft:"#e1f5fe" },
-  { id:"road",      icon:<Construction size={20}/>, en:"Roads",           mr:"रस्ते",           color:"#4527a0", soft:"#ede7f6" },
-  { id:"lights",    icon:<Zap size={20}/>,           en:"Street Lights",   mr:"दिवे",            color:"#e65100", soft:"#fff3e0" },
-  { id:"garbage",   icon:<Trash2 size={20}/>,        en:"Garbage",         mr:"कचरा",            color:"#2e7d32", soft:"#e8f5e9" },
-  { id:"trees",     icon:<Trees size={20}/>,         en:"Trees",           mr:"झाडे",            color:"#388e3c", soft:"#f1f8e9" },
-  { id:"parking",   icon:<Car size={20}/>,           en:"Parking",         mr:"पार्किंग",        color:"#6a1b9a", soft:"#f3e5f5" },
-  { id:"building",  icon:<Building size={20}/>,      en:"Construction",    mr:"बांधकाम",         color:"#795548", soft:"#efebe9" },
   { id:"noise",     icon:<WifiOff size={20}/>,       en:"Noise",           mr:"आवाज",            color:"#00838f", soft:"#e0f7fa" },
   { id:"stray",     icon:<MoreHorizontal size={20}/>,en:"Stray Animals",   mr:"भटके प्राणी",     color:"#558b2f", soft:"#f9fbe7" },
   { id:"other",     icon:<FileText size={20}/>,      en:"Other",           mr:"इतर",             color:"#455a64", soft:"#eceff1" },
@@ -439,8 +431,8 @@ export default function ComplaintPortal() {
 
       {/* ── Govt header bar ── */}
       <div style={{
-        background:`linear-gradient(90deg, #2c4a6e 0%, #3a5f8a 50%, #3d6b9e 100%)`,
-        borderBottom:`2px solid rgba(245,166,35,0.35)`,
+        background:`linear-gradient(135deg, #fff7ed 0%, #ffedd5 50%, #fef3c7 100%)`,
+        borderBottom:`2px solid rgba(234,88,12,0.2)`,
         opacity: headerVis ? 1 : 0,
         transform: headerVis ? "none" : "translateY(-10px)",
         transition:"opacity 0.45s ease, transform 0.45s ease",
@@ -451,13 +443,13 @@ export default function ComplaintPortal() {
             {/* Title block */}
             <div>
               <h1 style={{
-                margin:0, color:"white", fontWeight:900,
+                margin:0, color:"#9a3412", fontWeight:900,
                 fontSize:"clamp(1.15rem,4vw,1.8rem)", lineHeight:1.2,
                 fontFamily:T.font, letterSpacing:"-0.3px",
               }}>
                 {L.title}
               </h1>
-              <p style={{ margin:"5px 0 0", color:"rgba(255,255,255,0.65)", fontSize:"0.82rem" }}>
+              <p style={{ margin:"5px 0 0", color:"#c2410c", fontSize:"0.82rem" }}>
                 {lang==="mr" ? "कराड नगरपालिका · नागरिक सेवा केंद्र" : "Karad Municipal Council · Citizen Service Centre"}
               </p>
             </div>
@@ -467,17 +459,17 @@ export default function ComplaintPortal() {
               <button
                 onClick={() => setFormOpen(o=>!o)}
                 style={{
-                  background:T.accent, color:"white",
+                  background:"#ea580c", color:"white",
                   border:"none", borderRadius:6,
                   padding: isMobile ? "9px 12px" : "10px 18px",
                   fontSize:"0.8rem", fontWeight:700, cursor:"pointer",
                   display:"flex", alignItems:"center", gap:6,
                   fontFamily:T.font, whiteSpace:"nowrap",
-                  boxShadow:`0 2px 12px rgba(0,0,0,0.2)`,
+                  boxShadow:`0 2px 12px rgba(234,88,12,0.35)`,
                   transition:"background 0.15s, transform 0.15s",
                 }}
-                onMouseEnter={e => { e.currentTarget.style.background=T.accentDark; e.currentTarget.style.transform="scale(1.02)"; }}
-                onMouseLeave={e => { e.currentTarget.style.background=T.accent; e.currentTarget.style.transform="scale(1)"; }}
+                onMouseEnter={e => { e.currentTarget.style.background="#c2410c"; e.currentTarget.style.transform="scale(1.02)"; }}
+                onMouseLeave={e => { e.currentTarget.style.background="#ea580c"; e.currentTarget.style.transform="scale(1)"; }}
               >
                 <FileText size={14}/>
                 {isMobile ? (lang==="mr"?"तक्रार":"File") : L.cta}
@@ -492,21 +484,21 @@ export default function ComplaintPortal() {
             gap:8, marginTop:18,
           }}>
             {[
-              { label: lang==="mr"?"एकूण तक्रारी":"Total",     value:stats.total,    color:"rgba(255,255,255,0.9)" },
-              { label: lang==="mr"?"प्रलंबित":"Pending",        value:stats.pending,  color:"#fde68a" },
-              { label: lang==="mr"?"प्रगतीपथावर":"In Progress", value:stats.progress, color:"#93c5fd" },
-              { label: lang==="mr"?"निराकरण":"Resolved",        value:stats.resolved, color:"#86efac" },
+              { label: lang==="mr"?"एकूण तक्रारी":"Total",     value:stats.total,    numColor:"#9a3412", lblColor:"#c2410c" },
+              { label: lang==="mr"?"प्रलंबित":"Pending",        value:stats.pending,  numColor:"#b45309", lblColor:"#92400e" },
+              { label: lang==="mr"?"प्रगतीपथावर":"In Progress", value:stats.progress, numColor:"#1d4ed8", lblColor:"#1e40af" },
+              { label: lang==="mr"?"निराकरण":"Resolved",        value:stats.resolved, numColor:"#15803d", lblColor:"#166534" },
             ].map((s,i) => (
               <div key={i} style={{
-                background:"rgba(255,255,255,0.08)", borderRadius:6,
+                background:"rgba(255,255,255,0.65)", borderRadius:6,
                 padding: isMobile ? "8px 10px" : "10px 14px",
-                border:"1px solid rgba(255,255,255,0.12)",
+                border:"1px solid rgba(234,88,12,0.18)",
                 textAlign:"center",
               }}>
-                <div style={{ fontSize:"clamp(1.1rem,3vw,1.6rem)", fontWeight:900, color:s.color, lineHeight:1 }}>
+                <div style={{ fontSize:"clamp(1.1rem,3vw,1.6rem)", fontWeight:900, color:s.numColor, lineHeight:1 }}>
                   {s.value}
                 </div>
-                <div style={{ fontSize:"0.68rem", color:"rgba(255,255,255,0.55)", marginTop:3 }}>
+                <div style={{ fontSize:"0.68rem", color:s.lblColor, marginTop:3, fontWeight:600 }}>
                   {s.label}
                 </div>
               </div>
@@ -648,8 +640,8 @@ export default function ComplaintPortal() {
             <div
               onClick={() => isMobile && setFormOpen(o=>!o)}
               style={{
-                background:`linear-gradient(90deg,${T.govBlue},${T.govBlueMid})`,
-                borderBottom:`3px solid ${T.accent}`,
+                background:`linear-gradient(90deg,#ea580c,#f97316)`,
+                borderBottom:`3px solid #fbbf24`,
                 padding:"14px 18px",
                 display:"flex", alignItems:"center", justifyContent:"space-between",
                 cursor: isMobile ? "pointer" : "default",

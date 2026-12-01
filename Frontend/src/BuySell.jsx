@@ -480,38 +480,36 @@ export default function BuySell() {
     <div style={{ minHeight: "100vh", background: "#f4f4f6", fontFamily: "'Segoe UI', Arial, sans-serif" }}>
       <Navbar />
 
-      {/* ── Hero Banner (Education portal style) ── */}
+      {/* ── Hero Banner ── */}
       <div style={{
-        background: "linear-gradient(135deg, #0d1b2e 0%, #1a1a3e 50%, #2d1b4e 100%)",
+        background: "linear-gradient(135deg, #f0fdf4 0%, #dcfce7 55%, #f0fdf4 100%)",
+        borderBottom: "2px solid #bbf7d0",
         padding: "40px 24px 48px",
         position: "relative", overflow: "hidden",
       }}>
-        {/* Decorative circles */}
-        <div style={{ position:"absolute", top:-50, right:-50, width:220, height:220, borderRadius:"50%", background:"rgba(233,30,140,0.08)" }} />
-        <div style={{ position:"absolute", bottom:-40, left:-40, width:180, height:180, borderRadius:"50%", background:"rgba(26,122,60,0.08)" }} />
+        <div style={{ position:"absolute", top:-50, right:-50, width:220, height:220, borderRadius:"50%", background:"rgba(22,163,74,0.07)" }} />
+        <div style={{ position:"absolute", bottom:-40, left:-40, width:180, height:180, borderRadius:"50%", background:"rgba(22,163,74,0.05)" }} />
 
         <div style={{ maxWidth:1200, margin:"0 auto", display:"flex", alignItems:"center", justifyContent:"space-between", flexWrap:"wrap", gap:24, position:"relative", zIndex:1 }}>
           {/* Left: text */}
           <div style={{ flex:1, minWidth:260 }}>
             <div style={{
               display:"inline-flex", alignItems:"center", gap:8,
-              background:"rgba(255,255,255,0.1)", borderRadius:20, padding:"5px 14px",
-              border:"1px solid rgba(255,255,255,0.2)", marginBottom:16,
+              background:"rgba(22,163,74,0.1)", borderRadius:20, padding:"5px 14px",
+              border:"1px solid #bbf7d0", marginBottom:16,
             }}>
-              <ShoppingBag size={14} color="rgba(255,255,255,0.85)" />
-              <span style={{ color:"rgba(255,255,255,0.85)", fontSize:12, fontWeight:600 }}>
+              <ShoppingBag size={14} color="#16A34A" />
+              <span style={{ color:"#15803d", fontSize:12, fontWeight:600 }}>
                 {lang === "mr" ? "खुशहाल मुशायरा ट्रस्ट" : "Khushhal Mushayra Social Welfare Trust"}
               </span>
             </div>
             <h1 style={{
               margin:"0 0 10px", fontSize:"clamp(1.6rem,4vw,2.4rem)", fontWeight:900,
-              background:"linear-gradient(90deg, #fff, #e91e8c)",
-              WebkitBackgroundClip:"text", WebkitTextFillColor:"transparent",
-              lineHeight:1.2,
+              color:"#14532d", lineHeight:1.2,
             }}>
               {lang === "mr" ? "खरेदी व विक्री" : "Buy & Sell"}
             </h1>
-            <p style={{ color:"rgba(255,255,255,0.7)", fontSize:"0.95rem", margin:"0 0 22px", maxWidth:480, lineHeight:1.6 }}>
+            <p style={{ color:"#4b5563", fontSize:"0.95rem", margin:"0 0 22px", maxWidth:480, lineHeight:1.6 }}>
               {lang === "mr"
                 ? "तुमच्या परिसरातील वस्तू खरेदी करा, विका किंवा भाड्याने द्या. विश्वासार्ह व्यासपीठावर हजारो लिस्टिंग."
                 : "Buy, sell or rent items in your locality. Thousands of trusted listings across Maharashtra."}
@@ -520,11 +518,11 @@ export default function BuySell() {
               <button
                 onClick={() => setShowSellForm(true)}
                 style={{
-                  background:"linear-gradient(135deg, #e91e8c, #c2185b)",
+                  background:"linear-gradient(135deg, #16A34A, #15803d)",
                   color:"#fff", border:"none", borderRadius:10, padding:"12px 28px",
                   fontWeight:800, fontSize:"0.95rem", cursor:"pointer",
-                  boxShadow:"0 6px 24px rgba(233,30,140,0.45)",
-                  transition:"transform 0.2s, box-shadow 0.2s",
+                  boxShadow:"0 6px 24px rgba(22,163,74,0.35)",
+                  transition:"transform 0.2s",
                 }}
                 onMouseEnter={e => { e.currentTarget.style.transform="scale(1.04)"; }}
                 onMouseLeave={e => { e.currentTarget.style.transform="scale(1)"; }}
@@ -534,13 +532,13 @@ export default function BuySell() {
               <button
                 onClick={() => { setTab("BUY"); }}
                 style={{
-                  background:"rgba(255,255,255,0.12)", color:"#fff",
-                  border:"1.5px solid rgba(255,255,255,0.3)", borderRadius:10, padding:"12px 24px",
+                  background:"rgba(22,163,74,0.1)", color:"#15803d",
+                  border:"1.5px solid #bbf7d0", borderRadius:10, padding:"12px 24px",
                   fontWeight:600, fontSize:"0.9rem", cursor:"pointer",
                   transition:"background 0.2s",
                 }}
-                onMouseEnter={e => { e.currentTarget.style.background="rgba(255,255,255,0.2)"; }}
-                onMouseLeave={e => { e.currentTarget.style.background="rgba(255,255,255,0.12)"; }}
+                onMouseEnter={e => { e.currentTarget.style.background="rgba(22,163,74,0.18)"; }}
+                onMouseLeave={e => { e.currentTarget.style.background="rgba(22,163,74,0.1)"; }}
               >
                 {lang === "mr" ? "🔍 खरेदी शोधा" : "🔍 Browse Listings"}
               </button>
@@ -550,18 +548,18 @@ export default function BuySell() {
           {/* Right: stats */}
           <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:10, minWidth:240 }}>
             {[
-              { val:"10,000+", label: lang==="mr" ? "लिस्टिंग" : "Listings",       color:"#e91e8c" },
-              { val:"5,000+",  label: lang==="mr" ? "विक्रेते" : "Sellers",         color:"#4ade80" },
-              { val:"8+",      label: lang==="mr" ? "श्रेणी" : "Categories",        color:"#60a5fa" },
-              { val:"Free",    label: lang==="mr" ? "नोंदणी" : "Registration",      color:"#fbbf24" },
+              { val:"10,000+", label: lang==="mr" ? "लिस्टिंग" : "Listings" },
+              { val:"5,000+",  label: lang==="mr" ? "विक्रेते" : "Sellers"  },
+              { val:"8+",      label: lang==="mr" ? "श्रेणी" : "Categories" },
+              { val:"Free",    label: lang==="mr" ? "नोंदणी" : "Registration" },
             ].map((s,i) => (
               <div key={i} style={{
-                background:"rgba(255,255,255,0.1)", borderRadius:12,
-                border:"1px solid rgba(255,255,255,0.15)", padding:"14px 16px",
-                textAlign:"center", backdropFilter:"blur(4px)",
+                background:"white", borderRadius:12,
+                border:"1px solid #bbf7d0", padding:"14px 16px",
+                textAlign:"center", boxShadow:"0 1px 4px rgba(22,163,74,0.08)",
               }}>
-                <div style={{ fontSize:"1.4rem", fontWeight:900, color:s.color }}>{s.val}</div>
-                <div style={{ color:"rgba(255,255,255,0.65)", fontSize:"0.72rem", marginTop:2 }}>{s.label}</div>
+                <div style={{ fontSize:"1.4rem", fontWeight:900, color:"#16A34A" }}>{s.val}</div>
+                <div style={{ color:"#4b5563", fontSize:"0.72rem", marginTop:2 }}>{s.label}</div>
               </div>
             ))}
           </div>
@@ -591,16 +589,16 @@ export default function BuySell() {
                   borderRadius: 50,
                   border: active ? "none" : "2px solid #ddd",
                   background: active
-                    ? "linear-gradient(135deg, #e91e8c, #c2185b)"
+                    ? "linear-gradient(135deg, #16A34A, #15803d)"
                     : "#fff",
                   color: active ? "#fff" : "#555",
                   fontWeight: 800, fontSize: "clamp(0.8rem, 2vw, 0.95rem)",
                   letterSpacing: "1px", cursor: "pointer",
-                  boxShadow: active ? "0 6px 20px rgba(233,30,140,0.35)" : "none",
+                  boxShadow: active ? "0 6px 20px rgba(22,163,74,0.3)" : "none",
                   transform: active ? "scale(1.03)" : "scale(1)",
                   transition: "all 0.22s ease",
                 }}
-                onMouseEnter={e => { if (!active) { e.currentTarget.style.borderColor = "#e91e8c"; e.currentTarget.style.color = "#e91e8c"; }}}
+                onMouseEnter={e => { if (!active) { e.currentTarget.style.borderColor = "#16A34A"; e.currentTarget.style.color = "#16A34A"; }}}
                 onMouseLeave={e => { if (!active) { e.currentTarget.style.borderColor = "#ddd"; e.currentTarget.style.color = "#555"; }}}
               >
                 {lang === "mr" ? t.mr : t.en}
@@ -614,15 +612,15 @@ export default function BuySell() {
               onClick={() => setShowSellForm(true)}
               style={{
                 padding: "14px 28px", borderRadius: 50,
-                background: "linear-gradient(135deg, #1a1a3e, #2d2d6e)",
+                background: "linear-gradient(135deg, #16A34A, #15803d)",
                 border: "none", color: "#fff",
                 fontWeight: 800, fontSize: "0.85rem",
                 letterSpacing: "0.8px", cursor: "pointer",
-                boxShadow: "0 4px 16px rgba(26,26,62,0.3)",
+                boxShadow: "0 4px 16px rgba(22,163,74,0.3)",
                 transition: "all 0.22s ease",
               }}
-              onMouseEnter={e => { e.currentTarget.style.transform = "scale(1.04)"; e.currentTarget.style.boxShadow = "0 6px 22px rgba(26,26,62,0.4)"; }}
-              onMouseLeave={e => { e.currentTarget.style.transform = "scale(1)"; e.currentTarget.style.boxShadow = "0 4px 16px rgba(26,26,62,0.3)"; }}
+              onMouseEnter={e => { e.currentTarget.style.transform = "scale(1.04)"; e.currentTarget.style.boxShadow = "0 6px 22px rgba(22,163,74,0.4)"; }}
+              onMouseLeave={e => { e.currentTarget.style.transform = "scale(1)"; e.currentTarget.style.boxShadow = "0 4px 16px rgba(22,163,74,0.3)"; }}
             >
               + {lang === "mr" ? "विक्री जाहिरात द्या" : "POST YOUR ITEM"}
             </button>
@@ -647,14 +645,14 @@ export default function BuySell() {
                   style={{
                     padding: "8px 18px", borderRadius: 50,
                     border: active ? "none" : "1.5px solid #ddd",
-                    background: active ? "#1a1a3e" : "#fff",
+                    background: active ? "#16A34A" : "#fff",
                     color: active ? "#fff" : "#333",
                     fontWeight: active ? 700 : 500,
                     fontSize: "0.85rem", cursor: "pointer",
-                    boxShadow: active ? "0 4px 14px rgba(26,26,62,0.25)" : "none",
+                    boxShadow: active ? "0 4px 14px rgba(22,163,74,0.25)" : "none",
                     transition: "all 0.18s ease",
                   }}
-                  onMouseEnter={e => { if (!active) { e.currentTarget.style.borderColor = "#1a1a3e"; e.currentTarget.style.color = "#1a1a3e"; }}}
+                  onMouseEnter={e => { if (!active) { e.currentTarget.style.borderColor = "#16A34A"; e.currentTarget.style.color = "#16A34A"; }}}
                   onMouseLeave={e => { if (!active) { e.currentTarget.style.borderColor = "#ddd"; e.currentTarget.style.color = "#333"; }}}
                 >
                   {lang === "mr" ? cat.mr : cat.en}

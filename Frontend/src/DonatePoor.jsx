@@ -179,16 +179,16 @@ function DonorCarousel({ donors, lang }) {
   const d = donors[cur];
 
   return (
-    <div style={{ background: "rgba(255,255,255,0.08)", borderRadius: 14, border: "1px solid rgba(255,255,255,0.15)", padding: "18px", backdropFilter: "blur(8px)", display: "flex", flexDirection: "column", gap: 14 }}>
+    <div style={{ background: "white", borderRadius: 14, border: "1px solid #bbf7d0", padding: "18px", boxShadow: "0 2px 12px rgba(22,163,74,0.1)", display: "flex", flexDirection: "column", gap: 14 }}>
       {/* Header label */}
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-        <span style={{ fontSize: "0.67rem", fontWeight: 800, color: "#fbbf24", letterSpacing: "1px", fontFamily: T.font, textTransform: "uppercase" }}>
-          💛 {lang === "mr" ? "आमचे दाते" : "Our Donors"}
+        <span style={{ fontSize: "0.67rem", fontWeight: 800, color: "#16a34a", letterSpacing: "1px", fontFamily: T.font, textTransform: "uppercase" }}>
+          💚 {lang === "mr" ? "आमचे दाते" : "Our Donors"}
         </span>
         <div style={{ display: "flex", gap: 4 }}>
           {donors.map((_, i) => (
             <button key={i} onClick={() => setCur(i)}
-              style={{ width: i === cur ? 18 : 7, height: 7, borderRadius: 4, border: "none", cursor: "pointer", padding: 0, background: i === cur ? "#fbbf24" : "rgba(255,255,255,0.3)", transition: "all 0.22s ease" }}
+              style={{ width: i === cur ? 18 : 7, height: 7, borderRadius: 4, border: "none", cursor: "pointer", padding: 0, background: i === cur ? "#16a34a" : "#bbf7d0", transition: "all 0.22s ease" }}
             />
           ))}
         </div>
@@ -197,7 +197,7 @@ function DonorCarousel({ donors, lang }) {
       {/* Card */}
       <div key={cur} style={{ display: "flex", alignItems: "center", gap: 14, animation: "slideIn 0.3s ease" }}>
         {/* Avatar */}
-        <div style={{ width: 64, height: 64, borderRadius: "50%", flexShrink: 0, border: `3px solid ${d.accentColor}`, overflow: "hidden", background: "rgba(255,255,255,0.1)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+        <div style={{ width: 64, height: 64, borderRadius: "50%", flexShrink: 0, border: `3px solid ${d.accentColor}`, overflow: "hidden", background: "#f0fdf4", display: "flex", alignItems: "center", justifyContent: "center" }}>
           {!imgErr[d.id] ? (
             <img src={d.avatar} alt={d.name_en} onError={() => setImgErr(p => ({ ...p, [d.id]: true }))}
               style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
@@ -208,18 +208,18 @@ function DonorCarousel({ donors, lang }) {
 
         {/* Info */}
         <div style={{ flex: 1, minWidth: 0 }}>
-          <div style={{ fontFamily: T.font, fontWeight: 800, fontSize: "0.92rem", color: "white", lineHeight: 1.2, marginBottom: 3 }}>
+          <div style={{ fontFamily: T.font, fontWeight: 800, fontSize: "0.92rem", color: "#14532d", lineHeight: 1.2, marginBottom: 3 }}>
             {lang === "mr" ? d.name_mr : d.name_en}
           </div>
-          <div style={{ display: "flex", alignItems: "center", gap: 5, fontSize: "0.72rem", color: "rgba(255,255,255,0.65)", fontFamily: T.font, marginBottom: 6 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 5, fontSize: "0.72rem", color: "#4b5563", fontFamily: T.font, marginBottom: 6 }}>
             <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" strokeWidth="2"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
             {d.phone}
           </div>
-          <div style={{ display: "inline-flex", alignItems: "center", gap: 5, background: `${d.accentColor}33`, border: `1px solid ${d.accentColor}66`, borderRadius: 20, padding: "3px 10px" }}>
-            <span style={{ fontSize: "0.7rem", fontWeight: 800, color: "#fbbf24", fontFamily: "monospace" }}>
+          <div style={{ display: "inline-flex", alignItems: "center", gap: 5, background: `${d.accentColor}22`, border: `1px solid ${d.accentColor}55`, borderRadius: 20, padding: "3px 10px" }}>
+            <span style={{ fontSize: "0.7rem", fontWeight: 800, color: d.accentColor, fontFamily: "monospace" }}>
               {lang === "mr" ? d.total_mr : d.total_en}
             </span>
-            <span style={{ fontSize: "0.62rem", color: "rgba(255,255,255,0.55)", fontFamily: T.font }}>
+            <span style={{ fontSize: "0.62rem", color: "#6b7280", fontFamily: T.font }}>
               {lang === "mr" ? "दान" : "donated"}
             </span>
           </div>
@@ -229,12 +229,12 @@ function DonorCarousel({ donors, lang }) {
       {/* Prev / Next */}
       <div style={{ display: "flex", justifyContent: "flex-end", gap: 6 }}>
         <button onClick={() => setCur(c => (c - 1 + donors.length) % donors.length)}
-          style={{ width: 28, height: 28, borderRadius: "50%", background: "rgba(255,255,255,0.1)", border: "1px solid rgba(255,255,255,0.2)", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>
-          <svg viewBox="0 0 24 24" width="13" height="13" stroke="white" strokeWidth="2.5" fill="none"><polyline points="15 18 9 12 15 6"/></svg>
+          style={{ width: 28, height: 28, borderRadius: "50%", background: "#f0fdf4", border: "1px solid #bbf7d0", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <svg viewBox="0 0 24 24" width="13" height="13" stroke="#16a34a" strokeWidth="2.5" fill="none"><polyline points="15 18 9 12 15 6"/></svg>
         </button>
         <button onClick={() => setCur(c => (c + 1) % donors.length)}
-          style={{ width: 28, height: 28, borderRadius: "50%", background: "rgba(255,255,255,0.1)", border: "1px solid rgba(255,255,255,0.2)", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>
-          <svg viewBox="0 0 24 24" width="13" height="13" stroke="white" strokeWidth="2.5" fill="none"><polyline points="9 18 15 12 9 6"/></svg>
+          style={{ width: 28, height: 28, borderRadius: "50%", background: "#f0fdf4", border: "1px solid #bbf7d0", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <svg viewBox="0 0 24 24" width="13" height="13" stroke="#16a34a" strokeWidth="2.5" fill="none"><polyline points="9 18 15 12 9 6"/></svg>
         </button>
       </div>
     </div>
@@ -669,8 +669,8 @@ return (
 
       {/* ── Hero ── */}
       <div style={{
-        background:"linear-gradient(135deg,#2c4a6e 0%,#3d6b9e 55%,#2d6a4f 100%)",
-        borderBottom:"2px solid rgba(217,119,6,0.3)",
+        background:"linear-gradient(135deg,#f0fdf4 0%,#dcfce7 55%,#f0fdf4 100%)",
+        borderBottom:"2px solid #bbf7d0",
         padding: isMobile ? "22px 14px 20px" : "32px 24px 26px",
         opacity: headerVis ? 1 : 0,
         transform: headerVis ? "none" : "translateY(-10px)",
@@ -679,30 +679,30 @@ return (
         <div style={{ maxWidth:1100, margin:"0 auto" }}>
           <div style={{ display:"grid", gridTemplateColumns: isMobile?"1fr":"1fr 1fr", gap:24, alignItems:"center" }}>
             <div>
-              <span style={{ display:"inline-block", background:"rgba(217,119,6,0.2)", border:"1px solid rgba(217,119,6,0.4)", color:"#fbbf24", fontSize:"0.67rem", fontWeight:800, padding:"3px 12px", borderRadius:20, letterSpacing:"1px", marginBottom:12, fontFamily:T.font }}>
+              <span style={{ display:"inline-block", background:"rgba(22,163,74,0.1)", border:"1px solid rgba(22,163,74,0.3)", color:"#16a34a", fontSize:"0.67rem", fontWeight:800, padding:"3px 12px", borderRadius:20, letterSpacing:"1px", marginBottom:12, fontFamily:T.font }}>
                 {lang==="mr" ? "खुशहाल मुशायरा ट्रस्ट" : "KHUSHAL MUSHAIRA TRUST"}
               </span>
-              <h1 style={{ margin:"0 0 10px", color:"white", fontWeight:900, fontSize:"clamp(1.4rem,4.5vw,2.2rem)", lineHeight:1.15, fontFamily:T.font }}>
+              <h1 style={{ margin:"0 0 10px", color:"#14532d", fontWeight:900, fontSize:"clamp(1.4rem,4.5vw,2.2rem)", lineHeight:1.15, fontFamily:T.font }}>
                 {lang==="mr" ? "एक हात मदतीचा," : "Lend a Helping Hand,"}
                 <br/>
-                <span style={{ background:"linear-gradient(90deg,#fbbf24,#f472b6)", WebkitBackgroundClip:"text", WebkitTextFillColor:"transparent" }}>
+                <span style={{ color:"#16a34a" }}>
                   {lang==="mr" ? "उमेदीचा सूर्योदय." : "Kindle a New Hope."}
                 </span>
               </h1>
-              <p style={{ margin:"0 0 18px", color:"rgba(255,255,255,0.65)", fontSize:"0.84rem", lineHeight:1.65, fontFamily:T.font, maxWidth:420 }}>
+              <p style={{ margin:"0 0 18px", color:"#4b5563", fontSize:"0.84rem", lineHeight:1.65, fontFamily:T.font, maxWidth:420 }}>
                 {lang==="mr"
                   ? "तुमची छोटी मदत एका गरजू कुटुंबाच्या जीवनात मोठा बदल घडवू शकते — अन्न, शिक्षण, निवारा आणि आरोग्य सेवांच्या रूपात."
                   : "Your small contribution can create a big change in a needy family's life — through food, education, shelter, and healthcare."}
               </p>
               <div style={{ display:"flex", gap:8, flexWrap:"wrap" }}>
-                <a href="#donors" style={{ display:"inline-flex", alignItems:"center", gap:6, background:"linear-gradient(135deg,#d97706,#f59e0b)", color:"white", fontFamily:T.font, fontWeight:800, fontSize:"0.82rem", padding:"10px 20px", borderRadius:24, textDecoration:"none", boxShadow:"0 3px 14px rgba(217,119,6,0.45)", transition:"transform 0.15s" }}
+                <a href="#donors" style={{ display:"inline-flex", alignItems:"center", gap:6, background:"linear-gradient(135deg,#16a34a,#22c55e)", color:"white", fontFamily:T.font, fontWeight:800, fontSize:"0.82rem", padding:"10px 20px", borderRadius:24, textDecoration:"none", boxShadow:"0 3px 14px rgba(22,163,74,0.35)", transition:"transform 0.15s" }}
                   onMouseEnter={e=>e.currentTarget.style.transform="scale(1.03)"}
                   onMouseLeave={e=>e.currentTarget.style.transform="scale(1)"}>
                   💛 {lang==="mr" ? "दाते पहा" : "View Donors"}
                 </a>
-                <a href="#needy" style={{ display:"inline-flex", alignItems:"center", gap:6, background:"rgba(255,255,255,0.1)", color:"white", border:"1px solid rgba(255,255,255,0.25)", fontFamily:T.font, fontWeight:700, fontSize:"0.82rem", padding:"10px 20px", borderRadius:24, textDecoration:"none", transition:"background 0.15s" }}
-                  onMouseEnter={e=>e.currentTarget.style.background="rgba(255,255,255,0.18)"}
-                  onMouseLeave={e=>e.currentTarget.style.background="rgba(255,255,255,0.1)"}>
+                <a href="#needy" style={{ display:"inline-flex", alignItems:"center", gap:6, background:"rgba(22,163,74,0.1)", color:"#15803d", border:"1px solid rgba(22,163,74,0.3)", fontFamily:T.font, fontWeight:700, fontSize:"0.82rem", padding:"10px 20px", borderRadius:24, textDecoration:"none", transition:"background 0.15s" }}
+                  onMouseEnter={e=>e.currentTarget.style.background="rgba(22,163,74,0.18)"}
+                  onMouseLeave={e=>e.currentTarget.style.background="rgba(22,163,74,0.1)"}>
                   🤝 {lang==="mr" ? "गरजू पहा" : "View Needy"}
                 </a>
               </div>

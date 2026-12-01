@@ -359,8 +359,8 @@ export default function PoliceMitr() {
 
       {/* ── Hero banner ── */}
       <div style={{
-        background:`linear-gradient(135deg, #2c4a6e 0%, #3a5f8a 55%, #3d6b9e 100%)`,
-        borderBottom:`2px solid rgba(255,102,0,0.35)`,
+        background:`linear-gradient(135deg, #e0f7f5 0%, #b2ece6 55%, #ccf2ee 100%)`,
+        borderBottom:`2px solid rgba(13,148,136,0.35)`,
         opacity: headerVis ? 1 : 0,
         transform: headerVis ? "none" : "translateY(-12px)",
         transition:"opacity 0.45s ease, transform 0.45s ease",
@@ -373,19 +373,19 @@ export default function PoliceMitr() {
               {/* Police shield badge */}
               <div style={{
                 width: isMobile?44:54, height: isMobile?44:54, borderRadius:"50%",
-                background:"rgba(255,255,255,0.1)",
-                border:"2px solid rgba(255,255,255,0.2)",
+                background:"rgba(13,148,136,0.15)",
+                border:"2px solid rgba(13,148,136,0.4)",
                 display:"flex", alignItems:"center", justifyContent:"center",
                 flexShrink:0,
-                boxShadow:"0 2px 12px rgba(0,0,0,0.2)",
+                boxShadow:"0 2px 12px rgba(13,148,136,0.25)",
               }}>
-                <Shield size={isMobile?22:28} color={T.saffron}/>
+                <Shield size={isMobile?22:28} color="#0D9488"/>
               </div>
               <div>
-                <h1 style={{ margin:0, color:"white", fontWeight:900, fontSize:"clamp(1.15rem,4vw,1.85rem)", letterSpacing:"-0.3px", lineHeight:1.15, fontFamily:T.font }}>
+                <h1 style={{ margin:0, color:"#0a3d38", fontWeight:900, fontSize:"clamp(1.15rem,4vw,1.85rem)", letterSpacing:"-0.3px", lineHeight:1.15, fontFamily:T.font }}>
                   {L.title}
                 </h1>
-                <p style={{ margin:"4px 0 0", color:"rgba(255,255,255,0.55)", fontSize:"0.78rem" }}>
+                <p style={{ margin:"4px 0 0", color:"#2a7a72", fontSize:"0.78rem" }}>
                   {lang==="mr" ? "कराड पोलीस · महाराष्ट्र" : "Karad Police · Maharashtra"}
                 </p>
               </div>
@@ -399,7 +399,7 @@ export default function PoliceMitr() {
                 border:"none", borderRadius:7,
                 padding:"7px 14px", fontSize:"0.78rem", fontWeight:800,
                 textDecoration:"none", cursor:"pointer",
-                boxShadow:`0 2px 10px rgba(192,57,43,0.5)`,
+                boxShadow:`0 2px 10px rgba(192,57,43,0.4)`,
                 fontFamily:T.font,
                 animation:"pulse 2s ease infinite",
               }}>
@@ -409,11 +409,11 @@ export default function PoliceMitr() {
                 onClick={() => { if(isMobile) setFormOpen(o=>!o); }}
                 style={{
                   display:"flex", alignItems:"center", gap:5,
-                  background:T.saffron, color:"white",
+                  background:"#0D9488", color:"white",
                   border:"none", borderRadius:7,
                   padding:"7px 14px", fontSize:"0.76rem", fontWeight:700,
                   cursor:"pointer", fontFamily:T.font,
-                  boxShadow:`0 2px 10px rgba(255,102,0,0.4)`,
+                  boxShadow:`0 2px 10px rgba(13,148,136,0.4)`,
                   transition:"transform 0.15s",
                   whiteSpace:"nowrap",
                 }}
@@ -429,14 +429,14 @@ export default function PoliceMitr() {
           {/* Stats row */}
           <div style={{ display:"grid", gridTemplateColumns:"repeat(4,1fr)", gap:8 }}>
             {[
-              { label:lang==="mr"?"एकूण":"Total",         val:stats.total,    c:"rgba(255,255,255,0.9)" },
-              { label:lang==="mr"?"प्रलंबित":"Pending",    val:stats.pending,  c:"#fde68a" },
-              { label:lang==="mr"?"कार्यवाही":"Progress",  val:stats.progress, c:"#93c5fd" },
-              { label:lang==="mr"?"निराकरण":"Resolved",    val:stats.resolved, c:"#86efac" },
+              { label:lang==="mr"?"एकूण":"Total",         val:stats.total,    c:"#0a3d38" },
+              { label:lang==="mr"?"प्रलंबित":"Pending",    val:stats.pending,  c:"#92400e" },
+              { label:lang==="mr"?"कार्यवाही":"Progress",  val:stats.progress, c:"#1e40af" },
+              { label:lang==="mr"?"निराकरण":"Resolved",    val:stats.resolved, c:"#166534" },
             ].map((s,i) => (
-              <div key={i} style={{ background:"rgba(255,255,255,0.07)", borderRadius:7, padding: isMobile?"7px 8px":"9px 12px", border:"1px solid rgba(255,255,255,0.1)", textAlign:"center" }}>
+              <div key={i} style={{ background:"rgba(255,255,255,0.55)", borderRadius:7, padding: isMobile?"7px 8px":"9px 12px", border:"1px solid rgba(13,148,136,0.2)", textAlign:"center" }}>
                 <div style={{ fontSize:"clamp(1rem,3vw,1.5rem)", fontWeight:900, color:s.c, lineHeight:1 }}>{s.val}</div>
-                <div style={{ fontSize:"0.64rem", color:"rgba(255,255,255,0.5)", marginTop:3 }}>{s.label}</div>
+                <div style={{ fontSize:"0.64rem", color:"#2a7a72", marginTop:3 }}>{s.label}</div>
               </div>
             ))}
           </div>
@@ -611,7 +611,7 @@ export default function PoliceMitr() {
       <style>{`
         @keyframes slideUp { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
         @keyframes spin    { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
-        @keyframes pulse   { 0%,100%{box-shadow:0 2px 10px rgba(192,57,43,0.5)} 50%{box-shadow:0 2px 18px rgba(192,57,43,0.85)} }
+        @keyframes pulse   { 0%,100%{box-shadow:0 2px 10px rgba(192,57,43,0.4)} 50%{box-shadow:0 2px 18px rgba(192,57,43,0.75)} }
         * { box-sizing:border-box; }
         ::-webkit-scrollbar{width:5px}
         ::-webkit-scrollbar-track{background:#f0f2f7}

@@ -60,30 +60,14 @@ body { background: ${T.bg}; font-family: ${T.font}; }
   0%,100% { box-shadow: 0 0 0 0 rgba(232,119,34,0.4); }
   50%      { box-shadow: 0 0 0 10px rgba(232,119,34,0); }
 }
-@keyframes shimmer {
-  0%   { background-position: -400px 0; }
-  100% { background-position: 400px 0; }
-}
 @keyframes marqueeL {
-  from { transform: translateX(100%); }
-  to   { transform: translateX(-100%); }
-}
-@keyframes float {
-  0%,100% { transform: translateY(0px); }
-  50%      { transform: translateY(-8px); }
-}
-@keyframes borderGlow {
-  0%,100% { border-color: ${T.saffron}; }
-  50%      { border-color: ${T.amber}; }
-}
-@keyframes quoteSlide {
-  from { opacity: 0; transform: translateX(-20px) scale(0.96); }
-  to   { opacity: 1; transform: translateX(0) scale(1); }
+  from { transform: translateX(0%); }
+  to   { transform: translateX(-50%); }
 }
 
 /* Ticker */
 .ticker-wrap { overflow: hidden; white-space: nowrap; }
-.ticker-inner { display: inline-flex; gap: 56px; animation: marqueeL 28s linear infinite; }
+.ticker-inner { display: inline-flex; gap: 56px; animation: marqueeL 60s linear infinite; }
 .ticker-wrap:hover .ticker-inner { animation-play-state: paused; }
 
 /* Collapsible */
@@ -92,35 +76,15 @@ body { background: ${T.bg}; font-family: ${T.font}; }
   transition: max-height 0.5s cubic-bezier(0.4,0,0.2,1), opacity 0.4s ease;
 }
 
-/* Para card hover */
-.para-card {
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-  cursor: default;
-}
-.para-card:hover {
-  transform: translateY(-3px);
-  box-shadow: ${T.shadowLg};
-  border-color: ${T.saffron} !important;
-}
-
-/* Quote block */
-.quote-block {
-  border-left: 4px solid ${T.saffron};
-  transition: border-color 0.3s ease;
-}
-.quote-block:hover { border-left-color: ${T.green}; }
-
-/* Highlight span */
-.hl-saffron { color: ${T.saffron}; font-weight: 700; }
-.hl-green   { color: ${T.green};   font-weight: 700; }
-.hl-navy    { color: ${T.navy};    font-weight: 700; }
+/* Para card */
+.para-card { cursor: default; }
 
 /* Responsive */
 @media (max-width: 720px) {
-  .hero-grid   { grid-template-columns: 1fr !important; }
-  .two-col     { grid-template-columns: 1fr !important; }
-  .stats-grid  { grid-template-columns: repeat(2,1fr) !important; }
-  .points-grid { grid-template-columns: 1fr !important; }
+  .hero-inner   { flex-direction: column !important; }
+  .two-col      { grid-template-columns: 1fr !important; }
+  .stats-grid   { grid-template-columns: repeat(2,1fr) !important; }
+  .points-grid  { grid-template-columns: 1fr !important; }
   .desktop-only { display: none !important; }
 }
 @media (min-width: 721px) {
@@ -130,8 +94,6 @@ body { background: ${T.bg}; font-family: ${T.font}; }
 
 /* ─── DATA ──────────────────────────────────────────────────────── */
 const CONTENT = {
-  heading_mr: "ट्रस्ट के लिए पेश लुब्ज",
-  heading_en: "Introduction to the Trust",
   salutation_mr: "मोहतरम जनाव अस्सलामु अलैकुम राहमतुल्लाही व बरकातुह.",
   salutation_en: "Dear Respected Readers, Assalamu Alaikum Warahmatullahi Wabarakatuh.",
 
@@ -181,7 +143,7 @@ const CONTENT = {
 
 /* ─── HELPERS ───────────────────────────────────────────────────── */
 function useMobile() {
-  const [m, setM] = useState(window.innerWidth < 720);
+  const [m, setM] = useState(typeof window !== "undefined" ? window.innerWidth < 720 : false);
   useEffect(() => {
     const h = () => setM(window.innerWidth < 720);
     window.addEventListener("resize", h);
@@ -196,7 +158,7 @@ function FadeIn({ children, delay = 0, dir = "up", style = {} }) {
   useEffect(() => {
     const obs = new IntersectionObserver(
       ([e]) => { if (e.isIntersecting) { setVis(true); obs.disconnect(); } },
-      { threshold: 0.12 }
+      { threshold: 0.10 }
     );
     if (ref.current) obs.observe(ref.current);
     return () => obs.disconnect();
@@ -214,44 +176,30 @@ function FadeIn({ children, delay = 0, dir = "up", style = {} }) {
   );
 }
 
-function Tricolor() {
-  return (
-    <div style={{ display: "flex", height: 4, borderRadius: 2, overflow: "hidden", margin: "10px 0 0" }}>
-      <div style={{ flex: 1, background: T.saffron }} />
-      <div style={{ flex: 1, background: T.white, border: `1px solid ${T.border}` }} />
-      <div style={{ flex: 1, background: T.green }} />
-    </div>
-  );
-}
-
-function SectionHeader({ icon, titleMr, titleEn, lang, accentColor = T.saffron, open, onClick, collapsible }) {
+function SectionHeader({ icon, titleMr, titleEn, lang, open, onClick, collapsible }) {
   return (
     <div onClick={onClick} style={{
       display: "flex", alignItems: "center", justifyContent: "space-between",
-      padding: "18px 24px", cursor: collapsible ? "pointer" : "default",
-      background: `linear-gradient(135deg, ${T.navyDark} 0%, ${T.navyMid} 100%)`,
+      padding: "16px 22px", cursor: collapsible ? "pointer" : "default",
+      background: T.navyDark,
       borderRadius: `${T.radius} ${T.radius} 0 0`,
       userSelect: "none",
+      borderBottom: `3px solid ${T.saffron}`,
     }}>
       <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
         <span style={{
-          fontSize: 26, background: `rgba(255,255,255,0.1)`,
-          borderRadius: 10, padding: "6px 10px",
-          border: `1px solid rgba(255,255,255,0.15)`,
+          fontSize: 22, background: `rgba(255,255,255,0.08)`,
+          borderRadius: 8, padding: "5px 9px",
         }}>{icon}</span>
-        <div>
-          <div style={{ color: T.white, fontWeight: 700, fontSize: 18, lineHeight: 1.3 }}>
-            {lang === "mr" ? titleMr : titleEn}
-          </div>
-          <Tricolor />
-        </div>
+        <span style={{ color: T.white, fontWeight: 700, fontSize: 16 }}>
+          {lang === "mr" ? titleMr : titleEn}
+        </span>
       </div>
       {collapsible && (
         <span style={{
-          color: accentColor, fontSize: 22, fontWeight: 700,
+          color: T.saffron, fontSize: 20, fontWeight: 700,
           transition: "transform 0.3s ease",
           transform: open ? "rotate(180deg)" : "rotate(0deg)",
-          display: "block", lineHeight: 1,
         }}>▾</span>
       )}
     </div>
@@ -261,21 +209,23 @@ function SectionHeader({ icon, titleMr, titleEn, lang, accentColor = T.saffron, 
 /* ─── TICKER ────────────────────────────────────────────────────── */
 function Ticker({ lang }) {
   const items = lang === "mr" ? CONTENT.ticker_mr : CONTENT.ticker_en;
+  const doubled = [...items, ...items];
   return (
     <div style={{
-      background: `linear-gradient(90deg, ${T.green} 0%, ${T.greenDk} 100%)`,
-      borderBottom: `3px solid ${T.saffron}`,
-      padding: "10px 0", overflow: "hidden",
+      background: T.navy,
+      borderBottom: `2px solid ${T.saffron}`,
+      padding: "9px 0", overflow: "hidden",
     }}>
       <div className="ticker-wrap">
         <div className="ticker-inner">
-          {[...items, ...items].map((t, i) => (
+          {doubled.map((t, i) => (
             <span key={i} style={{
-              color: T.white, fontSize: 14, fontWeight: 500, whiteSpace: "nowrap",
-              padding: "0 16px", display: "flex", alignItems: "center", gap: 8,
+              color: "rgba(255,255,255,0.88)", fontSize: 13.5, fontWeight: 500,
+              whiteSpace: "nowrap", padding: "0 12px",
+              display: "inline-flex", alignItems: "center", gap: 8,
             }}>
               {t}
-              <span style={{ color: T.saffron, margin: "0 8px" }}>◆</span>
+              <span style={{ color: T.saffron, margin: "0 6px", fontSize: 10 }}>◆</span>
             </span>
           ))}
         </div>
@@ -288,89 +238,38 @@ function Ticker({ lang }) {
 function HeroBanner({ lang }) {
   return (
     <div style={{
-      background: `linear-gradient(135deg, ${T.navyDark} 0%, ${T.navyMid} 55%, ${T.navy} 100%)`,
-      padding: "52px 24px 44px",
-      position: "relative", overflow: "hidden",
-      textAlign: "center",
+      background: "linear-gradient(100deg, #1a3a5c 0%, #1e4570 55%, #1a3a5c 100%)",
+      padding: "36px 32px 34px",
+      borderBottom: `2px solid ${T.saffron}80`,
     }}>
-      {/* Decorative circles */}
       <div style={{
-        position: "absolute", top: -60, right: -60, width: 220, height: 220,
-        borderRadius: "50%", border: `2px solid rgba(232,119,34,0.18)`,
-        pointerEvents: "none",
-      }} />
-      <div style={{
-        position: "absolute", bottom: -40, left: -40, width: 160, height: 160,
-        borderRadius: "50%", border: `2px solid rgba(26,122,60,0.22)`,
-        pointerEvents: "none",
-      }} />
-
-      {/* Trust name badge */}
-      <FadeIn dir="fade" delay={0.05}>
+        maxWidth: 1200, margin: "0 auto",
+        display: "flex", alignItems: "center",
+        gap: 16,
+      }} className="hero-inner">
         <div style={{
-          display: "inline-flex", alignItems: "center", gap: 8,
-          background: "rgba(232,119,34,0.15)", border: `1px solid rgba(232,119,34,0.4)`,
-          borderRadius: 40, padding: "6px 20px", marginBottom: 20,
-        }}>
-          <span style={{ fontSize: 18 }}>🕌</span>
-          <span style={{ color: T.saffron, fontSize: 13, fontWeight: 600, letterSpacing: "0.5px" }}>
-            {lang === "mr" ? "खुशहाल मुआशरा सोशल वेलफेअर अँड चॅरिटेबल ट्रस्ट, महाराष्ट्र"
-                           : "Khushhaal Muashara Social Welfare & Charitable Trust, Maharashtra"}
-          </span>
+          width: 48, height: 48, borderRadius: 12,
+          background: `${T.saffron}25`,
+          border: `2px solid ${T.saffron}55`,
+          display: "flex", alignItems: "center", justifyContent: "center",
+          fontSize: 24, flexShrink: 0,
+        }}>🕌</div>
+        <div>
+          <div style={{
+            color: T.saffron, fontSize: 11.5, fontWeight: 600,
+            letterSpacing: "1px", textTransform: "uppercase", marginBottom: 4,
+          }}>
+            {lang === "mr" ? "खुशहाल मुआशरा • कराड, महाराष्ट्र" : "Khushhaal Muashara • Karad, Maharashtra"}
+          </div>
+          <h1 style={{
+            color: T.white,
+            fontSize: "clamp(18px, 3vw, 26px)",
+            fontWeight: 800, lineHeight: 1.3, margin: 0,
+          }}>
+            {lang === "mr" ? "ट्रस्ट के लिए पेश लुब्ज" : "Introduction to the Trust"}
+          </h1>
         </div>
-      </FadeIn>
-
-      {/* Main heading */}
-      <FadeIn dir="up" delay={0.12}>
-        <h1 style={{
-          color: T.white, fontSize: "clamp(26px, 5vw, 42px)",
-          fontWeight: 800, lineHeight: 1.25, marginBottom: 12,
-          textShadow: "0 2px 16px rgba(0,0,0,0.4)",
-        }}>
-          {lang === "mr" ? "ट्रस्ट के लिए " : "Introduction "}
-          <span style={{ color: T.saffron }}>
-            {lang === "mr" ? "पेश लुब्ज" : "to the Trust"}
-          </span>
-        </h1>
-      </FadeIn>
-
-      <FadeIn dir="up" delay={0.2}>
-        <p style={{
-          color: "rgba(255,255,255,0.72)", fontSize: 15, maxWidth: 560,
-          margin: "0 auto 28px", lineHeight: 1.7,
-        }}>
-          {lang === "mr"
-            ? "एक बेहतर मुआशरा (समाज) की तामीर के लिए हमारा संकल्प"
-            : "Our commitment to building a better, just and peaceful society"}
-        </p>
-      </FadeIn>
-
-      {/* Tricolor divider */}
-      <FadeIn dir="scale" delay={0.28}>
-        <div style={{
-          display: "flex", justifyContent: "center", gap: 0,
-          height: 5, width: 120, margin: "0 auto 24px", borderRadius: 3, overflow: "hidden",
-        }}>
-          <div style={{ flex: 1, background: T.saffron }} />
-          <div style={{ flex: 1, background: T.white }} />
-          <div style={{ flex: 1, background: T.green }} />
-        </div>
-      </FadeIn>
-
-      {/* 3 pill badges */}
-      <FadeIn dir="up" delay={0.34}>
-        <div style={{ display: "flex", justifyContent: "center", flexWrap: "wrap", gap: 10 }}>
-          {(lang === "mr"
-            ? ["📖 दीन व दुनिया", "🤝 हुकुक अदायगी", "🌱 समाजी खिदमत"]
-            : ["📖 Religious & Worldly", "🤝 Rights & Justice", "🌱 Social Service"]
-          ).map((b, i) => (
-            <span key={i} style={{
-              background: "rgba(255,255,255,0.1)", border: "1px solid rgba(255,255,255,0.2)",
-              color: T.white, borderRadius: 40, padding: "7px 18px", fontSize: 13, fontWeight: 500,
-            }}>{b}</span>
-          ))}
-        </div>
-      </FadeIn>
+      </div>
     </div>
   );
 }
@@ -380,23 +279,19 @@ function SalutationCard({ lang }) {
   return (
     <FadeIn dir="up" delay={0.08}>
       <div style={{
-        background: `linear-gradient(135deg, ${T.greenLight} 0%, #fff9f0 100%)`,
-        border: `2px solid ${T.saffron}30`,
-        borderLeft: `5px solid ${T.saffron}`,
-        borderRadius: T.radius, padding: "22px 28px",
-        display: "flex", alignItems: "flex-start", gap: 16,
-        boxShadow: T.shadowMd,
-        animation: "borderGlow 4s ease-in-out infinite",
+        background: T.greenLight,
+        border: `1.5px solid ${T.green}30`,
+        borderLeft: `4px solid ${T.green}`,
+        borderRadius: T.radiusSm,
+        padding: "18px 22px",
+        display: "flex", alignItems: "flex-start", gap: 14,
       }}>
-        <span style={{ fontSize: 36, lineHeight: 1, flexShrink: 0 }}>🤲</span>
+        <span style={{ fontSize: 28, lineHeight: 1, flexShrink: 0 }}>🤲</span>
         <div>
-          <div style={{
-            color: T.navy, fontWeight: 700, fontSize: 16, marginBottom: 4,
-            letterSpacing: "0.3px",
-          }}>
+          <div style={{ color: T.navy, fontWeight: 600, fontSize: 15, lineHeight: 1.6 }}>
             {lang === "mr" ? CONTENT.salutation_mr : CONTENT.salutation_en}
           </div>
-          <div style={{ color: T.textLight, fontSize: 13 }}>
+          <div style={{ color: T.textLight, fontSize: 12.5, marginTop: 4 }}>
             {lang === "mr" ? "— ट्रस्ट संस्थापक" : "— Trust Founders"}
           </div>
         </div>
@@ -409,51 +304,14 @@ function SalutationCard({ lang }) {
 const PARA_ACCENTS = [T.saffron, T.green, T.amber, T.navy, T.green];
 const PARA_ICONS   = ["📜", "🕌", "⚠️", "🌟", "🕊️"];
 
-function ParaCard({ text, index, lang }) {
-  const accent = PARA_ACCENTS[index % PARA_ACCENTS.length];
-  const icon   = PARA_ICONS[index % PARA_ICONS.length];
-
+function ParaCard({ text, index }) {
   return (
-    <FadeIn dir="up" delay={index * 0.07}>
-      <div className="para-card" style={{
-        background: T.card, borderRadius: T.radius,
-        border: `1.5px solid ${T.border}`,
-        borderLeft: `5px solid ${accent}`,
-        padding: "24px 24px 24px 20px",
-        boxShadow: T.shadow,
-        position: "relative",
-      }}>
-        {/* Para number + icon */}
-        <div style={{
-          display: "flex", alignItems: "center", gap: 10, marginBottom: 14,
-        }}>
-          <div style={{
-            width: 38, height: 38, borderRadius: "50%",
-            background: `${accent}18`, border: `2px solid ${accent}30`,
-            display: "flex", alignItems: "center", justifyContent: "center",
-            fontSize: 18, flexShrink: 0,
-          }}>{icon}</div>
-          <div style={{
-            width: 28, height: 28, borderRadius: "50%",
-            background: accent, color: T.white,
-            display: "flex", alignItems: "center", justifyContent: "center",
-            fontSize: 13, fontWeight: 700, flexShrink: 0,
-          }}>{index + 1}</div>
-          <div style={{
-            height: 2, flex: 1, borderRadius: 2,
-            background: `linear-gradient(90deg, ${accent}40, transparent)`,
-          }} />
-        </div>
-
-        {/* Text */}
-        <p style={{
-          color: T.textMid, fontSize: 15, lineHeight: 1.9,
-          fontFamily: T.font, textAlign: "justify",
-          letterSpacing: "0.01em",
-        }}>
-          {text}
-        </p>
-      </div>
+    <FadeIn dir="up" delay={index * 0.06}>
+      <p style={{
+        color: T.textMid, fontSize: 15, lineHeight: 1.9,
+        fontFamily: T.font, textAlign: "justify",
+        margin: 0,
+      }}>{text}</p>
     </FadeIn>
   );
 }
@@ -467,8 +325,7 @@ function MissionSection({ lang }) {
   return (
     <div style={{
       background: T.card, borderRadius: T.radius,
-      border: `1.5px solid ${T.border}`,
-      boxShadow: T.shadowMd, overflow: "hidden",
+      overflow: "hidden",
     }}>
       <SectionHeader
         icon="🎯"
@@ -479,28 +336,27 @@ function MissionSection({ lang }) {
         collapsible={isMobile}
         onClick={() => isMobile && setOpen(o => !o)}
       />
-
       <div className="section-body" style={{
         maxHeight: (!isMobile || open) ? "9999px" : "0px",
         opacity: (!isMobile || open) ? 1 : 0,
       }}>
-        <div style={{ padding: "28px 24px" }}>
+        <div style={{ padding: "24px" }}>
           <div className="points-grid" style={{
             display: "grid",
             gridTemplateColumns: "repeat(3, 1fr)",
-            gap: 16,
+            gap: 14,
           }}>
             {points.map((p, i) => (
-              <FadeIn key={i} dir="scale" delay={i * 0.07}>
+              <FadeIn key={i} dir="scale" delay={i * 0.06}>
                 <div style={{
                   background: T.offwhite, borderRadius: T.radiusSm,
                   border: `1.5px solid ${T.border}`,
-                  padding: "20px 16px", textAlign: "center",
-                  transition: "transform 0.25s, box-shadow 0.25s, border-color 0.25s",
+                  padding: "18px 14px", textAlign: "center",
+                  transition: "transform 0.22s, box-shadow 0.22s, border-color 0.22s",
                   cursor: "default",
                 }}
                   onMouseEnter={e => {
-                    e.currentTarget.style.transform = "translateY(-4px)";
+                    e.currentTarget.style.transform = "translateY(-3px)";
                     e.currentTarget.style.boxShadow = T.shadowMd;
                     e.currentTarget.style.borderColor = T.saffron;
                   }}
@@ -510,9 +366,9 @@ function MissionSection({ lang }) {
                     e.currentTarget.style.borderColor = T.border;
                   }}
                 >
-                  <div style={{ fontSize: 32, marginBottom: 10 }}>{p.icon}</div>
-                  <div style={{ color: T.navy, fontWeight: 700, fontSize: 14, marginBottom: 6 }}>{p.title}</div>
-                  <div style={{ color: T.textLight, fontSize: 12.5, lineHeight: 1.55 }}>{p.desc}</div>
+                  <div style={{ fontSize: 28, marginBottom: 8 }}>{p.icon}</div>
+                  <div style={{ color: T.navy, fontWeight: 700, fontSize: 13.5, marginBottom: 5 }}>{p.title}</div>
+                  <div style={{ color: T.textLight, fontSize: 12, lineHeight: 1.5 }}>{p.desc}</div>
                 </div>
               </FadeIn>
             ))}
@@ -528,43 +384,30 @@ function QuoteBlock({ lang }) {
   return (
     <FadeIn dir="scale" delay={0.1}>
       <div style={{
-        background: `linear-gradient(135deg, ${T.navy}08, ${T.saffron}08)`,
-        border: `1px solid ${T.saffron}30`,
-        borderRadius: T.radius, padding: "28px 32px",
+        background: `${T.navy}06`,
+        border: `1px solid ${T.saffron}25`,
+        borderLeft: `4px solid ${T.saffron}`,
+        borderRadius: T.radiusSm,
+        padding: "22px 28px",
         position: "relative", overflow: "hidden",
-        boxShadow: T.shadow,
       }}>
-        {/* Big quote mark */}
         <div style={{
-          position: "absolute", top: 10, left: 16,
-          fontSize: 80, color: `${T.saffron}18`,
+          position: "absolute", top: 8, left: 14,
+          fontSize: 72, color: `${T.saffron}12`,
           fontFamily: "Georgia, serif", lineHeight: 1,
           pointerEvents: "none", userSelect: "none",
         }}>"</div>
-
-        <div style={{ position: "relative", zIndex: 1 }}>
-          <p style={{
-            color: T.navy, fontSize: "clamp(15px, 2.5vw, 18px)",
-            fontWeight: 600, lineHeight: 1.8, textAlign: "center",
-            fontStyle: "italic",
-          }}>
-            {lang === "mr"
-              ? "क्यूँ के एक-एक फर्द (इन्सान) मिलकर ही एक मुआशरा (समाज) बनता होता है।"
-              : "Because it is individuals who together make a society — one person at a time."}
-          </p>
-          <div style={{
-            display: "flex", justifyContent: "center", gap: 0,
-            height: 4, width: 80, margin: "16px auto 0", borderRadius: 2, overflow: "hidden",
-          }}>
-            <div style={{ flex: 1, background: T.saffron }} />
-            <div style={{ flex: 1, background: T.white, border: `1px solid ${T.border}` }} />
-            <div style={{ flex: 1, background: T.green }} />
-          </div>
-          <p style={{
-            textAlign: "center", color: T.saffron, fontWeight: 700, fontSize: 13, marginTop: 10,
-          }}>
-            — {lang === "mr" ? "ट्रस्ट का मूल सिद्धांत" : "Core Principle of the Trust"}
-          </p>
+        <p style={{
+          color: T.navy, fontSize: "clamp(14px, 2.2vw, 17px)",
+          fontWeight: 600, lineHeight: 1.8,
+          fontStyle: "italic", margin: "0 0 10px", position: "relative", zIndex: 1,
+        }}>
+          {lang === "mr"
+            ? "क्यूँ के एक-एक फर्द (इन्सान) मिलकर ही एक मुआशरा (समाज) बनता होता है।"
+            : "Because it is individuals who together make a society — one person at a time."}
+        </p>
+        <div style={{ color: T.saffron, fontWeight: 700, fontSize: 12.5 }}>
+          — {lang === "mr" ? "ट्रस्ट का मूल सिद्धांत" : "Core Principle of the Trust"}
         </div>
       </div>
     </FadeIn>
@@ -575,9 +418,9 @@ function QuoteBlock({ lang }) {
 function StatsBar({ lang }) {
   return (
     <div style={{
-      background: `linear-gradient(135deg, ${T.navyDark} 0%, ${T.navyMid} 100%)`,
-      borderRadius: T.radius, padding: "28px 24px",
-      boxShadow: T.shadowLg,
+      background: T.navyDark,
+      borderRadius: T.radius, padding: "24px",
+      boxShadow: T.shadowMd,
     }}>
       <div className="stats-grid" style={{
         display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 2,
@@ -585,16 +428,14 @@ function StatsBar({ lang }) {
         {CONTENT.stats.map((s, i) => (
           <FadeIn key={i} dir="up" delay={i * 0.07}>
             <div style={{
-              textAlign: "center", padding: "18px 8px",
-              borderRight: i < 3 ? `1px solid rgba(255,255,255,0.12)` : "none",
+              textAlign: "center", padding: "16px 8px",
+              borderRight: i < 3 ? `1px solid rgba(255,255,255,0.1)` : "none",
             }}>
-              <div style={{ fontSize: 28, marginBottom: 8 }}>{s.icon}</div>
-              <div style={{
-                color: T.saffron, fontWeight: 800, fontSize: 16, marginBottom: 2,
-              }}>
+              <div style={{ fontSize: 26, marginBottom: 7 }}>{s.icon}</div>
+              <div style={{ color: T.saffron, fontWeight: 800, fontSize: 15, marginBottom: 2 }}>
                 {lang === "mr" ? s.num_mr : s.num_en}
               </div>
-              <div style={{ color: "rgba(255,255,255,0.65)", fontSize: 12 }}>
+              <div style={{ color: "rgba(255,255,255,0.55)", fontSize: 11.5 }}>
                 {lang === "mr" ? s.label_mr : s.label_en}
               </div>
             </div>
@@ -610,34 +451,26 @@ function CTABanner({ lang }) {
   return (
     <FadeIn dir="up" delay={0.1}>
       <div style={{
-        background: `linear-gradient(135deg, ${T.green} 0%, ${T.greenDk} 100%)`,
-        borderRadius: T.radius, padding: "36px 28px",
-        textAlign: "center", boxShadow: T.shadowLg,
-        position: "relative", overflow: "hidden",
+        background: T.green,
+        borderRadius: T.radius, padding: "16px 24px",
+        display: "flex", alignItems: "center", justifyContent: "space-between",
+        flexWrap: "wrap", gap: 12, boxShadow: T.shadowMd,
       }}>
-        {/* Decorative */}
-        <div style={{
-          position: "absolute", top: -30, right: -30, width: 100, height: 100,
-          borderRadius: "50%", background: "rgba(255,255,255,0.06)",
-          pointerEvents: "none",
-        }} />
-
-        <div style={{ fontSize: 38, marginBottom: 12 }}>🌟</div>
-        <h3 style={{ color: T.white, fontSize: 22, fontWeight: 800, marginBottom: 10 }}>
-          {lang === "mr" ? "ट्रस्ट से जुड़ें" : "Join the Trust"}
-        </h3>
-        <p style={{ color: "rgba(255,255,255,0.8)", fontSize: 15, marginBottom: 24, lineHeight: 1.7 }}>
-          {lang === "mr"
-            ? "एक बेहतर मुआशरा (समाज) बनाने की इस मुहीम में शामिल हों।"
-            : "Join this mission to build a better, more just and peaceful society."}
-        </p>
-        <div style={{ display: "flex", justifyContent: "center", flexWrap: "wrap", gap: 12 }}>
+        <div>
+          <div style={{ color: T.white, fontWeight: 800, fontSize: 16 }}>
+            {lang === "mr" ? "ट्रस्ट से जुड़ें" : "Join the Trust"}
+          </div>
+          <div style={{ color: "rgba(255,255,255,0.75)", fontSize: 13, marginTop: 2 }}>
+            {lang === "mr"
+              ? "एक बेहतर मुआशरा बनाने की इस मुहीम में शामिल हों।"
+              : "Join this mission to build a better, more just society."}
+          </div>
+        </div>
+        <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
           <button style={{
             background: T.saffron, color: T.white, border: "none",
-            borderRadius: 40, padding: "13px 32px", fontSize: 15,
+            borderRadius: 40, padding: "9px 22px", fontSize: 13,
             fontWeight: 700, cursor: "pointer", fontFamily: T.font,
-            boxShadow: `0 4px 16px rgba(232,119,34,0.4)`,
-            animation: "pulse 2.5s infinite",
             transition: "transform 0.2s",
           }}
             onMouseEnter={e => e.currentTarget.style.transform = "scale(1.05)"}
@@ -646,14 +479,14 @@ function CTABanner({ lang }) {
             {lang === "mr" ? "📞 संपर्क करें" : "📞 Contact Us"}
           </button>
           <button style={{
-            background: "rgba(255,255,255,0.12)", color: T.white,
-            border: "2px solid rgba(255,255,255,0.4)",
-            borderRadius: 40, padding: "13px 32px", fontSize: 15,
+            background: "transparent", color: T.white,
+            border: "2px solid rgba(255,255,255,0.5)",
+            borderRadius: 40, padding: "9px 22px", fontSize: 13,
             fontWeight: 600, cursor: "pointer", fontFamily: T.font,
             transition: "all 0.2s",
           }}
-            onMouseEnter={e => { e.currentTarget.style.background = "rgba(255,255,255,0.2)"; e.currentTarget.style.borderColor = T.white; }}
-            onMouseLeave={e => { e.currentTarget.style.background = "rgba(255,255,255,0.12)"; e.currentTarget.style.borderColor = "rgba(255,255,255,0.4)"; }}
+            onMouseEnter={e => { e.currentTarget.style.background = "rgba(255,255,255,0.15)"; e.currentTarget.style.borderColor = T.white; }}
+            onMouseLeave={e => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.borderColor = "rgba(255,255,255,0.5)"; }}
           >
             {lang === "mr" ? "📄 और जानें" : "📄 Learn More"}
           </button>
@@ -672,8 +505,7 @@ function FullTextSection({ lang }) {
   return (
     <div style={{
       background: T.card, borderRadius: T.radius,
-      border: `1.5px solid ${T.border}`,
-      boxShadow: T.shadowMd, overflow: "hidden",
+      overflow: "hidden",
     }}>
       <SectionHeader
         icon="📜"
@@ -684,15 +516,14 @@ function FullTextSection({ lang }) {
         collapsible={isMobile}
         onClick={() => isMobile && setOpen(o => !o)}
       />
-
       <div className="section-body" style={{
         maxHeight: (!isMobile || open) ? "9999px" : "0px",
         opacity: (!isMobile || open) ? 1 : 0,
       }}>
-        <div style={{ padding: "28px 24px", display: "flex", flexDirection: "column", gap: 20 }}>
+        <div style={{ padding: "24px", display: "flex", flexDirection: "column", gap: 16 }}>
           <SalutationCard lang={lang} />
           {paras.map((p, i) => (
-            <ParaCard key={i} text={p} index={i} lang={lang} />
+            <ParaCard key={i} text={p} index={i} />
           ))}
         </div>
       </div>
@@ -704,7 +535,7 @@ function FullTextSection({ lang }) {
 function GlobeFAB({ lang, setLang }) {
   const [open, setOpen] = useState(false);
   return (
-    <div className="legacy-language-switcher" style={{ position: "fixed", bottom: 24, right: 24, zIndex: 999 }}>
+    <div style={{ position: "fixed", bottom: 24, right: 24, zIndex: 999 }}>
       {open && (
         <div style={{
           position: "absolute", bottom: 62, right: 0,
@@ -713,7 +544,7 @@ function GlobeFAB({ lang, setLang }) {
           minWidth: 148, border: `1px solid ${T.border}`,
           animation: "fadeUp 0.17s ease both",
         }}>
-          {[{ code: "mr", label: "🇮🇳  मराठी" }, { code: "en", label: "🇬🇧  English" }].map(o => (
+          {[{ code: "mr", label: "मराठी" }, { code: "en", label: "English" }].map(o => (
             <button key={o.code}
               onClick={() => { setLang(o.code); setOpen(false); }}
               style={{
@@ -734,16 +565,15 @@ function GlobeFAB({ lang, setLang }) {
       <button
         onClick={() => setOpen(o => !o)}
         style={{
-          width: 56, height: 56, borderRadius: "50%",
-          background: `linear-gradient(135deg, ${T.navy}, ${T.green})`,
+          width: 52, height: 52, borderRadius: "50%",
+          background: T.navyDark,
           border: `2px solid ${T.saffron}`,
-          color: T.white, fontSize: 22, cursor: "pointer",
+          color: T.white, fontSize: 20, cursor: "pointer",
           boxShadow: T.shadowLg,
           display: "flex", alignItems: "center", justifyContent: "center",
           transition: "transform 0.2s",
         }}
-        title={lang === "mr" ? "Switch to English" : "मराठीत बदला"}
-        onMouseEnter={e => e.currentTarget.style.transform = "scale(1.12)"}
+        onMouseEnter={e => e.currentTarget.style.transform = "scale(1.1)"}
         onMouseLeave={e => e.currentTarget.style.transform = "scale(1)"}
       >
         🌐
@@ -759,43 +589,22 @@ export default function TrustIntro() {
   return (
     <>
       <style>{STYLES}</style>
-
-      {/* Navbar */}
       <Navbar />
-
-      {/* Ticker */}
       <Ticker lang={lang} />
-
-      {/* Hero Banner */}
       <HeroBanner lang={lang} />
 
-      {/* Main Content */}
       <div style={{
-        maxWidth: 860, margin: "0 auto",
-        padding: "32px 16px 100px",
-        display: "flex", flexDirection: "column", gap: 28,
+        maxWidth: 1200, margin: "0 auto",
+        padding: "28px 16px 60px",
+        display: "flex", flexDirection: "column", gap: 24,
       }}>
-
-        {/* Highlighted Quote */}
         <QuoteBlock lang={lang} />
-
-        {/* Full Text with Para Cards */}
         <FullTextSection lang={lang} />
-
-        {/* Mission pillars */}
         <MissionSection lang={lang} />
-
-        {/* Stats */}
         <StatsBar lang={lang} />
-
-        {/* CTA */}
         <CTABanner lang={lang} />
       </div>
 
-      {/* Globe FAB */}
-      <GlobeFAB lang={lang} setLang={setLang} />
-
-      {/* Footer */}
       <Footer />
     </>
   );

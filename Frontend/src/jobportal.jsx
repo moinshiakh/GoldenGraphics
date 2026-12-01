@@ -576,7 +576,7 @@ export default function JobPortal() {
 
       {/* ── Hero bar ── */}
       <div style={{
-        background:`linear-gradient(135deg,#2c4a6e 0%,#3a5f8a 60%,#3b82f6 100%)`,
+        background:`linear-gradient(135deg,#7c3aed 0%,#9333ea 55%,#a855f7 100%)`,
         padding: isMobile ? "28px 16px 24px" : "36px 24px 32px",
         opacity: headerVis ? 1 : 0,
         transform: headerVis ? "none" : "translateY(-12px)",
@@ -590,7 +590,7 @@ export default function JobPortal() {
                 fontWeight:900, color:"white", letterSpacing:"-0.5px",
                 lineHeight:1.15, fontFamily:T.font,
               }}>{L.title}</h1>
-              <p style={{ margin:"6px 0 0", color:"rgba(255,255,255,0.7)", fontSize:"0.85rem" }}>
+              <p style={{ margin:"6px 0 0", color:"rgba(255,255,255,0.9)", fontSize:"0.85rem" }}>
                 {L.subtitle}
               </p>
             </div>
@@ -652,8 +652,8 @@ export default function JobPortal() {
             <button
               onClick={() => setFilterOpen(o => !o)}
               style={{
-                background: activeFilters > 0 ? "white" : "rgba(255,255,255,0.15)",
-                color: activeFilters > 0 ? T.brand : "white",
+                background: activeFilters > 0 ? "white" : "rgba(255,255,255,0.2)",
+                color: activeFilters > 0 ? "#7c3aed" : "white",
                 border: "none", borderRadius:8,
                 padding:"12px 16px", fontSize:"0.85rem", fontWeight:600,
                 cursor:"pointer", display:"flex", alignItems:"center", gap:6,
@@ -819,10 +819,10 @@ export default function JobPortal() {
           onClick={() => setLangOpen(o => !o)}
           style={{
             width:52, height:52, borderRadius:"50%",
-            background:`linear-gradient(135deg,${T.brand},#3b82f6)`,
+            background:`linear-gradient(135deg,#7c3aed,#a855f7)`,
             border:"none", cursor:"pointer",
             display:"flex", alignItems:"center", justifyContent:"center",
-            boxShadow:`0 4px 20px ${T.brand}55`,
+            boxShadow:`0 4px 20px #7c3aed55`,
             transition:"transform 0.2s ease, box-shadow 0.2s ease",
           }}
           onMouseEnter={e => { e.currentTarget.style.transform="scale(1.1) rotate(15deg)"; }}

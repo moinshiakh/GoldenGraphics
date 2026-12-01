@@ -146,13 +146,15 @@ export default function About() {
             </p>
 
             {/* CTA */}
-            <button
+            <a
+              href="/trust-intro"
               className="group relative inline-flex items-center gap-2 px-7 py-3 rounded-full text-sm font-semibold overflow-hidden"
               style={{
                 border: "1.5px solid #4ade80",
                 color: "#4ade80",
                 background: "transparent",
                 transition: "color 0.3s",
+                textDecoration: "none",
               }}
               onMouseEnter={(e) => {
                 e.currentTarget.style.color = "#fff";
@@ -169,7 +171,7 @@ export default function About() {
               />
               <span className="relative">{isEnglish ? "Learn more about us" : "आमच्याबद्दल अधिक जाणून घ्या"}</span>
               <span className="relative">→</span>
-            </button>
+            </a>
           </div>
 
           {/* ── RIGHT COLUMN ── */}

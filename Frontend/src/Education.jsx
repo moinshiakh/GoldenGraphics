@@ -385,6 +385,23 @@ export default function Education() {
       <style>{KEYFRAMES}</style>
       <Navbar />
 
+      {/* ── Banner ── */}
+      <div style={{
+        background: "linear-gradient(135deg, #fff7ed 0%, #ffedd5 55%, #fff7ed 100%)",
+        borderBottom: "2px solid #fed7aa",
+        padding: "32px 24px 26px",
+      }}>
+        <div style={{ maxWidth: 1200, margin: "0 auto", display: "flex", alignItems: "center", gap: 14 }}>
+          <div style={{ width: 48, height: 48, borderRadius: "50%", background: "#ffedd5", border: "2px solid #fed7aa", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 26, flexShrink: 0 }}>🎓</div>
+          <div>
+            <div style={{ fontWeight: 900, color: "#9a3412", fontSize: "1.3rem", marginBottom: 4, letterSpacing: "0.5px", fontFamily: T.font }}>
+              {lang === "mr" ? L.title : L.title}
+            </div>
+            <div style={{ color: "#c2410c", fontSize: "0.88rem", lineHeight: 1.6, fontFamily: T.font }}>{L.tagline}</div>
+          </div>
+        </div>
+      </div>
+
       <main style={{ maxWidth: 1200, margin: "0 auto", padding: "32px 16px 80px" }}>
 
         {/* ── Filter pills + Search ── */}
@@ -405,14 +422,14 @@ export default function Education() {
                   style={{
                     padding: "8px 18px", borderRadius: 50,
                     border: active ? "none" : "1.5px solid #ddd",
-                    background: active ? T.navy : "#fff",
+                    background: active ? "#EA580C" : "#fff",
                     color: active ? "#fff" : "#444",
                     fontWeight: active ? 700 : 500,
                     fontSize: "0.85rem", cursor: "pointer",
                     transition: "all 0.18s ease",
-                    boxShadow: active ? "0 4px 14px rgba(13,34,54,0.22)" : "none",
+                    boxShadow: active ? "0 4px 14px rgba(234,88,12,0.25)" : "none",
                   }}
-                  onMouseEnter={e => { if (!active) { e.currentTarget.style.borderColor = T.navy; e.currentTarget.style.color = T.navy; } }}
+                  onMouseEnter={e => { if (!active) { e.currentTarget.style.borderColor = "#EA580C"; e.currentTarget.style.color = "#EA580C"; } }}
                   onMouseLeave={e => { if (!active) { e.currentTarget.style.borderColor = "#ddd"; e.currentTarget.style.color = "#444"; } }}
                 >
                   {cat === "ALL" ? (lang === "mr" ? "सर्व" : "All") : cat.charAt(0) + cat.slice(1).toLowerCase().replace(" prep", " Prep").replace("e-learning", "E-Learning").replace("career guide", "Career Guide")}
@@ -452,7 +469,7 @@ export default function Education() {
             display: "flex", alignItems: "center", gap: 10,
             marginBottom: 24,
           }}>
-            <div style={{ width: 4, height: 28, background: T.pink, borderRadius: 2 }} />
+            <div style={{ width: 4, height: 28, background: "#EA580C", borderRadius: 2 }} />
             <h2 style={{
               margin: 0, fontSize: "1.3rem", fontWeight: 900,
               color: T.navy, fontFamily: T.font,

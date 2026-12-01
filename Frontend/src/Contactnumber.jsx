@@ -10,8 +10,8 @@ const T = {
   border: "#dde3ed",
   navy: "#0d2236",
   navyMid: "#1a3a5c",
-  tabBg: "#fff1f2",
-  tabText: "#9f1239",
+  tabBg: "#eff6ff",
+  tabText: "#2563EB",
   saffron: "#e87722",
   saffronLight: "#fff3e0",
   green: "#1a7a3c",
@@ -520,14 +520,15 @@ export default function ContactNumbers() {
 
       {/* ── HERO ─────────────────────────────────────────────────────────── */}
       <div style={{
-        background:`linear-gradient(135deg, ${T.green} 0%, #145a30 50%, ${T.navy} 100%)`,
+        background:"linear-gradient(135deg, #eff6ff 0%, #dbeafe 55%, #eff6ff 100%)",
+        borderBottom:"2px solid #bfdbfe",
         position:"relative",
         overflow:"hidden",
         paddingBottom:0,
       }}>
         {/* bg pattern */}
-        <div style={{ position:"absolute", top:-60, right:-80, width:320, height:320, background:"rgba(255,255,255,.04)", borderRadius:"50%" }}/>
-        <div style={{ position:"absolute", bottom:-40, left:-60, width:220, height:220, background:"rgba(232,119,34,.07)", borderRadius:"50%" }}/>
+        <div style={{ position:"absolute", top:-60, right:-80, width:320, height:320, background:"rgba(37,99,235,.05)", borderRadius:"50%" }}/>
+        <div style={{ position:"absolute", bottom:-40, left:-60, width:220, height:220, background:"rgba(37,99,235,.05)", borderRadius:"50%" }}/>
 
         <div style={{
           maxWidth:1200, margin:"0 auto",
@@ -541,29 +542,29 @@ export default function ContactNumbers() {
             <div>
               {/* location tag */}
               <div style={{ display:"flex", alignItems:"center", gap:6, marginBottom:12 }}>
-                <div style={{ background:T.saffron, color:"#fff", padding:"4px 12px", borderRadius:"20px", fontSize:".75rem", fontWeight:700, display:"flex", alignItems:"center", gap:5 }}>
+                <div style={{ background:"#2563EB", color:"#fff", padding:"4px 12px", borderRadius:"20px", fontSize:".75rem", fontWeight:700, display:"flex", alignItems:"center", gap:5 }}>
                   <span>📍</span> {lang==="mr" ? "कराड, जि. सातारा" : "Karad, Dist. Satara"}
                 </div>
-                <div style={{ background:"rgba(255,255,255,.15)", color:"#fff", padding:"4px 12px", borderRadius:"20px", fontSize:".7rem", backdropFilter:"blur(6px)" }}>
+                <div style={{ background:"rgba(37,99,235,.1)", color:"#1d4ed8", padding:"4px 12px", borderRadius:"20px", fontSize:".7rem", border:"1px solid #bfdbfe" }}>
                   {lang==="mr" ? "आपल्या सेवेसाठी नेहमी उपस्थित" : "Always at your service"}
                 </div>
               </div>
 
               {/* main title */}
               <div style={{ display:"flex", alignItems:"center", gap:14, marginBottom:10 }}>
-                <div style={{ width:56, height:56, borderRadius:"50%", background:"rgba(255,255,255,.15)", border:"2px solid rgba(255,255,255,.35)", display:"flex", alignItems:"center", justifyContent:"center", fontSize:28, flexShrink:0, backdropFilter:"blur(8px)" }}>📞</div>
+                <div style={{ width:56, height:56, borderRadius:"50%", background:"#dbeafe", border:"2px solid #93c5fd", display:"flex", alignItems:"center", justifyContent:"center", fontSize:28, flexShrink:0 }}>📞</div>
                 <div>
-                  <h1 style={{ margin:0, color:"#fff", fontWeight:800, fontSize:"clamp(1.5rem,4.5vw,2.4rem)", lineHeight:1.1 }}>
+                  <h1 style={{ margin:0, color:"#1e3a8a", fontWeight:800, fontSize:"clamp(1.5rem,4.5vw,2.4rem)", lineHeight:1.1 }}>
                     {lang==="mr" ? "महत्वाचे संपर्क क्रमांक" : "Important Contact Numbers"}
                   </h1>
-                  <div style={{ color:"rgba(255,255,255,.8)", fontWeight:600, fontSize:"clamp(.85rem,2vw,1rem)", marginTop:3 }}>
+                  <div style={{ color:"#2563EB", fontWeight:600, fontSize:"clamp(.85rem,2vw,1rem)", marginTop:3 }}>
                     {lang==="mr" ? "कराड तालुका (जि. सातारा)" : "Karad Taluka (Dist. Satara)"}
                   </div>
                 </div>
               </div>
 
               <div style={{
-                background: T.saffron,
+                background: "#2563EB",
                 color:"#fff",
                 fontWeight:700,
                 fontSize:".85rem",
@@ -571,7 +572,7 @@ export default function ContactNumbers() {
                 borderRadius:T.radius,
                 display:"inline-block",
                 marginBottom:16,
-                boxShadow:"0 4px 16px rgba(232,119,34,.4)",
+                boxShadow:"0 4px 16px rgba(37,99,235,.3)",
               }}>
                 {lang==="mr"
                   ? "आपत्कालीन, शासकीय, वैद्यकीय, उपयुक्त सेवा – सर्व एकाच ठिकाणी"
@@ -585,9 +586,9 @@ export default function ContactNumbers() {
                   { n:"6",   l_mr:"श्रेणी",          l_en:"Categories" },
                   { n:"24×7", l_mr:"उपलब्ध",         l_en:"Available" },
                 ].map((s,i)=>(
-                  <div key={i} style={{ background:"rgba(255,255,255,.14)", backdropFilter:"blur(6px)", border:"1px solid rgba(255,255,255,.22)", borderRadius:T.radiusSm, padding:"6px 14px", textAlign:"center" }}>
-                    <div style={{ fontWeight:800, color:T.saffron, fontSize:"1.1rem" }}>{s.n}</div>
-                    <div style={{ color:"rgba(255,255,255,.8)", fontSize:".68rem" }}>{lang==="mr"?s.l_mr:s.l_en}</div>
+                  <div key={i} style={{ background:"white", border:"1px solid #bfdbfe", borderRadius:T.radiusSm, padding:"6px 14px", textAlign:"center", boxShadow:"0 1px 4px rgba(37,99,235,.08)" }}>
+                    <div style={{ fontWeight:800, color:"#2563EB", fontSize:"1.1rem" }}>{s.n}</div>
+                    <div style={{ color:"#475569", fontSize:".68rem" }}>{lang==="mr"?s.l_mr:s.l_en}</div>
                   </div>
                 ))}
               </div>
@@ -596,21 +597,20 @@ export default function ContactNumbers() {
             {/* right — phone mockup */}
             <div className="desktop-only" style={{ flexShrink:0 }}>
               <div style={{
-                background:"rgba(255,255,255,.12)",
-                backdropFilter:"blur(12px)",
-                border:"2px solid rgba(255,255,255,.25)",
+                background:"white",
+                border:"2px solid #bfdbfe",
                 borderRadius:T.radiusLg,
                 padding:"18px 16px",
                 width:170,
                 textAlign:"center",
-                boxShadow:"0 8px 32px rgba(0,0,0,.2)",
+                boxShadow:"0 4px 20px rgba(37,99,235,.12)",
               }}>
                 <div style={{ fontSize:36, marginBottom:6 }}>📱</div>
-                <div style={{ color:"#fff", fontWeight:700, fontSize:".85rem", marginBottom:4 }}>
+                <div style={{ color:"#1e3a8a", fontWeight:700, fontSize:".85rem", marginBottom:4 }}>
                   {lang==="mr" ? "महत्वाचे क्रमांक" : "Important Numbers"}
                 </div>
-                <div style={{ color:T.saffron, fontWeight:800, fontSize:"1.3rem", animation:"pulseSaffron 2.5s infinite" }}>100 | 108</div>
-                <div style={{ color:"rgba(255,255,255,.7)", fontSize:".68rem", marginTop:4 }}>
+                <div style={{ color:"#2563EB", fontWeight:800, fontSize:"1.3rem" }}>100 | 108</div>
+                <div style={{ color:"#64748b", fontSize:".68rem", marginTop:4 }}>
                   {lang==="mr" ? "एक क्लिकवर" : "One Click Away"}
                 </div>
               </div>
@@ -619,12 +619,11 @@ export default function ContactNumbers() {
 
           {/* ── Search + Filter bar ─── */}
           <div style={{
-            background:"rgba(255,255,255,.1)",
-            backdropFilter:"blur(10px)",
+            background:"white",
             borderRadius:`${T.radiusLg} ${T.radiusLg} 0 0`,
             padding:"16px 20px",
             marginTop:20,
-            border:"1px solid rgba(255,255,255,.2)",
+            border:"1px solid #bfdbfe",
             borderBottom:"none",
           }}>
             <div style={{ display:"flex", gap:10, flexWrap:"wrap", alignItems:"center" }}>

@@ -343,25 +343,27 @@ export default function BloodDonationPortal() {
     <div style={{ minHeight: "100vh", background: "#f2f3f7", fontFamily: "Inter, 'Noto Sans', sans-serif" }}>
       <Navbar />
 
+      {/* ── Banner ── */}
+      <div style={{
+        background: "linear-gradient(135deg, #fdf2f8 0%, #fce7f3 55%, #fdf2f8 100%)",
+        borderBottom: "2px solid #f9a8d4",
+        padding: "32px 24px 26px",
+        animation: "slideDown 0.5s ease",
+      }}>
+        <div style={{ maxWidth: 1200, margin: "0 auto", display: "flex", alignItems: "center", gap: 14 }}>
+          <Droplets size={36} color="#E91E8C" style={{ flexShrink: 0 }} />
+          <div>
+            <div style={{ fontWeight: 900, color: "#831843", fontSize: "1.3rem", marginBottom: 4, letterSpacing: "0.5px" }}>{t.bannerTitle}</div>
+            <div style={{ color: "#9d174d", fontSize: "0.88rem", lineHeight: 1.6 }}>{t.bannerDesc}</div>
+          </div>
+        </div>
+      </div>
+
       <main style={{ maxWidth: 1200, margin: "0 auto", padding: "24px 16px 40px" }}>
         <RegisterForm t={t} />
 
         <div className="mid-grid" style={{ display: "grid", gap: 16, marginTop: 16, alignItems: "start" }}>
           <div style={{ background: "white", borderRadius: 16, padding: "20px", boxShadow: "0 2px 16px rgba(0,0,0,0.07)" }}>
-            <div style={{
-              background: "linear-gradient(135deg, #fff5f5, #ffe4e4)",
-              border: "1.5px solid #fca5a5", borderLeft: "5px solid #e53e3e",
-              borderRadius: 12, padding: "14px 16px", marginBottom: 16,
-              display: "flex", alignItems: "flex-start", gap: 12,
-              animation: "slideDown 0.5s ease",
-            }}>
-              <Droplets size={24} color="#e53e3e" style={{ flexShrink: 0, marginTop: 2 }} />
-              <div>
-                <div style={{ fontWeight: 800, color: "#c53030", fontSize: "0.88rem", marginBottom: 3 }}>{t.bannerTitle}</div>
-                <div style={{ color: "#666", fontSize: "0.8rem", lineHeight: 1.5 }}>{t.bannerDesc}</div>
-              </div>
-            </div>
-
             <div style={{ position: "relative", marginBottom: 14 }}>
               <Search size={15} color="#aaa" style={{ position: "absolute", left: 14, top: "50%", transform: "translateY(-50%)" }} />
               <input
