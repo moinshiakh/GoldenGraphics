@@ -384,40 +384,54 @@ export default function WomenEntrepreneur() {
             <button type="button" onClick={() => scrollTo("product-browser")} className="text-base font-bold text-stone-900">Bag ({cartCount})</button>
           </div>
         </div>
-        <nav className="mx-auto flex max-w-7xl items-center gap-6 overflow-x-auto px-4 pb-3 text-sm font-semibold uppercase tracking-[.14em] text-stone-600 sm:justify-center sm:px-6">
-          <button onClick={() => { setActiveCategory("all"); scrollTo("product-browser"); }}>{t.all}</button>
-          {MAIN_CATS.map((cat) => <button key={cat.key} onClick={() => chooseCategory(cat.key)} className="whitespace-nowrap transition hover:text-rose-700">{lang === "mr" ? cat.mr : cat.en}</button>)}
-        </nav>
       </div>
 
-      {/* Editorial hero banner */}
-      <section className="relative isolate overflow-hidden bg-[#49352e]">
-        <div className="absolute inset-0 -z-20 bg-[url('https://images.unsplash.com/photo-1604881988758-f76ad2f7aad1?w=2000&q=85')] bg-cover bg-center" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#211914]/90 via-[#2b211b]/65 to-[#2b211b]/10" />
-        <div className="mx-auto grid min-h-[430px] max-w-7xl items-center px-5 py-16 sm:min-h-[510px] sm:px-8 lg:grid-cols-[1.05fr_.95fr]">
-          <div className="max-w-2xl text-white">
-            <p className="mb-5 text-[10px] font-bold uppercase tracking-[.28em] text-amber-200">{t.heroKicker}</p>
-            <h1 className="whitespace-pre-line text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">{t.heroTitle}</h1>
-            <p className="mt-5 max-w-xl text-sm leading-7 text-white/80 sm:text-base">{t.heroText}</p>
+      {/* Editorial hero banner — light */}
+      <section className="relative isolate overflow-hidden bg-[#f3ede6]">
+        <div className="absolute inset-0 -z-20 bg-[url('https://images.unsplash.com/photo-1604881988758-f76ad2f7aad1?w=2000&q=85')] bg-cover bg-center opacity-10" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#efe4d6]/90 via-[#f3ede6]/70 to-[#dcc8b0]/40" />
+        <div className="mx-auto grid min-h-[380px] max-w-7xl items-center px-5 py-14 sm:min-h-[440px] sm:px-8 lg:grid-cols-[1.05fr_.95fr]">
+          <div className="max-w-2xl">
+            <p className="mb-5 text-[10px] font-bold uppercase tracking-[.28em] text-[#8a6545]">{t.heroKicker}</p>
+            <h1 className="whitespace-pre-line text-4xl font-semibold leading-[1.08] tracking-tight text-stone-900 sm:text-5xl lg:text-6xl">{t.heroTitle}</h1>
+            <p className="mt-5 max-w-xl text-sm leading-7 text-stone-600 sm:text-base">{t.heroText}</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <button onClick={() => scrollTo("product-browser")} className="rounded-sm bg-white px-7 py-3.5 text-[11px] font-bold uppercase tracking-[.16em] text-stone-900 transition hover:bg-amber-100">{t.shopNow}</button>
-              <button onClick={() => scrollTo("shop-categories")} className="rounded-sm border border-white/70 px-7 py-3.5 text-[11px] font-bold uppercase tracking-[.16em] text-white transition hover:bg-white/10">{t.explore}</button>
+              <button onClick={() => scrollTo("product-browser")} className="rounded-sm bg-[#8a6545] px-7 py-3.5 text-[11px] font-bold uppercase tracking-[.16em] text-white transition hover:bg-[#745339]">{t.shopNow}</button>
+              <button onClick={() => scrollTo("shop-categories")} className="rounded-sm border border-[#b99a78] px-7 py-3.5 text-[11px] font-bold uppercase tracking-[.16em] text-[#745339] transition hover:bg-[#f3eadf]">{t.explore}</button>
             </div>
           </div>
           <div className="hidden items-end justify-end lg:flex">
-            <div className="max-w-xs border border-white/30 bg-white/10 p-6 text-white backdrop-blur-sm">
+            <div className="max-w-xs border border-[#cbb79f] bg-white/70 p-6 backdrop-blur-sm">
               <p className="text-3xl">✳</p>
-              <p className="mt-5 text-xl font-medium">{t.story}</p>
-              <p className="mt-2 text-xs leading-6 text-white/75">{t.storyText}</p>
+              <p className="mt-5 text-xl font-medium text-stone-800">{t.story}</p>
+              <p className="mt-2 text-xs leading-6 text-stone-500">{t.storyText}</p>
             </div>
           </div>
         </div>
-        <div className="absolute bottom-5 right-6 hidden gap-2 sm:flex"><span className="h-1 w-8 bg-white"></span><span className="h-1 w-3 bg-white/40"></span><span className="h-1 w-3 bg-white/40"></span></div>
       </section>
 
       <main className="mx-auto max-w-7xl px-4 pb-16 sm:px-6">
         {/* Category tiles */}
         <section id="shop-categories" className="scroll-mt-8 py-14 sm:py-16">
+          <nav className="mb-8 grid grid-cols-2 gap-2 rounded-lg bg-white p-3 shadow-sm sm:flex sm:flex-wrap sm:justify-center sm:gap-2">
+            <button
+              onClick={() => { setActiveCategory("all"); scrollTo("product-browser"); }}
+              aria-pressed={activeCategory === "all"}
+              className={`min-h-11 rounded-md px-3 py-2 text-center text-xs font-semibold leading-tight transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8a6545] sm:px-4 sm:text-sm ${activeCategory === "all" ? "bg-[#8a6545] text-white" : "bg-white text-stone-800 hover:bg-[#f3eadf] hover:text-[#63452e]"}`}
+            >
+              {t.all}
+            </button>
+            {MAIN_CATS.map((cat) => (
+              <button
+                key={cat.key}
+                onClick={() => chooseCategory(cat.key)}
+                aria-pressed={activeCategory === cat.key}
+                className={`min-h-11 rounded-md px-3 py-2 text-center text-xs font-semibold leading-tight transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8a6545] sm:px-4 sm:text-sm ${activeCategory === cat.key ? "bg-[#8a6545] text-white" : "bg-white text-stone-800 hover:bg-[#f3eadf] hover:text-[#63452e]"}`}
+              >
+                {lang === "mr" ? cat.mr : cat.en}
+              </button>
+            ))}
+          </nav>
           <SectionHeading eyebrow="Explore the marketplace" title={t.shopCategory} subtitle={t.categorySub} />
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-6">
             {MAIN_CATS.map((cat) => (

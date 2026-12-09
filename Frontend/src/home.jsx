@@ -1,7 +1,7 @@
 import React from "react";
-import { Link } from "react-router-dom";
 import { useLang } from "./useLang";
-import businessImg from "./assets/business.png";
+import businessImgDesktop from "./assets/business_advertising_banner_desktop.jpeg";
+import businessImgMobile from "./assets/business_advertising_banner_mb.jpeg";
 
 // ---------- SVG Icons ----------
 const BloodIcon = () => (
@@ -50,13 +50,6 @@ const PinIcon = () => (
 const CheckIcon = () => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" className="w-4 h-4 shrink-0">
     <path d="M5 13l4 4L19 7" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-);
-
-const BookOpenIcon = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-4 h-4 shrink-0">
-    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
-    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
   </svg>
 );
 
@@ -136,35 +129,16 @@ const quickLinks = [
 
 // ---------- Hadees Ticker ----------
 function HadeesTicker({ isEnglish }) {
-  const items = [...HADEES, ...HADEES]; // duplicate for seamless infinite loop
+  const items = [...HADEES, ...HADEES];
   return (
     <div className="hadees-ticker-wrap w-full overflow-hidden"
       style={{
-        background: "linear-gradient(90deg, #041f14 0%, #0a3b2c 40%, #072b1e 100%)",
-        borderBottom: "2px solid rgba(212,175,55,0.3)",
+        background: "#404040",
+        borderBottom: "1px solid #444",
       }}
     >
       <div className="flex items-stretch" style={{ minHeight: 44 }}>
-
-        {/* Left label badge */}
-        <div
-          className="flex items-center gap-2 shrink-0 px-4"
-          style={{
-            background: "linear-gradient(135deg, #d4af37 0%, #f5e17a 100%)",
-            clipPath: "polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%)",
-            paddingRight: 22,
-          }}
-        >
-          <span style={{ fontSize: 13 }}>📖</span>
-          <span
-            className="font-extrabold tracking-wider whitespace-nowrap"
-            style={{ color: "#062019", fontSize: "0.7rem", fontFamily: "'Noto Sans Devanagari','Inter',sans-serif" }}
-          >
-            {isEnglish ? "DAILY HADITH" : "दैनिक हदीस"}
-          </span>
-        </div>
-
-        {/* Scrolling strip */}
+        {/* Scrolling strip only */}
         <div className="flex-1 overflow-hidden relative">
           <div className="hadees-ticker-inner flex items-center h-full">
             {items.map((h, i) => (
@@ -174,16 +148,16 @@ function HadeesTicker({ isEnglish }) {
                 style={{
                   padding: "0 32px",
                   color: "rgba(255,255,255,0.88)",
-                  fontSize: "0.82rem",
+                  fontSize: "16px",
                   fontFamily: "'Noto Sans Devanagari','Inter',sans-serif",
                 }}
               >
-                <span style={{ color: "#d4af37", fontSize: 10, fontStyle: "normal" }}>✦</span>
+                <span style={{ color: "#d4af37", fontSize: "16px" }}>✦</span>
                 {isEnglish ? h.en : h.mr}
                 <span
-                  className="font-bold not-italic"
+                  className="font-bold"
                   style={{
-                    color: "#d4af37", fontSize: "0.7rem",
+                    color: "#d4af37", fontSize: "16px",
                     background: "rgba(212,175,55,0.14)",
                     border: "1px solid rgba(212,175,55,0.28)",
                     borderRadius: 20, padding: "1px 9px",
@@ -191,229 +165,29 @@ function HadeesTicker({ isEnglish }) {
                 >
                   {h.ref}
                 </span>
-                <span style={{ color: "rgba(212,175,55,0.3)", fontStyle: "normal" }}>◆</span>
+                <span style={{ color: "rgba(212,175,55,0.3)" }}>◆</span>
               </span>
             ))}
           </div>
         </div>
-
-        {/* Right: more link */}
-        <div
-          className="flex items-center px-4 shrink-0"
-          style={{ borderLeft: "1px solid rgba(212,175,55,0.18)" }}
-        >
-          <Link
-            to="/hadees"
-            className="hadees-more-btn font-bold whitespace-nowrap"
-            style={{
-              color: "#d4af37",
-              background: "rgba(212,175,55,0.1)",
-              border: "1px solid rgba(212,175,55,0.28)",
-              borderRadius: 20, padding: "4px 14px",
-              fontSize: "0.72rem",
-              textDecoration: "none",
-              fontFamily: "'Noto Sans Devanagari','Inter',sans-serif",
-              transition: "all 0.18s ease",
-              display: "inline-flex", alignItems: "center", gap: 5,
-            }}
-          >
-            {isEnglish ? "More" : "अधिक"} <BookOpenIcon />
-          </Link>
-        </div>
-
       </div>
     </div>
   );
 }
 
-// ---------- Business Card (full width) ----------
-function BusinessCard({ isEnglish }) {
-  const checks = isEnglish
-    ? [
-        "Trusted platform",
-        "Effective & affordable advertising",
-        "Give your business a new identity",
-        "Reach customers directly",
-        "10,000+ audience reach",
-        "24/7 support available",
-      ]
-    : [
-        "विश्वासार्ह प्लॅटफॉर्म",
-        "स्वस्त दरात प्रभावी जाहिरात",
-        "व्यवसायाला नवी ओळख",
-        "ग्राहकांपर्यंत थेट पोहोच",
-        "१०,०००+ प्रेक्षक",
-        "२४/७ सहाय्य उपलब्ध",
-      ];
-
+// ---------- Business Advertising Banner (responsive) ----------
+function BusinessCard() {
   return (
-    <div
-      className="promo-card relative overflow-hidden rounded-3xl shadow-2xl w-full"
-      style={{
-        background: "linear-gradient(135deg, #1e1b4b 0%, #1e2a6b 55%, #2d3a8c 100%)",
-        minHeight: 260,
-      }}
-    >
-      {/* Background image overlay */}
-      <div
-        className="absolute inset-0 bg-cover bg-center"
-        style={{
-          backgroundImage: `url(${businessImg})`,
-          opacity: 0.22,
-          mixBlendMode: "luminosity",
-        }}
-      />
-      {/* Gradient wash */}
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            "linear-gradient(105deg, rgba(20,18,60,0.97) 20%, rgba(30,40,110,0.6) 60%, rgba(30,40,110,0.18) 100%)",
-        }}
-      />
-      {/* Shimmer sweep */}
-      <div
-        className="absolute inset-0 pointer-events-none biz-shimmer"
-        style={{
-          background:
-            "linear-gradient(105deg, transparent 30%, rgba(255,255,255,0.04) 50%, transparent 70%)",
-          backgroundSize: "600px 100%",
-        }}
-      />
-      {/* Decorative glow circles */}
-      <div
-        className="absolute pointer-events-none rounded-full"
-        style={{
-          top: -60, right: -60, width: 220, height: 220,
-          background: "radial-gradient(circle, rgba(250,204,21,0.1) 0%, transparent 70%)",
-        }}
-      />
-      <div
-        className="absolute pointer-events-none rounded-full"
-        style={{
-          bottom: -50, left: -50, width: 180, height: 180,
-          background: "radial-gradient(circle, rgba(233,30,140,0.1) 0%, transparent 70%)",
-        }}
-      />
-
-      {/* Content grid */}
-      <div
-        className="relative z-10 flex flex-col sm:flex-row gap-6 p-6 sm:p-8 h-full"
-        style={{ alignItems: "stretch" }}
-      >
-        {/* LEFT text */}
-        <div className="flex flex-col gap-4 flex-1">
-          {/* Tag + stars */}
-          <div className="flex items-center gap-3 flex-wrap">
-            <span
-              className="text-xs font-extrabold tracking-wider px-3 py-1 rounded-full uppercase"
-              style={{ background: "#facc15", color: "#1e1b4b" }}
-            >
-              {isEnglish ? "Professional" : "प्रोफेशनल"}
-            </span>
-            <div className="flex gap-0.5" style={{ color: "#facc15" }}>
-              {[...Array(5)].map((_, i) => <StarIcon key={i} />)}
-            </div>
-          </div>
-
-          {/* Headline */}
-          <div>
-            <h3
-              className="text-white font-black leading-tight"
-              style={{ fontSize: "clamp(1.35rem, 3vw, 1.9rem)" }}
-            >
-              {isEnglish ? "Business Advertising" : "बिझनेस जाहिरात"}
-            </h3>
-            <p
-              className="mt-2 leading-relaxed"
-              style={{
-                color: "rgba(255,255,255,0.75)",
-                fontSize: "0.88rem",
-                maxWidth: 440,
-              }}
-            >
-              {isEnglish
-                ? "Reach thousands of people with your business advertisement and grow your customer base rapidly!"
-                : "तुमच्या व्यवसायाची जाहिरात हजारो लोकांपर्यंत पोहोचवा आणि ग्राहकांचा आधार झपाट्याने वाढवा!"}
-            </p>
-          </div>
-
-          {/* 2-column checklist */}
-          <ul
-            className="grid gap-y-2 gap-x-5"
-            style={{ gridTemplateColumns: "repeat(auto-fill, minmax(175px, 1fr))" }}
-          >
-            {checks.map((item, idx) => (
-              <li key={idx} className="check-item flex items-center gap-2 text-white/90 text-sm font-medium">
-                <span
-                  className="flex items-center justify-center rounded-full shrink-0 check-dot"
-                  style={{ width: 18, height: 18, background: "#4ade80", color: "#1e1b4b" }}
-                >
-                  <CheckIcon />
-                </span>
-                {item}
-              </li>
-            ))}
-          </ul>
-
-          {/* Phone + location */}
-          <div className="flex flex-wrap items-center gap-5 mt-auto pt-2">
-            <a
-              href="tel:8888123456"
-              className="biz-phone flex items-center gap-2 text-white font-bold text-base"
-              style={{ textDecoration: "none" }}
-            >
-              <span
-                className="flex items-center justify-center rounded-full"
-                style={{
-                  width: 30, height: 30,
-                  background: "rgba(74,222,128,0.18)",
-                  border: "1.5px solid rgba(74,222,128,0.4)",
-                  color: "#4ade80",
-                }}
-              >
-                <CallIcon />
-              </span>
-              8888 123 456
-            </a>
-
-            <span
-              className="flex items-center gap-2 text-xs"
-              style={{ color: "rgba(255,255,255,0.6)" }}
-            >
-              <span style={{ color: "#f87171" }}><PinIcon /></span>
-              {isEnglish ? "Karad, Satara, Maharashtra" : "कऱाड, सातारा, महाराष्ट्र"}
-            </span>
-          </div>
-        </div>
-
-        {/* RIGHT: circular badge + live pill */}
-        <div className="flex flex-col items-center justify-center gap-3 shrink-0 sm:pl-4">
-          <button className="badge-cta shrink-0 rounded-full flex flex-col items-center justify-center text-center font-extrabold leading-tight"
-            style={{ width: 108, height: 108, fontSize: "0.72rem" }}
-          >
-            <span>{isEnglish ? "Book" : "आजच"}</span>
-            <span>{isEnglish ? "Your Ad" : "जाहिरात"}</span>
-            <span style={{ fontSize: "0.65rem" }}>{isEnglish ? "Today!" : "बुक करा!"}</span>
-          </button>
-
-          <div
-            className="flex items-center gap-2 rounded-full px-3 py-1 whitespace-nowrap"
-            style={{
-              background: "rgba(255,255,255,0.07)",
-              border: "1px solid rgba(255,255,255,0.12)",
-              color: "rgba(255,255,255,0.7)",
-              fontSize: "0.68rem", fontWeight: 600,
-            }}
-          >
-            <span
-              className="live-dot rounded-full shrink-0"
-              style={{ width: 7, height: 7, background: "#4ade80", display: "inline-block" }}
-            />
-            {isEnglish ? "Limited slots" : "मर्यादित जागा"}
-          </div>
-        </div>
-      </div>
+    <div className="promo-card w-full rounded-3xl overflow-hidden shadow-2xl">
+      <picture>
+        <source media="(max-width: 639px)" srcSet={businessImgMobile} />
+        <img
+          src={businessImgDesktop}
+          alt="Golden Graphics – Design, Print & Publish"
+          className="w-full h-auto block"
+          style={{ objectFit: "cover" }}
+        />
+      </picture>
     </div>
   );
 }
@@ -444,12 +218,12 @@ export default function Home() {
           {/* ── LEFT: Text ── */}
           <div className="flex flex-col gap-5 justify-center order-1 lg:col-span-4">
             <div>
-              <h1 className="text-2xl sm:text-3xl lg:text-4xl leading-tight text-gray-900" style={{ fontWeight: 200 }}>
+              <h1 className="text-2xl sm:text-3xl lg:text-4xl leading-tight text-gray-900" style={{ fontWeight: 700 }}>
                 {isEnglish ? "Come together," : "एकत्र येऊया,"}
               </h1>
               <h1
                 className="text-2xl sm:text-3xl lg:text-4xl leading-tight"
-                style={{ color: "#e91e8c", fontWeight: 200 }}
+                style={{ color: "#e91e8c", fontWeight: 600 }}
               >
                 {isEnglish ? "Let's build a stronger society!" : "समाज घडवूया!"}
               </h1>
@@ -468,19 +242,19 @@ export default function Home() {
               />
             </div>
 
-            <p className="text-gray-700 leading-relaxed text-sm lg:text-base max-w-md" style={{ fontWeight: 200 }}>
+            <p className="text-gray-700 leading-relaxed text-base lg:text-lg max-w-md" style={{ fontWeight: 400 }}>
               {isEnglish
                 ? "We are committed to education, healthcare, employment, women's empowerment, and social unity. Together, let's create a brighter future."
                 : "शिक्षण, आरोग्य, रोजगार, महिला सशक्तीकरण आणि सामाजिक एकतेसाठी आम्ही कटिबद्ध आहोत. चला, एकत्र येऊन उज्ज्वल भविष्य घडवूया."}
             </p>
 
             <div className="flex flex-nowrap gap-2 pt-1">
-              <button className="cta-gradient flex items-center gap-1.5 font-bold text-white px-4 py-2 rounded-full shadow-lg text-xs whitespace-nowrap" style={{ fontWeight: 200 }}>
+              <button className="cta-gradient flex items-center gap-1.5 font-bold text-white px-5 py-2.5 rounded-full shadow-lg text-sm whitespace-nowrap" style={{ fontWeight: 700 }}>
                 <CallIcon />
                 {isEnglish ? "Contact the helpline" : "हेल्पलाईनशी संपर्क करा"}
               </button>
 
-              <button className="cta-outline relative overflow-hidden font-bold px-4 py-2 rounded-full text-xs whitespace-nowrap" style={{ fontWeight: 200 }}>
+              <button className="cta-outline relative overflow-hidden font-bold px-5 py-2.5 rounded-full text-sm whitespace-nowrap" style={{ fontWeight: 600 }}>
                 <span className="relative z-10 flex items-center gap-1.5">
                   {isEnglish ? "Explore services" : "सेवा एक्सप्लोर करा"} <ArrowRight />
                 </span>
@@ -490,7 +264,7 @@ export default function Home() {
 
           {/* ── RIGHT: Business card full width ── */}
           <div className="order-2 w-full lg:col-span-8">
-            <BusinessCard isEnglish={isEnglish} />
+            <BusinessCard />
           </div>
 
         </div>
@@ -525,7 +299,7 @@ export default function Home() {
         .hadees-ticker-inner {
           display: inline-flex;
           white-space: nowrap;
-          animation: marqueeFlow 42s linear infinite;
+          animation: marqueeFlow 90s linear infinite;
         }
         .hadees-ticker-wrap:hover .hadees-ticker-inner {
           animation-play-state: paused;

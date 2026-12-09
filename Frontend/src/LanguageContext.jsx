@@ -4,7 +4,7 @@ import { LanguageContext } from "./languageContext";
 const TRANSLATIONS = {
   en: {
     // Navbar
-    brandName: "Khushhal Mushayra",
+    brandName: "Khushhal Muaashara",
     brandSub: "Social Welfare & Charitable Trust, Maharashtra",
     donate: "Donate",
     nav: {
@@ -26,7 +26,7 @@ const TRANSLATIONS = {
     quickContact: "Quick Contact",
     quickContactBtn: "Get Quick Help 📱",
     footerCopy:
-      "© 2024 Khushhal Mushayra Social Welfare & Charitable Trust. All rights reserved.",
+      "© 2024 Khushhal Muaashara Social Welfare & Charitable Trust. All rights reserved.",
     footerTagline: "Designed with ❤️ for a better tomorrow",
     // Services (footer list)
     serviceItems: [
@@ -45,14 +45,12 @@ const TRANSLATIONS = {
       "About Us",
       "Services",
       "Initiatives",
-      "Gallery",
-      "News",
       "Contact",
     ],
   },
   mr: {
     // Navbar
-    brandName: "खुशहाल मुशायरा (सुसंपन्न समाज)",
+    brandName: "खुशहाल मुआशरा (सुसंपन्न समाज)",
     brandSub: "सोशल वेलफेअर & चॅरिटेबल ट्रस्ट, महाराष्ट्र",
     donate: "दान करा",
     nav: {
@@ -74,7 +72,7 @@ const TRANSLATIONS = {
     quickContact: "त्वरित संपर्क",
     quickContactBtn: "त्वरित मदत करा 📱",
     footerCopy:
-      "© 2024 Khushhal Mushayra Social Welfare & Charitable Trust. सर्व हक्क राखीव.",
+      "© 2024 Khushhal Muaashara Social Welfare & Charitable Trust. सर्व हक्क राखीव.",
     footerTagline: "Designed with ❤️ for a better tomorrow",
     // Services (footer list)
     serviceItems: [
@@ -93,8 +91,6 @@ const TRANSLATIONS = {
       "आमच्याबद्दल",
       "सेवा",
       "उपक्रम",
-      "गॅलरी",
-      "बातम्या",
       "संपर्क",
     ],
   },
@@ -108,6 +104,7 @@ const TRANSLATIONS = {
       about: "ہمارے بارے میں",
       services: "خدمات",
       initiatives: "اقدامات",
+      member: "رکن بنیں",
       gallery: "گیلری",
       news: "خبریں",
       contact: "رابطہ",
@@ -138,8 +135,6 @@ const TRANSLATIONS = {
       "ہمارے بارے میں",
       "خدمات",
       "اقدامات",
-      "گیلری",
-      "خبریں",
       "رابطہ",
     ],
   },
@@ -153,6 +148,7 @@ const TRANSLATIONS = {
       about: "हमारे बारे में",
       services: "सेवाएं",
       initiatives: "पहल",
+      member: "सदस्य बनें",
       gallery: "गैलरी",
       news: "समाचार",
       contact: "संपर्क",
@@ -183,8 +179,6 @@ const TRANSLATIONS = {
       "हमारे बारे में",
       "सेवाएं",
       "पहल",
-      "गैलरी",
-      "समाचार",
       "संपर्क",
     ],
   },

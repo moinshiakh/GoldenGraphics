@@ -573,58 +573,59 @@ export default function BuySell() {
           background: "#fff", borderRadius: 16,
           padding: "20px 24px", marginBottom: 20,
           boxShadow: "0 2px 12px rgba(0,0,0,0.07)",
-          display: "flex", justifyContent: "center", alignItems: "center", gap: 12, flexWrap: "wrap",
+          display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, flexWrap: "wrap",
         }}>
-          {[
-            { key: "BUY",  en: "WANTED TO BUY (BUYING)",   mr: "खरेदी हवी आहे" },
-            { key: "SALE", en: "FOR SALE (SELLING)",        mr: "विक्रीसाठी"    },
-          ].map(t => {
-            const active = tab === t.key;
-            return (
-              <button
-                key={t.key}
-                onClick={() => { setTab(t.key); setActiveCat("ALL"); setSearch(""); }}
-                style={{
-                  padding: "14px 36px",
-                  borderRadius: 50,
-                  border: active ? "none" : "2px solid #ddd",
-                  background: active
-                    ? "linear-gradient(135deg, #16A34A, #15803d)"
-                    : "#fff",
-                  color: active ? "#fff" : "#555",
-                  fontWeight: 800, fontSize: "clamp(0.8rem, 2vw, 0.95rem)",
-                  letterSpacing: "1px", cursor: "pointer",
-                  boxShadow: active ? "0 6px 20px rgba(22,163,74,0.3)" : "none",
-                  transform: active ? "scale(1.03)" : "scale(1)",
-                  transition: "all 0.22s ease",
-                }}
-                onMouseEnter={e => { if (!active) { e.currentTarget.style.borderColor = "#16A34A"; e.currentTarget.style.color = "#16A34A"; }}}
-                onMouseLeave={e => { if (!active) { e.currentTarget.style.borderColor = "#ddd"; e.currentTarget.style.color = "#555"; }}}
-              >
-                {lang === "mr" ? t.mr : t.en}
-              </button>
-            );
-          })}
+          {/* Left: Buy + Sell toggle buttons */}
+          <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
+            {[
+              { key: "BUY",  en: "WANTED TO BUY (BUYING)",   mr: "खरेदी हवी आहे" },
+              { key: "SALE", en: "FOR SALE (SELLING)",        mr: "विक्रीसाठी"    },
+            ].map(t => {
+              const active = tab === t.key;
+              return (
+                <button
+                  key={t.key}
+                  onClick={() => { setTab(t.key); setActiveCat("ALL"); setSearch(""); }}
+                  style={{
+                    padding: "14px 36px",
+                    borderRadius: 50,
+                    border: active ? "none" : "2px solid #ddd",
+                    background: active
+                      ? "linear-gradient(135deg, #16A34A, #15803d)"
+                      : "#fff",
+                    color: active ? "#fff" : "#555",
+                    fontWeight: 800, fontSize: "clamp(0.8rem, 2vw, 0.95rem)",
+                    letterSpacing: "1px", cursor: "pointer",
+                    boxShadow: active ? "0 6px 20px rgba(22,163,74,0.3)" : "none",
+                    transform: active ? "scale(1.03)" : "scale(1)",
+                    transition: "all 0.22s ease",
+                  }}
+                  onMouseEnter={e => { if (!active) { e.currentTarget.style.borderColor = "#16A34A"; e.currentTarget.style.color = "#16A34A"; }}}
+                  onMouseLeave={e => { if (!active) { e.currentTarget.style.borderColor = "#ddd"; e.currentTarget.style.color = "#555"; }}}
+                >
+                  {lang === "mr" ? t.mr : t.en}
+                </button>
+              );
+            })}
+          </div>
 
-          {/* Post Sell Ad button — only visible on SALE tab */}
-          {tab === "SALE" && (
-            <button
-              onClick={() => setShowSellForm(true)}
-              style={{
-                padding: "14px 28px", borderRadius: 50,
-                background: "linear-gradient(135deg, #16A34A, #15803d)",
-                border: "none", color: "#fff",
-                fontWeight: 800, fontSize: "0.85rem",
-                letterSpacing: "0.8px", cursor: "pointer",
-                boxShadow: "0 4px 16px rgba(22,163,74,0.3)",
-                transition: "all 0.22s ease",
-              }}
-              onMouseEnter={e => { e.currentTarget.style.transform = "scale(1.04)"; e.currentTarget.style.boxShadow = "0 6px 22px rgba(22,163,74,0.4)"; }}
-              onMouseLeave={e => { e.currentTarget.style.transform = "scale(1)"; e.currentTarget.style.boxShadow = "0 4px 16px rgba(22,163,74,0.3)"; }}
-            >
-              + {lang === "mr" ? "विक्री जाहिरात द्या" : "POST YOUR ITEM"}
-            </button>
-          )}
+          {/* Right: Post button — always visible, blue */}
+          <button
+            onClick={() => setShowSellForm(true)}
+            style={{
+              padding: "14px 28px", borderRadius: 50,
+              background: "linear-gradient(135deg, #1d4ed8, #1e40af)",
+              border: "none", color: "#fff",
+              fontWeight: 800, fontSize: "0.85rem",
+              letterSpacing: "0.8px", cursor: "pointer",
+              boxShadow: "0 4px 16px rgba(29,78,216,0.35)",
+              transition: "all 0.22s ease",
+            }}
+            onMouseEnter={e => { e.currentTarget.style.transform = "scale(1.04)"; e.currentTarget.style.boxShadow = "0 6px 22px rgba(29,78,216,0.45)"; }}
+            onMouseLeave={e => { e.currentTarget.style.transform = "scale(1)"; e.currentTarget.style.boxShadow = "0 4px 16px rgba(29,78,216,0.35)"; }}
+          >
+            + {lang === "mr" ? "विक्री जाहिरात द्या" : "POST YOUR ITEM"}
+          </button>
         </div>
 
         {/* ── Category pills + Search ── */}
