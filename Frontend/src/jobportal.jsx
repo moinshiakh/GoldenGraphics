@@ -31,7 +31,7 @@ const T = {
   shadow:    "0 1px 4px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04)",
   shadowHov: "0 4px 20px rgba(26,86,219,0.12), 0 1px 4px rgba(0,0,0,0.06)",
   radius:    10,
-  font:      "'Noto Sans Devanagari','Inter','Segoe UI',system-ui,sans-serif",
+  font:      "var(--site-font)",
 };
 
 // ─── Data ─────────────────────────────────────────────────────────────────────
@@ -384,7 +384,7 @@ function PostJobModal({ lang, onClose }) {
           display:"flex", alignItems:"flex-start", justifyContent:"space-between",
         }}>
           <div>
-            <h2 style={{ margin:0, color:"white", fontSize:"1.05rem", fontWeight:800, fontFamily:T.font }}>{L.title}</h2>
+            <h2 className="site-section-title" style={{ margin:0, color:"white", fontFamily:T.font }}>{L.title}</h2>
             <p style={{ margin:"4px 0 0", color:"rgba(255,255,255,0.75)", fontSize:"0.78rem" }}>{L.sub}</p>
           </div>
           <button onClick={onClose} style={{
@@ -582,15 +582,15 @@ export default function JobPortal() {
         transform: headerVis ? "none" : "translateY(-12px)",
         transition:"opacity 0.5s ease, transform 0.5s ease",
       }}>
-        <div style={{ maxWidth:1080, margin:"0 auto" }}>
+        <div className="site-container">
           <div style={{ display:"flex", alignItems:"flex-start", justifyContent:"space-between", gap:12, marginBottom:18 }}>
             <div>
-              <h1 style={{
-                margin:0, fontSize:"clamp(1.5rem,5vw,2.1rem)",
+              <h1 className="site-page-title" style={{
+                margin:0,
                 fontWeight:900, color:"white", letterSpacing:"-0.5px",
-                lineHeight:1.15, fontFamily:T.font,
+                fontFamily:T.font,
               }}>{L.title}</h1>
-              <p style={{ margin:"6px 0 0", color:"rgba(255,255,255,0.9)", fontSize:"0.85rem" }}>
+              <p className="site-page-subtitle" style={{ margin:"6px 0 0", color:"rgba(255,255,255,0.9)" }}>
                 {L.subtitle}
               </p>
             </div>
@@ -725,7 +725,7 @@ export default function JobPortal() {
       </div>
 
       {/* ── Body ── */}
-      <div style={{ maxWidth:1080, margin:"0 auto", padding: isMobile ? "16px 12px 80px" : "24px 24px 80px" }}>
+      <div className="site-container" style={{ paddingBlock: isMobile ? "16px 80px" : "24px 80px" }}>
 
         {/* Result count */}
         <div style={{

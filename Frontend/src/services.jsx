@@ -226,7 +226,7 @@ export default function Services() {
     <section
       id="service"
       ref={sectionRef}
-      className="relative py-14 px-4 overflow-hidden"
+      className="relative py-14 overflow-hidden"
       style={{
         background: 'linear-gradient(135deg,#f0f4ff 0%,#fafafa 50%,#fff5f0 100%)',
       }}
@@ -244,14 +244,14 @@ export default function Services() {
       />
 
       {/* ── Section heading ── */}
-      <div style={{ maxWidth: 1200, margin: "0 auto", padding: "0 20px" }}>
+      <div className="site-container">
       <div className="flex items-center gap-3 justify-center mb-10">
         <span className="flex-1 max-w-20 h-px bg-gradient-to-r from-transparent via-red-400 to-red-500" />
         <div className="flex items-center gap-2">
           <span className="w-2 h-2 rounded-full bg-red-500 shadow-sm shadow-red-300" />
           <h2
-            className="text-2xl tracking-tight text-gray-800"
-            style={{ fontFamily: "'Noto Sans Devanagari', sans-serif", fontWeight: 300 }}
+            className="site-section-title tracking-tight text-gray-800"
+            style={{ fontFamily: "var(--site-font)" }}
           >
             {lang === 'en' ? 'Our key areas of work' : 'आमचे प्रमुख कार्यक्षेत्र'}
           </h2>
@@ -259,10 +259,8 @@ export default function Services() {
         </div>
         <span className="flex-1 max-w-20 h-px bg-gradient-to-l from-transparent via-red-400 to-red-500" />
       </div>
-      </div>
 
       {/* ── Grid: 6 cards per row → 2 rows of 6 (12 total) ── */}
-      <div style={{ maxWidth: 1200, margin: "0 auto", padding: "0 20px" }}>
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6">
         {services.map((svc, i) => (
           <ServiceCard
@@ -320,7 +318,7 @@ function ServiceCard({ svc, lang, delay }) {
       {/* Title */}
       <p
         className="leading-tight mb-1.5 uppercase tracking-wide"
-        style={{ color: svc.titleColor, fontFamily: "'Noto Sans Devanagari', sans-serif", fontWeight: 700,
+        style={{ color: svc.titleColor, fontFamily: "var(--site-font)", fontWeight: 700,
           fontSize: "0.75rem",
           overflow: "hidden", display: "-webkit-box", WebkitLineClamp: 1, WebkitBoxOrient: "vertical", whiteSpace: "normal" }}
       >
@@ -329,7 +327,7 @@ function ServiceCard({ svc, lang, delay }) {
 
       {/* Description */}
       <p
-        style={{ fontFamily: "'Noto Sans Devanagari', sans-serif", fontWeight: 400,
+        style={{ fontFamily: "var(--site-font)", fontWeight: 400,
           fontSize: "0.7rem", color: "#6b7280", lineHeight: 1.4,
           overflow: "hidden", display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", whiteSpace: "normal" }}
       >

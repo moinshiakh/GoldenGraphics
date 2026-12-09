@@ -19,7 +19,7 @@ const T = {
   textSub:   "#4a6a4d",
   textMuted: "#7a9480",
   topBg:     "#ffffff",
-  font:      "'Noto Sans Devanagari','Noto Sans','Segoe UI',system-ui,sans-serif",
+  font:      "var(--site-font)",
 };
 
 /* ── Member roles ───────────────────────────────────────────────────────── */
@@ -381,6 +381,21 @@ export default function Navbar() {
           .nb-topcontact  { display: none !important; }
           .nb-topsocials  { display: none !important; }
           .nb-topdonate   { display: none !important; }
+          .nb-top-inner   { padding: 0 16px !important; gap: 8px !important; min-height: 72px !important; }
+          .nb-brand       { min-width: 0 !important; flex-shrink: 1 !important; gap: 10px !important; }
+          .nb-brand-copy  { min-width: 0; overflow: hidden; }
+          .nb-brand-seal  { width: 58px !important; height: 58px !important; }
+          .nb-brand-seal-img { width: 50px !important; height: 50px !important; }
+          .nb-brand-name  { font-size: clamp(0.9rem, 4vw, 1.15rem) !important; }
+          .nb-brand-subtitle { font-size: 0.65rem !important; }
+          .nb-brand-tagline { font-size: 0.55rem !important; padding: 2px 6px !important; white-space: normal; }
+          .nb-language    { max-width: 76px; }
+          .nb-ham         { width: 38px !important; height: 38px !important; }
+        }
+        @media (max-width: 380px) {
+          .nb-brand-seal { width: 52px !important; height: 52px !important; }
+          .nb-brand-seal-img { width: 44px !important; height: 44px !important; }
+          .nb-language { max-width: 68px; padding: 0 4px !important; }
         }
         @media (min-width: 768px) and (max-width: 960px) {
           .nb-topcontact  { display: none !important; }
@@ -407,35 +422,35 @@ export default function Navbar() {
             TOP BAR
         ════════════════════════════════ */}
         <div style={{ background:"#fff", borderBottom:`1px solid ${T.border}` }}>
-          <div style={{ maxWidth:1280, margin:"0 auto", padding:"0 32px", display:"flex", alignItems:"center", gap:16, minHeight:84 }}>
+          <div className="site-container nb-top-inner" style={{ display:"flex", alignItems:"center", gap:16, minHeight:84 }}>
 
             {/* Logo + Brand */}
-            <a href="#home" style={{ display:"flex", alignItems:"center", gap:16, flexShrink:0, textDecoration:"none" }}>
+            <a href="#home" className="nb-brand" style={{ display:"flex", alignItems:"center", gap:16, flexShrink:0, textDecoration:"none" }}>
               <div style={{ position:"relative", flexShrink:0 }}>
-                <div style={{
+                <div className="nb-brand-seal" style={{
                   width:70, height:70, borderRadius:"50%",
                   background:`conic-gradient(${T.gold}, #f5e08a, ${T.gold}, #a06810, ${T.gold})`,
                   display:"flex", alignItems:"center", justifyContent:"center",
                   boxShadow:"0 3px 14px rgba(201,146,42,0.4)",
                 }}>
-                  <img src={logoSrc} alt="Logo" style={{
+                  <img className="nb-brand-seal-img" src={logoSrc} alt="Logo" style={{
                     width:60, height:60, borderRadius:"50%", objectFit:"cover",
                     border:"2px solid #fff",
                   }} onError={e => { e.currentTarget.style.display="none"; }}/>
                 </div>
               </div>
-              <div>
+              <div className="nb-brand-copy">
                 {/* Gold divider line left of text — matches screenshot */}
                 <div style={{ display:"flex", alignItems:"flex-start", gap:12 }}>
                   <div style={{ width:3, height:52, background:`linear-gradient(to bottom,${T.gold},${T.gold}44)`, borderRadius:2, flexShrink:0, marginTop:2 }}/>
                   <div>
-                    <div style={{ color:T.green, fontWeight:900, fontSize:"clamp(1.1rem,3vw,1.6rem)", lineHeight:1.15, letterSpacing:"0.2px" }}>
+                    <div className="nb-brand-name" style={{ color:T.green, fontWeight:900, fontSize:"clamp(1.1rem,3vw,1.6rem)", lineHeight:1.15, letterSpacing:"0.2px" }}>
                       {isEn ? "Khushhaal Muaashara" : "खुशहाल मुआशरा"}
                     </div>
-                    <div style={{ color:"#555", fontWeight:600, fontSize:"clamp(0.72rem,1.5vw,0.9rem)", letterSpacing:"0.2px", marginTop:1 }}>
+                    <div className="nb-brand-subtitle" style={{ color:"#555", fontWeight:600, fontSize:"clamp(0.72rem,1.5vw,0.9rem)", letterSpacing:"0.2px", marginTop:1 }}>
                       {isEn ? "(Prosperous Society)" : "(सुसंपन्न समाज)"}
                     </div>
-                    <div style={{
+                    <div className="nb-brand-tagline" style={{
                       display:"inline-block",
                       background:`linear-gradient(90deg,${T.gold},${T.goldLt},${T.gold})`,
                       color:"#fff", fontWeight:700,
@@ -487,7 +502,7 @@ export default function Navbar() {
             <div className="nb-topsocials" style={{ width:1, height:36, background:T.border }}/>
 
             {/* Language */}
-            <select value={lang} onChange={e=>setLang(e.target.value)} style={{
+            <select className="nb-language" value={lang} onChange={e=>setLang(e.target.value)} style={{
               height:34, padding:"0 8px", borderRadius:7, border:`1.5px solid ${T.border}`,
               background:"#fff", color:"#444", fontFamily:T.font, fontSize:"0.78rem",
               cursor:"pointer", outline:"none", fontWeight:600, flexShrink:0,
@@ -518,8 +533,7 @@ export default function Navbar() {
           background:`linear-gradient(90deg, ${T.green} 0%, ${T.greenDk} 100%)`,
           borderBottom:`2.5px solid ${T.gold}`,
         }}>
-          <div style={{
-            maxWidth:1280, margin:"0 auto", padding:"0 32px",
+          <div className="site-container" style={{
             display:"flex", alignItems:"stretch", justifyContent:"center",
           }}>
             {NAV_ITEMS.map((item, i) => {

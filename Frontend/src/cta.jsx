@@ -52,7 +52,7 @@ export default function CTA() {
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800;900&display=swap');
 
-        .cta-root { font-family: 'Noto Sans Devanagari', sans-serif; }
+        .cta-root { font-family: var(--site-font); }
 
         /* ── Entrance ── */
         .cta-card {
@@ -118,8 +118,8 @@ export default function CTA() {
         .email-input:focus { outline: none; }
       `}</style>
 
-      <section ref={sectionRef} className="cta-root w-full py-5 px-4 sm:px-6">
-        <div style={{ maxWidth: 1120, margin: "0 auto" }}>
+      <section ref={sectionRef} className="cta-root w-full py-5">
+        <div className="site-container">
         <div className={`cta-card relative rounded-[20px] overflow-hidden shadow-xl min-h-[185px] ${visible ? "in" : ""}`}>
 
           {/* ══════════════════════════════════════════
@@ -171,7 +171,7 @@ export default function CTA() {
                 <TelegramIcon className="w-10 h-10 sm:w-11 sm:h-11" />
               </div>
               <div>
-                <h2 className="text-white text-[18px] sm:text-[22px] lg:text-[24px] font-bold leading-tight">
+                <h2 className="site-section-title text-white">
                   {isEnglish ? "Be part of this change today!" : "आजच आपणही या परिवर्तनाचा भाग व्हा!"}
                 </h2>
                 <p className="text-white/90 mt-1.5 text-[13px] sm:text-[14px] lg:text-[15px]">
@@ -194,7 +194,7 @@ export default function CTA() {
               </div>
 
               <div className="flex-1 min-w-0">
-                <h2 className="text-white text-[18px] sm:text-[22px] lg:text-[24px] font-bold leading-tight">
+                <h2 className="site-section-title text-white">
                   {isEnglish ? "Get the latest updates" : "नवीन अपडेट्स मिळवा"}
                 </h2>
                 <p className="text-white/90 mt-1.5 mb-3 sm:mb-4 text-[13px] sm:text-[14px] lg:text-[15px]">

@@ -22,7 +22,7 @@ const T = {
   text:       "#1a2332",
   textMid:    "#374151",
   textLight:  "#6b7280",
-  font:       "'Noto Sans Devanagari','Noto Nastaliq Urdu','Inter','Segoe UI',system-ui,sans-serif",
+  font:       "var(--site-font)",
   shadow:     "0 2px 12px rgba(13,34,54,0.10)",
   shadowMd:   "0 4px 24px rgba(13,34,54,0.14)",
   shadowLg:   "0 8px 40px rgba(13,34,54,0.18)",
@@ -239,14 +239,13 @@ function HeroBanner({ lang }) {
   return (
     <div style={{
       background: "linear-gradient(100deg, #1a3a5c 0%, #1e4570 55%, #1a3a5c 100%)",
-      padding: "36px 32px 34px",
+      padding: "36px 0 34px",
       borderBottom: `2px solid ${T.saffron}80`,
     }}>
-      <div style={{
-        maxWidth: 1200, margin: "0 auto",
+      <div className="site-container hero-inner" style={{
         display: "flex", alignItems: "center",
         gap: 16,
-      }} className="hero-inner">
+      }}>
         <div style={{
           width: 48, height: 48, borderRadius: 12,
           background: `${T.saffron}25`,
@@ -261,10 +260,9 @@ function HeroBanner({ lang }) {
           }}>
             {lang === "mr" ? "खुशहाल मुआशरा • कराड, महाराष्ट्र" : "Khushhaal Muashara • Karad, Maharashtra"}
           </div>
-          <h1 style={{
+          <h1 className="site-page-title" style={{
             color: T.white,
-            fontSize: "clamp(18px, 3vw, 26px)",
-            fontWeight: 800, lineHeight: 1.3, margin: 0,
+            fontWeight: 800, margin: 0,
           }}>
             {lang === "mr" ? "ट्रस्ट के लिए पेश लुब्ज" : "Introduction to the Trust"}
           </h1>
@@ -593,10 +591,9 @@ export default function TrustIntro() {
       <Ticker lang={lang} />
       <HeroBanner lang={lang} />
 
-      <div style={{
-        maxWidth: 1200, margin: "0 auto",
-        padding: "28px 16px 60px",
-        display: "flex", flexDirection: "column", gap: 24,
+      <div className="site-container" style={{
+      paddingBlock: "28px 60px",
+      display: "flex", flexDirection: "column", gap: 24,
       }}>
         <QuoteBlock lang={lang} />
         <FullTextSection lang={lang} />

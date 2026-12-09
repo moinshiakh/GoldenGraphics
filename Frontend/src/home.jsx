@@ -1,7 +1,7 @@
 import React from "react";
 import { useLang } from "./useLang";
-import businessImgDesktop from "./assets/business_advertising_banner_desktop.jpeg";
-import businessImgMobile from "./assets/business_advertising_banner_mb.jpeg";
+import businessImgDesktop from "./assets/banner-2.png";
+import businessImgMobile from "./assets/banner-2_Mobile.png";
 
 // ---------- SVG Icons ----------
 const BloodIcon = () => (
@@ -149,7 +149,7 @@ function HadeesTicker({ isEnglish }) {
                   padding: "0 32px",
                   color: "rgba(255,255,255,0.88)",
                   fontSize: "16px",
-                  fontFamily: "'Noto Sans Devanagari','Inter',sans-serif",
+                  fontFamily: "var(--site-font)",
                 }}
               >
                 <span style={{ color: "#d4af37", fontSize: "16px" }}>✦</span>
@@ -179,12 +179,12 @@ function HadeesTicker({ isEnglish }) {
 function BusinessCard() {
   return (
     <div className="promo-card w-full rounded-3xl overflow-hidden shadow-2xl">
-      <picture>
+      <picture className="block w-full">
         <source media="(max-width: 639px)" srcSet={businessImgMobile} />
         <img
           src={businessImgDesktop}
           alt="Golden Graphics – Design, Print & Publish"
-          className="w-full h-auto block"
+          className="w-full h-auto max-w-full block"
           style={{ objectFit: "cover" }}
         />
       </picture>
@@ -201,7 +201,7 @@ export default function Home() {
     <section
       id="home"
       className="w-full bg-white overflow-hidden"
-      style={{ fontFamily: "'Noto Sans Devanagari', 'Mukta', 'Segoe UI', sans-serif" }}
+      style={{ fontFamily: "var(--site-font)" }}
     >
 
       {/* ═══════════════════════════════════════
@@ -212,17 +212,17 @@ export default function Home() {
       {/* ═══════════════════════════════════════
           HERO
       ═══════════════════════════════════════ */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-14 lg:py-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div className="site-container py-10 md:py-14 lg:py-16">
+        <div className="home-hero-grid grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
 
           {/* ── LEFT: Text ── */}
-          <div className="flex flex-col gap-5 justify-center order-1 lg:col-span-4">
+          <div className="home-hero-copy flex flex-col gap-5 justify-center order-1 lg:col-span-4">
             <div>
-              <h1 className="text-2xl sm:text-3xl lg:text-4xl leading-tight text-gray-900" style={{ fontWeight: 700 }}>
+              <h1 className="site-page-title home-title text-gray-900" style={{ fontWeight: 700 }}>
                 {isEnglish ? "Come together," : "एकत्र येऊया,"}
               </h1>
               <h1
-                className="text-2xl sm:text-3xl lg:text-4xl leading-tight"
+                className="site-page-title home-title"
                 style={{ color: "#e91e8c", fontWeight: 600 }}
               >
                 {isEnglish ? "Let's build a stronger society!" : "समाज घडवूया!"}
@@ -248,7 +248,7 @@ export default function Home() {
                 : "शिक्षण, आरोग्य, रोजगार, महिला सशक्तीकरण आणि सामाजिक एकतेसाठी आम्ही कटिबद्ध आहोत. चला, एकत्र येऊन उज्ज्वल भविष्य घडवूया."}
             </p>
 
-            <div className="flex flex-nowrap gap-2 pt-1">
+            <div className="flex flex-wrap gap-2 pt-1">
               <button className="cta-gradient flex items-center gap-1.5 font-bold text-white px-5 py-2.5 rounded-full shadow-lg text-sm whitespace-nowrap" style={{ fontWeight: 700 }}>
                 <CallIcon />
                 {isEnglish ? "Contact the helpline" : "हेल्पलाईनशी संपर्क करा"}
@@ -263,7 +263,7 @@ export default function Home() {
           </div>
 
           {/* ── RIGHT: Business card full width ── */}
-          <div className="order-2 w-full lg:col-span-8">
+          <div className="home-hero-business order-2 w-full lg:col-span-8">
             <BusinessCard />
           </div>
 
@@ -377,6 +377,24 @@ export default function Home() {
         }
         .promo-card .bg-cover { transition: transform 0.6s ease; }
         .promo-card:hover .bg-cover { transform: scale(1.07); }
+
+        .home-title {
+          font-size: clamp(2rem, 3.2vw, 2.75rem);
+          line-height: 1.2;
+        }
+
+        .home-hero-copy > p {
+          font-size: var(--site-body-size);
+        }
+
+        @media (max-width: 767px) {
+          .home-hero-grid { grid-template-columns: minmax(0, 1fr); }
+          .home-hero-copy,
+          .home-hero-business { min-width: 0; width: 100%; }
+          .home-hero-business .promo-card,
+          .home-hero-business picture,
+          .home-hero-business img { width: 100%; max-width: 100%; }
+        }
 
         /* Circular booking badge */
         .badge-cta {

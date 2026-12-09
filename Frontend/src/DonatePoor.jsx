@@ -30,7 +30,7 @@ const T = {
   shadowMd:  "0 4px 20px rgba(0,0,0,0.09)",
   shadowHov: "0 8px 32px rgba(0,0,0,0.13)",
   radius:    12,
-  font:      "'Noto Sans Devanagari','Inter','Segoe UI',system-ui,sans-serif",
+  font:      "var(--site-font)",
 };
 
 // ── Donor data ────────────────────────────────────────────────────────────────
@@ -639,7 +639,7 @@ function SectionHead({ mr, en, lang, accent }) {
     <div style={{ textAlign:"center", marginBottom:22 }}>
       <div style={{ display:"inline-flex", alignItems:"center", gap:10 }}>
         <div style={{ width:32, height:3, background:accent, borderRadius:2 }}/>
-        <h2 style={{ margin:0, fontFamily:T.font, fontSize:"clamp(1.1rem,3.5vw,1.5rem)", fontWeight:900, color:T.text }}>
+        <h2 className="site-section-title" style={{ margin:0, fontFamily:T.font, color:T.text }}>
           {lang==="mr" ? mr : en}
         </h2>
         <div style={{ width:32, height:3, background:accent, borderRadius:2 }}/>
@@ -676,20 +676,20 @@ return (
         transform: headerVis ? "none" : "translateY(-10px)",
         transition:"opacity 0.45s ease, transform 0.45s ease",
       }}>
-        <div style={{ maxWidth:1100, margin:"0 auto" }}>
+        <div className="site-container">
           <div style={{ display:"grid", gridTemplateColumns: isMobile?"1fr":"1fr 1fr", gap:24, alignItems:"center" }}>
             <div>
               <span style={{ display:"inline-block", background:"rgba(22,163,74,0.1)", border:"1px solid rgba(22,163,74,0.3)", color:"#16a34a", fontSize:"0.67rem", fontWeight:800, padding:"3px 12px", borderRadius:20, letterSpacing:"1px", marginBottom:12, fontFamily:T.font }}>
                 {lang==="mr" ? "खुशहाल मुशायरा ट्रस्ट" : "KHUSHAL MUSHAIRA TRUST"}
               </span>
-              <h1 style={{ margin:"0 0 10px", color:"#14532d", fontWeight:900, fontSize:"clamp(1.4rem,4.5vw,2.2rem)", lineHeight:1.15, fontFamily:T.font }}>
+              <h1 className="site-page-title" style={{ margin:"0 0 10px", color:"#14532d", fontWeight:900, fontFamily:T.font }}>
                 {lang==="mr" ? "एक हात मदतीचा," : "Lend a Helping Hand,"}
                 <br/>
                 <span style={{ color:"#16a34a" }}>
                   {lang==="mr" ? "उमेदीचा सूर्योदय." : "Kindle a New Hope."}
                 </span>
               </h1>
-              <p style={{ margin:"0 0 18px", color:"#4b5563", fontSize:"0.84rem", lineHeight:1.65, fontFamily:T.font, maxWidth:420 }}>
+              <p className="site-page-subtitle" style={{ margin:"0 0 18px", color:"#4b5563", fontFamily:T.font, maxWidth:420 }}>
                 {lang==="mr"
                   ? "तुमची छोटी मदत एका गरजू कुटुंबाच्या जीवनात मोठा बदल घडवू शकते — अन्न, शिक्षण, निवारा आणि आरोग्य सेवांच्या रूपात."
                   : "Your small contribution can create a big change in a needy family's life — through food, education, shelter, and healthcare."}
@@ -717,7 +717,7 @@ return (
       </div>
 
       {/* ── Main body ── */}
-      <div style={{ maxWidth:1100, margin:"0 auto", padding: isMobile?"14px 12px 80px":"26px 24px 80px", display:"flex", flexDirection:"column", gap:28 }}>
+      <div className="site-container" style={{ paddingBlock: isMobile ? "14px 80px" : "26px 80px", display:"flex", flexDirection:"column", gap:28 }}>
 
         {/* ════ NEEDY SECTION ════ */}
         <div id="needy">

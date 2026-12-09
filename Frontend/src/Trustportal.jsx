@@ -36,7 +36,7 @@ const T = {
   shadow:     "0 1px 4px rgba(13,31,14,0.06), 0 4px 14px rgba(13,31,14,0.04)",
   shadowHov:  "0 6px 28px rgba(13,31,14,0.12)",
   radius:     10,
-  font:       "'Noto Sans Devanagari','Noto Sans','Segoe UI',system-ui,sans-serif",
+  font:       "var(--site-font)",
 };
 
 // ── Nav tabs ──────────────────────────────────────────────────────────────────
@@ -205,7 +205,7 @@ function SectionHead({ mr, en, lang, sub_mr, sub_en, accent = T.green }) {
       <div style={{ textAlign:"center", marginBottom: 22 }}>
         <div style={{ display:"inline-flex", alignItems:"center", gap:8, marginBottom:8 }}>
           <div style={{ width:28, height:3, background:accent, borderRadius:2 }}/>
-          <h2 style={{ margin:0, fontFamily:T.font, fontSize:"clamp(1.1rem,3.5vw,1.5rem)", fontWeight:900, color:T.text, letterSpacing:"-0.2px" }}>
+          <h2 className="site-section-title" style={{ margin:0, fontFamily:T.font, color:T.text, letterSpacing:"-0.2px" }}>
             {lang==="mr" ? mr : en}
           </h2>
           <div style={{ width:28, height:3, background:accent, borderRadius:2 }}/>
@@ -606,7 +606,7 @@ export default function MuktVyaspeeth() {
         opacity: headerVis ? 1 : 0, transform: headerVis ? "none" : "translateY(-12px)",
         transition:"opacity 0.45s ease, transform 0.45s ease",
       }}>
-        <div style={{ maxWidth:1100, margin:"0 auto", padding: isMobile?"14px 14px 0":"22px 24px 0" }}>
+        <div className="site-container" style={{ paddingBlock: isMobile ? "14px 0" : "22px 0" }}>
           {/* Tricolor stripe */}
           <div style={{ display:"flex", gap:0, marginBottom:14 }}>
             {["#ff9933","#ffffff","#138808"].map((c,i)=>
@@ -621,10 +621,10 @@ export default function MuktVyaspeeth() {
                 🏛️
               </div>
               <div>
-                <h1 style={{ margin:0, color:"white", fontWeight:900, fontSize:"clamp(1.3rem,4.5vw,2rem)", lineHeight:1.1, fontFamily:T.font }}>
+                <h1 className="site-page-title" style={{ margin:0, color:"white", fontWeight:900, fontFamily:T.font }}>
                   {L.trust}
                 </h1>
-                <p style={{ margin:"3px 0 0", color:"rgba(255,255,255,0.55)", fontSize:"0.78rem", fontFamily:T.font }}>
+                <p className="site-page-subtitle" style={{ margin:"3px 0 0", color:"rgba(255,255,255,0.75)", fontFamily:T.font }}>
                   {L.tagline}
                 </p>
               </div>
@@ -661,8 +661,8 @@ export default function MuktVyaspeeth() {
       </div>
 
       {/* ── Nav tabs ── */}
-      <div style={{ background:T.card, borderBottom:`1px solid ${T.border}`, boxShadow:"0 2px 8px rgba(13,31,14,0.06)", position:"sticky", top:0, zIndex:20 }}>
-        <div style={{ maxWidth:1100, margin:"0 auto", padding:"0 14px" }}>
+      <div style={{ background:T.card, borderBottom:`1px solid ${T.border}`, boxShadow:"0 2px 8px rgba(13,31,14,0.06)", position:"sticky", top:"var(--site-navbar-height)", zIndex:20 }}>
+        <div className="site-container">
           <div style={{ display:"flex", gap:2, overflowX:"auto", WebkitOverflowScrolling:"touch" }}>
             {NAV_TABS.map(tab => {
               const isActive = isMobile ? mobileActive(tab.id) : activeTab === tab.id;
@@ -692,7 +692,7 @@ export default function MuktVyaspeeth() {
       </div>
 
       {/* ── Main content ── */}
-      <div style={{ maxWidth:1100, margin:"0 auto", padding: isMobile?"14px 12px 80px":"24px 24px 80px", display:"flex", flexDirection:"column", gap:32 }}>
+      <div className="site-container" style={{ paddingBlock: isMobile ? "14px 80px" : "24px 80px", display:"flex", flexDirection:"column", gap:32 }}>
 
         {/* Section 1 — Initiatives */}
         <section>
@@ -833,8 +833,8 @@ export default function MuktVyaspeeth() {
       </div>
 
       {/* ── Social footer strip ── */}
-      <div style={{ background:`linear-gradient(135deg,${T.navy},${T.navyMid})`, padding:"22px 24px", borderTop:`3px solid ${T.saffron}` }}>
-        <div style={{ maxWidth:1100, margin:"0 auto", display:"flex", flexDirection:"column", alignItems:"center", gap:14 }}>
+      <div style={{ background:`linear-gradient(135deg,${T.navy},${T.navyMid})`, padding:"22px 0", borderTop:`3px solid ${T.saffron}` }}>
+        <div className="site-container" style={{ display:"flex", flexDirection:"column", alignItems:"center", gap:14 }}>
           <p style={{ margin:0, color:"rgba(255,255,255,0.55)", fontSize:"0.78rem", fontFamily:T.font, textAlign:"center" }}>
             {lang==="mr" ? "आमच्याशी जोडला जा" : "Connect with us"}
           </p>

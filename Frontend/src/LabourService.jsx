@@ -28,7 +28,7 @@ const T = {
   shadow:     "0 1px 3px rgba(0,53,128,0.07), 0 4px 14px rgba(0,53,128,0.05)",
   shadowHov:  "0 6px 24px rgba(0,53,128,0.13)",
   radius:     8,
-  font:       "'Noto Sans Devanagari','Noto Sans','Segoe UI',system-ui,sans-serif",
+  font:       "var(--site-font)",
 };
 
 // ─── Categories ───────────────────────────────────────────────────────────────
@@ -297,17 +297,16 @@ export default function LabourService() {
         transform: headerVis ? "none" : "translateY(-10px)",
         transition:"opacity 0.45s ease, transform 0.45s ease",
       }}>
-        <div style={{ maxWidth:1100, margin:"0 auto", padding: isMobile ? "18px 14px" : "26px 24px" }}>
+        <div className="site-container" style={{ paddingBlock: isMobile ? 18 : 26 }}>
           <div style={{ display:"flex", alignItems:"flex-start", justifyContent:"space-between", gap:12 }}>
             <div>
-              <h1 style={{
+              <h1 className="site-page-title" style={{
                 margin:0, color:"#1e3a8a", fontWeight:900,
-                fontSize:"clamp(1.1rem,4vw,1.75rem)",
-                lineHeight:1.2, fontFamily:T.font, letterSpacing:"-0.3px",
+                fontFamily:T.font, letterSpacing:"-0.3px",
               }}>
                 {L.title}
               </h1>
-              <p style={{ margin:"5px 0 0", color:"#2563EB", fontSize:"0.8rem", fontWeight:600 }}>
+              <p className="site-page-subtitle" style={{ margin:"5px 0 0", color:"#2563EB", fontWeight:600 }}>
                 {L.subtitle}
               </p>
             </div>
@@ -349,7 +348,7 @@ export default function LabourService() {
       </div>
 
       {/* ── Body ── */}
-      <div style={{ maxWidth:1100, margin:"0 auto", padding: isMobile ? "14px 12px 80px" : "22px 24px 80px" }}>
+      <div className="site-container" style={{ paddingBlock: isMobile ? "14px 80px" : "22px 80px" }}>
 
         {/* ── Category panel ── */}
         <div style={{

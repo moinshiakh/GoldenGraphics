@@ -309,17 +309,17 @@ export default function News() {
         className="gallery-root"
         style={{
           background: "linear-gradient(160deg, #f4f1eb 0%, #ede8db 100%)",
-          padding: "48px 16px",
-          fontFamily: "'Noto Sans Devanagari', 'Inter', sans-serif",
+          padding: "48px 0",
+          fontFamily: "var(--site-font)",
         }}
       >
-        <div style={{ maxWidth: 1200, margin: "0 auto" }}>
+        <div className="site-container">
 
           {/* ── Section heading ── */}
           <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 12, marginBottom: 32 }}>
             <div style={{ height: 2, width: 60, background: `linear-gradient(90deg, transparent, ${C})` }} />
             <div style={{ width: 8, height: 8, borderRadius: "50%", background: C, flexShrink: 0 }} />
-            <h2 style={{ margin: 0, fontSize: "clamp(18px,3vw,24px)", fontWeight: 800, color: "#1a1a1a", whiteSpace: "nowrap" }}>
+            <h2 className="site-section-title" style={{ margin: 0, color: "#1a1a1a", whiteSpace: "nowrap" }}>
               {isEn ? "Gallery & Initiatives" : "गॅलरी आणि उपक्रम"}
             </h2>
             <div style={{ width: 8, height: 8, borderRadius: "50%", background: C, flexShrink: 0 }} />
@@ -602,7 +602,7 @@ export default function News() {
                   background: "linear-gradient(135deg, #1a5c2e, #143f20)",
                   border: "none", color: "#fff", fontWeight: 700,
                   fontSize: "0.82rem", cursor: "pointer",
-                  fontFamily: "'Noto Sans Devanagari','Inter',sans-serif",
+                  fontFamily: "var(--site-font)",
                 }}>
                   {isEn ? "View All Events →" : "सर्व कार्यक्रम पहा →"}
                 </button>

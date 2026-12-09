@@ -42,7 +42,7 @@ const SERVICE_ROUTES = {
 };
 
 const T = {
-  font: "'Noto Sans Devanagari','Noto Sans','Segoe UI',system-ui,sans-serif",
+  font: "var(--site-font)",
 };
 
 const WhatsAppSVG = () => (
@@ -121,7 +121,7 @@ export default function Footer() {
 
   return (
     <footer style={{ background: "#f4f8f4", color: "#4a6a4d", fontFamily: T.font, borderTop: "2px solid #e4e9e0" }}>
-      <div style={{ maxWidth: 1200, margin: "0 auto", padding: "0 20px" }}>
+      <div className="site-container">
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 32, padding: "40px 0 32px" }}>
 
           {/* Brand — logo image */}
@@ -230,7 +230,7 @@ export default function Footer() {
 
       {/* Bottom bar */}
       <div style={{ borderTop: "1px solid #e4e9e0" }}>
-        <div style={{ maxWidth: 1200, margin: "0 auto", padding: "14px 20px", display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 8, fontSize: "0.76rem", color: "#7a9480", fontFamily: T.font }}>
+        <div className="site-container" style={{ paddingTop: 14, paddingBottom: 14, display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 8, fontSize: "0.76rem", color: "#7a9480", fontFamily: T.font }}>
           <span>{t.footerCopy}</span>
           <span>{t.footerTagline}</span>
         </div>

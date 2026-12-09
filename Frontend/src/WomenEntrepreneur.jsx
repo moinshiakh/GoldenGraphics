@@ -256,7 +256,7 @@ function SectionHeading({ eyebrow, title, subtitle, action }) {
     <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
       <div>
         {eyebrow && <p className="mb-1 text-[10px] font-bold uppercase tracking-[.22em] text-rose-600">{eyebrow}</p>}
-        <h2 className="text-2xl font-semibold tracking-tight text-stone-900 sm:text-3xl">{title}</h2>
+        <h2 className="site-section-title tracking-tight text-stone-900">{title}</h2>
         {subtitle && <p className="mt-1.5 text-sm text-stone-500">{subtitle}</p>}
       </div>
       {action}
@@ -375,10 +375,10 @@ export default function WomenEntrepreneur() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#fcfaf7] text-stone-900">
+    <div className="min-h-screen bg-[#fcfaf7] text-stone-900" style={{ fontFamily: "var(--site-font)" }}>
       <Navbar />
       <div className="border-b border-stone-200 bg-white">
-        <div className="mx-auto flex max-w-7xl items-center justify-end gap-3 px-4 py-3 sm:px-6">
+        <div className="site-container flex items-center justify-end gap-3 py-3">
           <div className="flex shrink-0 items-center gap-3 text-xs text-stone-600">
             <button type="button" onClick={() => scrollTo("product-browser")} className="hidden sm:block hover:text-rose-700">♡ {wishlist.length}</button>
             <button type="button" onClick={() => scrollTo("product-browser")} className="text-base font-bold text-stone-900">Bag ({cartCount})</button>
@@ -390,11 +390,11 @@ export default function WomenEntrepreneur() {
       <section className="relative isolate overflow-hidden bg-[#f3ede6]">
         <div className="absolute inset-0 -z-20 bg-[url('https://images.unsplash.com/photo-1604881988758-f76ad2f7aad1?w=2000&q=85')] bg-cover bg-center opacity-10" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#efe4d6]/90 via-[#f3ede6]/70 to-[#dcc8b0]/40" />
-        <div className="mx-auto grid min-h-[380px] max-w-7xl items-center px-5 py-14 sm:min-h-[440px] sm:px-8 lg:grid-cols-[1.05fr_.95fr]">
+        <div className="site-container grid min-h-[380px] items-center py-14 sm:min-h-[440px] lg:grid-cols-[1.05fr_.95fr]">
           <div className="max-w-2xl">
             <p className="mb-5 text-[10px] font-bold uppercase tracking-[.28em] text-[#8a6545]">{t.heroKicker}</p>
-            <h1 className="whitespace-pre-line text-4xl font-semibold leading-[1.08] tracking-tight text-stone-900 sm:text-5xl lg:text-6xl">{t.heroTitle}</h1>
-            <p className="mt-5 max-w-xl text-sm leading-7 text-stone-600 sm:text-base">{t.heroText}</p>
+            <h1 className="site-page-title whitespace-pre-line font-semibold tracking-tight text-stone-900">{t.heroTitle}</h1>
+            <p className="site-page-subtitle mt-5 max-w-xl text-stone-600">{t.heroText}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <button onClick={() => scrollTo("product-browser")} className="rounded-sm bg-[#8a6545] px-7 py-3.5 text-[11px] font-bold uppercase tracking-[.16em] text-white transition hover:bg-[#745339]">{t.shopNow}</button>
               <button onClick={() => scrollTo("shop-categories")} className="rounded-sm border border-[#b99a78] px-7 py-3.5 text-[11px] font-bold uppercase tracking-[.16em] text-[#745339] transition hover:bg-[#f3eadf]">{t.explore}</button>
@@ -410,7 +410,7 @@ export default function WomenEntrepreneur() {
         </div>
       </section>
 
-      <main className="mx-auto max-w-7xl px-4 pb-16 sm:px-6">
+      <main className="site-container pb-16">
         {/* Category tiles */}
         <section id="shop-categories" className="scroll-mt-8 py-14 sm:py-16">
           <nav className="mb-8 grid grid-cols-2 gap-2 rounded-lg bg-white p-3 shadow-sm sm:flex sm:flex-wrap sm:justify-center sm:gap-2">
@@ -492,7 +492,7 @@ export default function WomenEntrepreneur() {
         <section className="my-8 grid overflow-hidden rounded-xl bg-[#eee7df] md:grid-cols-2">
           <div className="flex min-h-64 flex-col justify-center p-7 sm:p-12">
             <p className="text-[10px] font-bold uppercase tracking-[.2em] text-rose-700">Our community</p>
-            <h2 className="mt-3 text-3xl font-semibold leading-tight text-stone-900">{t.story}</h2>
+            <h2 className="site-section-title mt-3 leading-tight text-stone-900">{t.story}</h2>
             <p className="mt-4 max-w-lg text-sm leading-7 text-stone-600">{t.storyText}</p>
             <button onClick={() => scrollTo("join-community")} className="mt-6 w-fit border-b border-stone-900 pb-1 text-xs font-bold uppercase tracking-widest">{t.meet} →</button>
           </div>
@@ -518,7 +518,7 @@ export default function WomenEntrepreneur() {
       <section id="join-community" className="bg-[#2c2420] px-5 py-16 text-center text-white">
         <div className="mx-auto max-w-3xl">
           <p className="text-[10px] font-bold uppercase tracking-[.25em] text-amber-200">{t.trust}</p>
-          <h2 className="mt-4 text-3xl font-semibold sm:text-4xl">{t.joinTitle}</h2>
+          <h2 className="site-section-title mt-4">{t.joinTitle}</h2>
           <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-white/70">{t.joinText}</p>
           <button className="mt-8 rounded-sm bg-white px-8 py-3.5 text-xs font-bold uppercase tracking-[.16em] text-stone-900 transition hover:bg-amber-100">{t.join}</button>
         </div>

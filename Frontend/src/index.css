@@ -1,12 +1,46 @@
 @import "tailwindcss";
 
+:root {
+  --site-font: "Noto Sans Devanagari", "Inter", "Segoe UI", sans-serif;
+  --site-container-width: 1280px;
+  --site-navbar-height: 138px;
+  --site-section-title-size: clamp(1.25rem, 2vw, 1.5rem);
+  --site-body-size: 1rem;
+  --site-page-title-size: clamp(2rem, 3.2vw, 2.75rem);
+}
+
 *, *::before, *::after {
   box-sizing: border-box;
 }
 
+.site-container {
+  width: 100%;
+  max-width: var(--site-container-width);
+  margin-inline: auto;
+  padding-inline: clamp(16px, 2.5vw, 32px);
+}
+
+.site-section-title {
+  font-size: var(--site-section-title-size);
+  line-height: 1.3;
+  font-weight: 700;
+}
+
+.site-page-title {
+  font-family: var(--site-font) !important;
+  font-size: var(--site-page-title-size) !important;
+  line-height: 1.2 !important;
+}
+
+.site-page-subtitle {
+  font-family: var(--site-font) !important;
+  font-size: var(--site-body-size) !important;
+  line-height: 1.6 !important;
+}
+
 body {
   margin: 0;
-  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  font-family: var(--site-font);
   background: #fff;
   -webkit-font-smoothing: antialiased;
 }
@@ -18,6 +52,12 @@ body {
 
 .legacy-language-switcher {
   display: none !important;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --site-navbar-height: 72px;
+  }
 }
 
 /* CTA  */

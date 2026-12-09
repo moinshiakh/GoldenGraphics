@@ -22,7 +22,7 @@ const T = {
   teal: "#0891b2",
   purple: "#7c3aed",
   blue: "#1d4ed8",
-  font: "'Noto Sans Devanagari','Inter','Segoe UI',system-ui,sans-serif",
+  font: "var(--site-font)",
   shadow: "0 2px 12px rgba(13,34,54,0.09)",
   shadowMd: "0 4px 20px rgba(13,34,54,0.13)",
   shadowLg: "0 8px 40px rgba(13,34,54,0.18)",
@@ -531,12 +531,11 @@ export default function ContactNumbers() {
         <div style={{ position:"absolute", bottom:-40, left:-60, width:220, height:220, background:"rgba(37,99,235,.05)", borderRadius:"50%" }}/>
 
         <div style={{
-          maxWidth:1200, margin:"0 auto",
-          paddingLeft:"max(0px,env(safe-area-inset-left,0px))",
-          paddingRight:"max(0px,env(safe-area-inset-right,0px))",
+          paddingLeft:"max(clamp(16px,2.5vw,32px),env(safe-area-inset-left,0px))",
+          paddingRight:"max(clamp(16px,2.5vw,32px),env(safe-area-inset-right,0px))",
           paddingBlock:"36px 0",
           position:"relative", zIndex:1,
-        }}>
+        }} className="site-container">
           <div style={{ display:"flex", alignItems:"center", gap:16, flexWrap:"wrap", justifyContent:"space-between" }}>
             {/* left */}
             <div>
@@ -554,10 +553,10 @@ export default function ContactNumbers() {
               <div style={{ display:"flex", alignItems:"center", gap:14, marginBottom:10 }}>
                 <div style={{ width:56, height:56, borderRadius:"50%", background:"#dbeafe", border:"2px solid #93c5fd", display:"flex", alignItems:"center", justifyContent:"center", fontSize:28, flexShrink:0 }}>📞</div>
                 <div>
-                  <h1 style={{ margin:0, color:"#1e3a8a", fontWeight:800, fontSize:"clamp(1.5rem,4.5vw,2.4rem)", lineHeight:1.1 }}>
+                  <h1 className="site-page-title" style={{ margin:0, color:"#1e3a8a", fontWeight:800 }}>
                     {lang==="mr" ? "महत्वाचे संपर्क क्रमांक" : "Important Contact Numbers"}
                   </h1>
-                  <div style={{ color:"#2563EB", fontWeight:600, fontSize:"clamp(.85rem,2vw,1rem)", marginTop:3 }}>
+                  <div className="site-page-subtitle" style={{ color:"#2563EB", fontWeight:600, marginTop:3 }}>
                     {lang==="mr" ? "कराड तालुका (जि. सातारा)" : "Karad Taluka (Dist. Satara)"}
                   </div>
                 </div>
@@ -680,11 +679,10 @@ export default function ContactNumbers() {
 
       {/* ── MAIN CONTENT ─────────────────────────────────────────────────── */}
       <main style={{
-        maxWidth:1200, margin:"0 auto",
-        paddingLeft:"max(16px,env(safe-area-inset-left,0px))",
-        paddingRight:"max(16px,env(safe-area-inset-right,0px))",
+        paddingLeft:"max(clamp(16px,2.5vw,32px),env(safe-area-inset-left,0px))",
+        paddingRight:"max(clamp(16px,2.5vw,32px),env(safe-area-inset-right,0px))",
         paddingBlock:"20px 70px",
-      }}>
+      }} className="site-container">
 
         {/* ── Emergency ── */}
         {show("emergency") && (

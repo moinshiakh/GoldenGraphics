@@ -23,7 +23,7 @@ const T = {
   softAmber: "#fef3e2",
   softPurple: "#ede9fe",
   softCyan: "#e0f2fe",
-  font: "'Noto Sans Devanagari','Inter','Segoe UI',system-ui,sans-serif",
+  font: "var(--site-font)",
   shadow: "0 2px 12px rgba(13,34,54,0.10)",
   shadowMd: "0 4px 24px rgba(13,34,54,0.14)",
   shadowLg: "0 8px 40px rgba(13,34,54,0.18)",
@@ -260,11 +260,7 @@ function FeaturedArticle({ article, lang, L }) {
         </div>
 
         {/* Title */}
-        <h2 style={{
-          margin: 0, fontSize: "clamp(1.2rem, 2.5vw, 1.6rem)",
-          fontWeight: 900, color: T.navy, lineHeight: 1.3,
-          fontFamily: T.font,
-        }}>
+        <h2 className="site-section-title" style={{ margin: 0, color: T.navy, fontFamily: T.font }}>
           {article[`title_${lang}`]}
         </h2>
 
@@ -389,20 +385,20 @@ export default function Education() {
       <div style={{
         background: "linear-gradient(135deg, #fff7ed 0%, #ffedd5 55%, #fff7ed 100%)",
         borderBottom: "2px solid #fed7aa",
-        padding: "32px 24px 26px",
+        padding: "32px 0 26px",
       }}>
-        <div style={{ maxWidth: 1200, margin: "0 auto", display: "flex", alignItems: "center", gap: 14 }}>
+        <div className="site-container" style={{ display: "flex", alignItems: "center", gap: 14 }}>
           <div style={{ width: 48, height: 48, borderRadius: "50%", background: "#ffedd5", border: "2px solid #fed7aa", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 26, flexShrink: 0 }}>🎓</div>
           <div>
-            <div style={{ fontWeight: 900, color: "#9a3412", fontSize: "1.3rem", marginBottom: 4, letterSpacing: "0.5px", fontFamily: T.font }}>
+            <div className="site-page-title" style={{ fontWeight: 900, color: "#9a3412", marginBottom: 4, letterSpacing: "0.5px", fontFamily: T.font }}>
               {lang === "mr" ? L.title : L.title}
             </div>
-            <div style={{ color: "#c2410c", fontSize: "0.88rem", lineHeight: 1.6, fontFamily: T.font }}>{L.tagline}</div>
+            <div className="site-page-subtitle" style={{ color: "#c2410c", fontFamily: T.font }}>{L.tagline}</div>
           </div>
         </div>
       </div>
 
-      <main style={{ maxWidth: 1200, margin: "0 auto", padding: "32px 16px 80px" }}>
+      <main className="site-container" style={{ paddingBlock: "32px 80px" }}>
 
         {/* ── Filter pills + Search ── */}
         <div style={{
@@ -470,10 +466,7 @@ export default function Education() {
             marginBottom: 24,
           }}>
             <div style={{ width: 4, height: 28, background: "#EA580C", borderRadius: 2 }} />
-            <h2 style={{
-              margin: 0, fontSize: "1.3rem", fontWeight: 900,
-              color: T.navy, fontFamily: T.font,
-            }}>
+            <h2 className="site-section-title" style={{ margin: 0, color: T.navy, fontFamily: T.font }}>
               {L.moreArticles}
             </h2>
           </div>

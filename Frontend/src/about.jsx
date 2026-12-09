@@ -399,11 +399,11 @@ export default function About() {
       className="about-section"
       style={{
         background: "linear-gradient(160deg, #faf8f3 0%, #f0ede3 100%)",
-        fontFamily: "'Noto Sans Devanagari', 'Inter', sans-serif",
+        fontFamily: "var(--site-font)",
       }}
     >
       <style>{GS}</style>
-      <div style={{ maxWidth: 1280, margin: "0 auto", padding: "44px 32px 36px" }}>
+      <div className="site-container" style={{ paddingTop: 44, paddingBottom: 36 }}>
 
         {/* ── Col-8: My Book (3) + My Article (3) + Book Index (6); Col-4: YouTube ── */}
         <div

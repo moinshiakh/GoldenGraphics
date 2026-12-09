@@ -31,7 +31,7 @@ const T = {
   shadow: "0 1px 4px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04)",
   shadowHov: "0 10px 34px rgba(0,0,0,0.14)",
   radius: 12,
-  font: "'Noto Sans Devanagari','Inter','Segoe UI',system-ui,sans-serif",
+  font: "var(--site-font)",
   serif: "'Playfair Display','Noto Serif Devanagari',Georgia,serif",
 };
 const ACCENT = { bride: { c: T.rose, soft: T.roseSoft, b: T.roseBorder }, groom: { c: T.blue, soft: T.blueSoft, b: T.blueBorder } };
@@ -472,9 +472,9 @@ export default function MarriageProfiles() {
         padding: isMobile ? "22px 14px 20px" : "30px 24px 26px",
         opacity: headerVis ? 1 : 0, transform: headerVis ? "none" : "translateY(-10px)", transition: "opacity .45s ease, transform .45s ease",
       }}>
-        <div style={{ maxWidth: 1180, margin: "0 auto" }}>
-          <h1 style={{ margin: "0 0 8px", color: "#9d174d", fontFamily: T.serif, fontWeight: 700, fontSize: "clamp(1.5rem,4.6vw,2.3rem)", lineHeight: 1.2 }}>{t.title}</h1>
-          <p style={{ margin: "0 0 18px", color: "#be185d", fontSize: "0.86rem", maxWidth: 520, lineHeight: 1.6 }}>{t.sub}</p>
+        <div className="site-container">
+          <h1 className="site-page-title" style={{ margin: "0 0 8px", color: "#9d174d", fontWeight: 700 }}>{t.title}</h1>
+          <p className="site-page-subtitle" style={{ margin: "0 0 18px", color: "#be185d", maxWidth: 520 }}>{t.sub}</p>
           {/* Rights buttons */}
           <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
             {[
@@ -506,7 +506,7 @@ export default function MarriageProfiles() {
         </div>
       </header>
 
-      <main style={{ maxWidth: 1180, margin: "0 auto", padding: isMobile ? "14px 12px 90px" : "24px 24px 90px", display: "flex", flexDirection: "column", gap: 16 }}>
+      <main className="site-container" style={{ paddingBlock: isMobile ? "14px 90px" : "24px 90px", display: "flex", flexDirection: "column", gap: 16 }}>
         <CategoryTabs gender={gender} setGender={selectTab} open={open} setOpen={setOpen} counts={counts} lang={lang} isMobile={isMobile} />
 
         {/* Collapsible region (animated with grid-rows so height is auto) */}

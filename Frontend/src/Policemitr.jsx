@@ -33,7 +33,7 @@ const T = {
   shadow:    "0 1px 4px rgba(10,22,40,0.07), 0 4px 14px rgba(10,22,40,0.05)",
   shadowHov: "0 6px 24px rgba(10,22,40,0.13)",
   radius:    10,
-  font:      "'Noto Sans Devanagari','Noto Sans','Segoe UI',system-ui,sans-serif",
+  font:      "var(--site-font)",
 };
 
 // ── Complaint types (from screenshot) ────────────────────────────────────────
@@ -365,7 +365,7 @@ export default function PoliceMitr() {
         transform: headerVis ? "none" : "translateY(-12px)",
         transition:"opacity 0.45s ease, transform 0.45s ease",
       }}>
-        <div style={{ maxWidth:1100, margin:"0 auto", padding: isMobile ? "18px 14px 16px" : "26px 24px 20px" }}>
+        <div className="site-container" style={{ paddingBlock: isMobile ? "18px 16px" : "26px 20px" }}>
 
           {/* Top row */}
           <div style={{ display:"flex", alignItems:"flex-start", justifyContent:"space-between", gap:10, marginBottom:16 }}>
@@ -382,7 +382,7 @@ export default function PoliceMitr() {
                 <Shield size={isMobile?22:28} color="#0D9488"/>
               </div>
               <div>
-                <h1 style={{ margin:0, color:"#0a3d38", fontWeight:900, fontSize:"clamp(1.15rem,4vw,1.85rem)", letterSpacing:"-0.3px", lineHeight:1.15, fontFamily:T.font }}>
+                <h1 className="site-page-title" style={{ margin:0, color:"#0a3d38", fontWeight:900, letterSpacing:"-0.3px", fontFamily:T.font }}>
                   {L.title}
                 </h1>
                 <p style={{ margin:"4px 0 0", color:"#2a7a72", fontSize:"0.78rem" }}>
@@ -444,7 +444,7 @@ export default function PoliceMitr() {
       </div>
 
       {/* ── Body ── */}
-      <div style={{ maxWidth:1100, margin:"0 auto", padding: isMobile ? "14px 12px 80px" : "22px 24px 80px" }}>
+      <div className="site-container" style={{ paddingBlock: isMobile ? "14px 80px" : "22px 80px" }}>
         <div style={{ display:"grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 340px", gap:18, alignItems:"start" }}>
 
           {/* LEFT — type grid + recent complaints */}
@@ -519,7 +519,7 @@ export default function PoliceMitr() {
           <div style={{
             background:T.card, borderRadius:T.radius, border:`1px solid ${T.border}`,
             overflow:"hidden", boxShadow:T.shadow,
-            position: isMobile ? "static" : "sticky", top:80,
+            position: isMobile ? "static" : "sticky", top:"calc(var(--site-navbar-height) + 16px)",
           }}>
             {/* Panel header — tappable on mobile */}
             <div

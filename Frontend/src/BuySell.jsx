@@ -312,7 +312,7 @@ function SellFormModal({ lang, onClose }) {
       >
         {/* Header */}
         <div style={{ padding: "24px 28px 0", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-          <h2 style={{ margin: 0, fontSize: "1.3rem", fontWeight: 900, color: "#1a1a3e", textAlign: "center", flex: 1 }}>
+          <h2 className="site-section-title" style={{ margin: 0, color: "#1a1a3e", textAlign: "center", flex: 1 }}>
             {lang === "mr" ? "विक्रीसाठी आयटम पोस्ट करा" : "Post Your Item for Sale"}
           </h2>
           <button onClick={onClose} style={{ background: "none", border: "none", cursor: "pointer", padding: 4, marginLeft: 8 }}>
@@ -477,20 +477,20 @@ export default function BuySell() {
   });
 
   return (
-    <div style={{ minHeight: "100vh", background: "#f4f4f6", fontFamily: "'Segoe UI', Arial, sans-serif" }}>
+    <div style={{ minHeight: "100vh", background: "#f4f4f6", fontFamily: "var(--site-font)" }}>
       <Navbar />
 
       {/* ── Hero Banner ── */}
       <div style={{
         background: "linear-gradient(135deg, #f0fdf4 0%, #dcfce7 55%, #f0fdf4 100%)",
         borderBottom: "2px solid #bbf7d0",
-        padding: "40px 24px 48px",
+        padding: "40px 0 48px",
         position: "relative", overflow: "hidden",
       }}>
         <div style={{ position:"absolute", top:-50, right:-50, width:220, height:220, borderRadius:"50%", background:"rgba(22,163,74,0.07)" }} />
         <div style={{ position:"absolute", bottom:-40, left:-40, width:180, height:180, borderRadius:"50%", background:"rgba(22,163,74,0.05)" }} />
 
-        <div style={{ maxWidth:1200, margin:"0 auto", display:"flex", alignItems:"center", justifyContent:"space-between", flexWrap:"wrap", gap:24, position:"relative", zIndex:1 }}>
+        <div className="site-container" style={{ display:"flex", alignItems:"center", justifyContent:"space-between", flexWrap:"wrap", gap:24, position:"relative", zIndex:1 }}>
           {/* Left: text */}
           <div style={{ flex:1, minWidth:260 }}>
             <div style={{
@@ -503,13 +503,12 @@ export default function BuySell() {
                 {lang === "mr" ? "खुशहाल मुशायरा ट्रस्ट" : "Khushhal Mushayra Social Welfare Trust"}
               </span>
             </div>
-            <h1 style={{
-              margin:"0 0 10px", fontSize:"clamp(1.6rem,4vw,2.4rem)", fontWeight:900,
-              color:"#14532d", lineHeight:1.2,
+            <h1 className="site-page-title" style={{
+              margin:"0 0 10px", fontWeight:900, color:"#14532d",
             }}>
               {lang === "mr" ? "खरेदी व विक्री" : "Buy & Sell"}
             </h1>
-            <p style={{ color:"#4b5563", fontSize:"0.95rem", margin:"0 0 22px", maxWidth:480, lineHeight:1.6 }}>
+            <p className="site-page-subtitle" style={{ color:"#4b5563", margin:"0 0 22px", maxWidth:480 }}>
               {lang === "mr"
                 ? "तुमच्या परिसरातील वस्तू खरेदी करा, विका किंवा भाड्याने द्या. विश्वासार्ह व्यासपीठावर हजारो लिस्टिंग."
                 : "Buy, sell or rent items in your locality. Thousands of trusted listings across Maharashtra."}
@@ -566,7 +565,7 @@ export default function BuySell() {
         </div>
       </div>
 
-      <main style={{ maxWidth: 1200, margin: "0 auto", padding: "32px 16px 80px" }}>
+      <main className="site-container" style={{ paddingBlock: "32px 80px" }}>
 
         {/* ── Toggle tabs ── */}
         <div style={{

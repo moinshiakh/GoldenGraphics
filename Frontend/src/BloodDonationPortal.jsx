@@ -233,7 +233,7 @@ function RegisterForm({ t }) {
   const inputStyle = {
     width: "100%", border: "1.5px solid #e5e7eb", borderRadius: 10,
     padding: "10px 14px", fontSize: "0.85rem", outline: "none",
-    fontFamily: "Inter, 'Noto Sans', sans-serif", color: "#1a1a2e",
+    fontFamily: "var(--site-font)", color: "#1a1a2e",
     transition: "border-color 0.2s, box-shadow 0.2s",
     boxSizing: "border-box", background: "#fafafa",
   };
@@ -260,7 +260,7 @@ function RegisterForm({ t }) {
 
   return (
     <div style={{ background: "white", borderRadius: 16, padding: "20px", boxShadow: "0 2px 20px rgba(0,0,0,0.08)" }}>
-      <h2 style={{ fontWeight: 800, fontSize: "1rem", color: "#1a1a2e", marginBottom: 16, letterSpacing: "0.3px", display: "flex", alignItems: "center", gap: 8 }}>
+      <h2 className="site-section-title" style={{ color: "#1a1a2e", marginBottom: 16, letterSpacing: "0.3px", display: "flex", alignItems: "center", gap: 8 }}>
         <Droplets size={18} color="#e53e3e" />
         {t.registerTitle}
       </h2>
@@ -308,7 +308,7 @@ function RegisterForm({ t }) {
             letterSpacing: "0.8px", cursor: loading ? "not-allowed" : "pointer",
             transition: "transform 0.2s, box-shadow 0.2s",
             boxShadow: loading ? "none" : "0 4px 16px rgba(229,62,62,0.4)",
-            fontFamily: "Inter, sans-serif", whiteSpace: "nowrap",
+            fontFamily: "var(--site-font)", whiteSpace: "nowrap",
           }}
           onMouseEnter={e => { if (!loading) e.currentTarget.style.transform = "scale(1.04)"; }}
           onMouseLeave={e => { e.currentTarget.style.transform = "scale(1)"; }}
@@ -340,26 +340,26 @@ export default function BloodDonationPortal() {
   const availableDonors = DONORS.filter(d => d.available).slice(0, 9);
 
   return (
-    <div style={{ minHeight: "100vh", background: "#f2f3f7", fontFamily: "Inter, 'Noto Sans', sans-serif" }}>
+    <div style={{ minHeight: "100vh", background: "#f2f3f7", fontFamily: "var(--site-font)" }}>
       <Navbar />
 
       {/* ── Banner ── */}
       <div style={{
         background: "linear-gradient(135deg, #fdf2f8 0%, #fce7f3 55%, #fdf2f8 100%)",
         borderBottom: "2px solid #f9a8d4",
-        padding: "32px 24px 26px",
+        padding: "32px 0 26px",
         animation: "slideDown 0.5s ease",
       }}>
-        <div style={{ maxWidth: 1200, margin: "0 auto", display: "flex", alignItems: "center", gap: 14 }}>
+        <div className="site-container" style={{ display: "flex", alignItems: "center", gap: 14 }}>
           <Droplets size={36} color="#E91E8C" style={{ flexShrink: 0 }} />
           <div>
-            <div style={{ fontWeight: 900, color: "#831843", fontSize: "1.3rem", marginBottom: 4, letterSpacing: "0.5px" }}>{t.bannerTitle}</div>
-            <div style={{ color: "#9d174d", fontSize: "0.88rem", lineHeight: 1.6 }}>{t.bannerDesc}</div>
+            <div className="site-page-title" style={{ fontWeight: 900, color: "#831843", marginBottom: 4, letterSpacing: "0.5px" }}>{t.bannerTitle}</div>
+            <div className="site-page-subtitle" style={{ color: "#9d174d" }}>{t.bannerDesc}</div>
           </div>
         </div>
       </div>
 
-      <main style={{ maxWidth: 1200, margin: "0 auto", padding: "24px 16px 40px" }}>
+      <main className="site-container" style={{ paddingBlock: "24px 40px" }}>
         <RegisterForm t={t} />
 
         <div className="mid-grid" style={{ display: "grid", gap: 16, marginTop: 16, alignItems: "start" }}>
@@ -370,7 +370,7 @@ export default function BloodDonationPortal() {
                 style={{
                   width: "100%", border: "1.5px solid #e5e7eb", borderRadius: 30,
                   padding: "10px 16px 10px 40px", fontSize: "0.85rem", outline: "none",
-                  fontFamily: "Inter, sans-serif", color: "#333", boxSizing: "border-box",
+                  fontFamily: "var(--site-font)", color: "#333", boxSizing: "border-box",
                   transition: "border-color 0.2s, box-shadow 0.2s", background: "#fafafa",
                 }}
                 placeholder={t.searchPh}
@@ -426,7 +426,7 @@ export default function BloodDonationPortal() {
 
         <div style={{ marginTop: 20 }}>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 14 }}>
-            <h2 style={{ fontWeight: 800, fontSize: "1rem", color: "#1a1a2e", margin: 0 }}>
+            <h2 className="site-section-title" style={{ color: "#1a1a2e", margin: 0 }}>
               {t.allDonors}
               <span style={{ color: "#aaa", fontWeight: 500, fontSize: "0.82rem", marginLeft: 8 }}>({filtered.length})</span>
             </h2>

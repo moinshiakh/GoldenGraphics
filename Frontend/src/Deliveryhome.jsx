@@ -21,7 +21,7 @@ const T = {
   blue:         "#1d4ed8",
   purple:       "#7c3aed",
   teal:         "#0891b2",
-  font:         "'Noto Sans Devanagari','Inter','Segoe UI',system-ui,sans-serif",
+  font:         "var(--site-font)",
 };
 
 /* ─── Global CSS ─────────────────────────────────────────────────────────── */
@@ -560,10 +560,10 @@ function HeroBanner({ lang }) {
   useEffect(()=>{ const t=setInterval(()=>setSlide(s=>(s+1)%slides.length),4500); return()=>clearInterval(t); },[]);
   const s = slides[slide];
   return (
-    <div style={{ background:s.bg, borderRadius:0, padding:"36px 20px 32px", position:"relative", overflow:"hidden", transition:"background .6s ease" }}>
+    <div style={{ background:s.bg, borderRadius:0, padding:"36px 0 32px", position:"relative", overflow:"hidden", transition:"background .6s ease" }}>
       <div style={{ position:"absolute",top:-80,right:-60,width:300,height:300,borderRadius:"50%",background:"rgba(255,255,255,.06)",pointerEvents:"none" }}/>
       <div style={{ position:"absolute",bottom:-60,left:-60,width:200,height:200,borderRadius:"50%",background:"rgba(255,255,255,.04)",pointerEvents:"none" }}/>
-      <div style={{ maxWidth:1180, margin:"0 auto", position:"relative", zIndex:1, display:"flex", alignItems:"center", justifyContent:"space-between", gap:20 }}>
+      <div className="site-container" style={{ position:"relative", zIndex:1, display:"flex", alignItems:"center", justifyContent:"space-between", gap:20 }}>
         <div style={{ flex:1 }}>
           <div style={{ display:"inline-flex", alignItems:"center", gap:7, background:"rgba(255,255,255,.12)", borderRadius:20, padding:"4px 13px", border:"1px solid rgba(255,255,255,.2)", marginBottom:14, backdropFilter:"blur(6px)" }}>
             <span style={{ fontSize:13 }}>🛍️</span>
@@ -571,10 +571,10 @@ function HeroBanner({ lang }) {
               {lang==="mr"?"खुशहाल मुशायरा · महाराष्ट्र":"Khushal Mushayra · Maharashtra"}
             </span>
           </div>
-          <h1 style={{ margin:"0 0 8px", fontSize:"clamp(1.4rem,4vw,2.4rem)", fontWeight:900, color:"#fff", lineHeight:1.15 }}>
+          <h1 className="site-page-title" style={{ margin:"0 0 8px", fontWeight:900, color:"#fff" }}>
             {lang==="mr"?s.head_mr:s.head_en}
           </h1>
-          <p style={{ color:"rgba(255,255,255,.7)", fontSize:"clamp(.8rem,1.8vw,.95rem)", margin:"0 0 22px" }}>
+          <p className="site-page-subtitle" style={{ color:"rgba(255,255,255,.7)", margin:"0 0 22px" }}>
             {lang==="mr"?s.sub_mr:s.sub_en}
           </p>
           <div style={{ display:"flex", gap:10, flexWrap:"wrap" }}>
@@ -623,7 +623,7 @@ function HeroBanner({ lang }) {
 function MainCatGrid({ lang, onSelect }) {
   return (
     <div style={{ background:"#fff", borderBottom:`1px solid ${T.border}`, padding:"16px 0" }}>
-      <div style={{ maxWidth:1180, margin:"0 auto", padding:"0 16px" }}>
+      <div className="site-container">
         <div className="main-cats" style={{ display:"grid", gridTemplateColumns:"repeat(6,1fr)", gap:12 }}>
           {MAIN_CATS.map((cat,i)=>(
             <FadeIn key={cat.key} delay={i*.05}>
@@ -668,7 +668,7 @@ function StatsBar({ lang }) {
   ];
   return (
     <div style={{ background:"#fff", borderTop:`1px solid ${T.border}`, borderBottom:`1px solid ${T.border}`, padding:"16px 0" }}>
-      <div style={{ maxWidth:1180, margin:"0 auto", padding:"0 16px" }}>
+      <div className="site-container">
         <div className="stats-row" style={{ display:"grid", gridTemplateColumns:"repeat(4,1fr)", gap:12 }}>
           {stats.map((s,i)=>(
             <FadeIn key={i} delay={i*.06}>
@@ -818,7 +818,7 @@ export default function DeliveryHome() {
       </div>
 
       {/* Main content */}
-      <div style={{ maxWidth:1180, margin:"0 auto", padding:"24px 16px 60px" }}>
+      <div className="site-container" style={{ paddingBlock:"24px 60px" }}>
 
         {/* Promo banners */}
         <FadeIn>
@@ -841,14 +841,14 @@ export default function DeliveryHome() {
       </div>
 
       {/* Footer CTA */}
-      <section style={{ background:`linear-gradient(135deg,${T.navy} 0%,#1a3a5c 50%,${T.greenDk} 100%)`, padding:"36px 20px" }}>
+      <section style={{ background:`linear-gradient(135deg,${T.navy} 0%,#1a3a5c 50%,${T.greenDk} 100%)`, padding:"36px 0" }}>
         <Tricolor h={4}/>
-        <div style={{ maxWidth:900, margin:"0 auto", textAlign:"center", padding:"28px 0 10px" }}>
+        <div className="site-container" style={{ textAlign:"center", paddingBlock:"28px 10px" }}>
           <div style={{ fontSize:48, marginBottom:12, animation:"float 3s ease-in-out infinite" }}>🌙</div>
-          <h2 style={{ color:"#fff", fontWeight:900, fontSize:"clamp(1.3rem,4vw,2rem)", margin:"0 0 8px" }}>
+          <h2 className="site-section-title" style={{ color:"#fff", margin:"0 0 8px" }}>
             {lang==="mr"?"KM Mart सोबत जोडा":"Join KM Mart Today"}
           </h2>
-          <p style={{ color:"rgba(255,255,255,.65)", fontSize:14, margin:"0 0 24px", maxWidth:520, marginLeft:"auto", marginRight:"auto" }}>
+          <p className="site-page-subtitle" style={{ color:"rgba(255,255,255,.65)", margin:"0 auto 24px", maxWidth:520 }}>
             {lang==="mr"
               ? "समाजाच्या प्रगतीसाठी, स्थानिक व्यापार आणि रोजगारासाठी एकत्र येऊया।"
               : "Together for community progress, local trade, and employment in Maharashtra."}
