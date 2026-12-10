@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { useState, useEffect } from 'react'
 import { useLang } from './useLang'
-import logoSrc from './assets/Kushhal Muashra NGO Crest (1).png'
+import logoSrc from './assets/logo.jpeg'
 
 const USEFUL_LINK_ROUTES = {
   // English
@@ -132,7 +132,7 @@ export default function Footer() {
                 alt="Khushhal Muaashara Trust"
                 style={{
                   width: 54, height: 54, borderRadius: "50%", objectFit: "cover",
-                  border: "2px solid rgba(201,146,42,0.55)",
+                  
                   boxShadow: "0 2px 10px rgba(201,146,42,0.22)",
                   background: "#fff", flexShrink: 0,
                 }}

@@ -366,7 +366,21 @@ export default function About() {
       }}
     >
       <style>{GS}</style>
-      <div className="site-container" style={{ paddingTop: 44, paddingBottom: 36 }}>
+      <div className="site-container" style={{ paddingTop: 24, paddingBottom: 16 }}>
+        <div className="flex items-center gap-3 justify-center mb-6">
+          <span className="flex-1 max-w-20 h-px bg-gradient-to-r from-transparent via-red-400 to-red-500" />
+          <div className="flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-red-500 shadow-sm shadow-red-300" />
+            <h2
+              className="site-section-title tracking-tight text-gray-800"
+              style={{ fontFamily: "var(--site-font)" }}
+            >
+              {isEnglish ? "About Us" : "आमच्याबद्दल"}
+            </h2>
+            <span className="w-2 h-2 rounded-full bg-red-500 shadow-sm shadow-red-300" />
+          </div>
+          <span className="flex-1 max-w-20 h-px bg-gradient-to-l from-transparent via-red-400 to-red-500" />
+        </div>
 
         {/* ── Col-8: My Book (3) + My Article (3) + Book Index (6); Col-4: YouTube ── */}
         <div

@@ -353,7 +353,7 @@ export default function BloodDonationPortal() {
         <div className="site-container" style={{ display: "flex", alignItems: "center", gap: 14 }}>
           <Droplets size={36} color="#E91E8C" style={{ flexShrink: 0 }} />
           <div>
-            <div className="site-page-title" style={{ fontWeight: 900, color: "#831843", marginBottom: 4, letterSpacing: "0.5px" }}>{t.bannerTitle}</div>
+            <div className="site-page-title" style={{ fontWeight: 600, fontSize: "clamp(1.25rem, 2vw, 1.75rem)", lineHeight: 1.25, color: "#831843", marginBottom: 4, letterSpacing: "0.25px" }}>{t.bannerTitle}</div>
             <div className="site-page-subtitle" style={{ color: "#9d174d" }}>{t.bannerDesc}</div>
           </div>
         </div>
@@ -418,7 +418,7 @@ export default function BloodDonationPortal() {
                 {availableDonors.length} {t.active}
               </span>
             </div>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 8 }}>
+            <div className="mini-donor-grid">
               {availableDonors.map(donor => <MiniDonorCard key={donor.id} donor={donor} />)}
             </div>
           </div>
@@ -509,6 +509,9 @@ export default function BloodDonationPortal() {
         @media (max-width: 480px) { .reg-grid { grid-template-columns: 1fr; } }
         .mid-grid { grid-template-columns: 1fr 340px; }
         @media (max-width: 900px) { .mid-grid { grid-template-columns: 1fr; } }
+        .mid-grid > * { min-width: 0; }
+        .mini-donor-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+        @media (max-width: 540px) { .mini-donor-grid { grid-template-columns: 1fr; } }
         .donor-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
         @media (max-width: 900px) { .donor-grid { grid-template-columns: repeat(2, 1fr); } }
         @media (max-width: 540px) { .donor-grid { grid-template-columns: 1fr; } }

@@ -269,11 +269,19 @@ export default function News() {
   return (
     <>
       <style>{GS}</style>
-      <section id="initiatives" className="gallery-root" style={{ background: "linear-gradient(160deg, #f4f1eb 0%, #ede8db 100%)", padding: "48px 0", fontFamily: "var(--site-font)" }}>
+      <section id="initiatives" className="gallery-root" style={{ background: "linear-gradient(160deg, #f4f1eb 0%, #ede8db 100%)", padding: "24px 0 24px", fontFamily: "var(--site-font)" }}>
         <div className="site-container">
-          <h2 className="site-section-title" style={{ margin: "0 0 26px", color: "#1a1a1a", textAlign: "center" }}>
-            {isEn ? "Gallery & Initiatives" : "गॅलरी आणि उपक्रम"}
-          </h2>
+          <div className="flex items-center gap-3 justify-center mb-10">
+            <span className="flex-1 max-w-20 h-px bg-gradient-to-r from-transparent via-red-400 to-red-500" />
+            <div className="flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-red-500 shadow-sm shadow-red-300" />
+              <h2 className="site-section-title tracking-tight text-gray-800">
+                {isEn ? "Gallery & Initiatives" : "गॅलरी आणि उपक्रम"}
+              </h2>
+              <span className="w-2 h-2 rounded-full bg-red-500 shadow-sm shadow-red-300" />
+            </div>
+            <span className="flex-1 max-w-20 h-px bg-gradient-to-l from-transparent via-red-400 to-red-500" />
+          </div>
 
           <div className="gi-grid">
             <section className="gi-panel" aria-label={isEn ? "Completed programmes" : "आयोजित कार्यक्रम"} onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>

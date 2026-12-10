@@ -72,8 +72,14 @@ body{margin:0;font-family:${T.font};background:${T.bg};}
   .hero-cols{flex-direction:column!important;}
   .footer-cols{flex-direction:column!important;gap:24px!important;}
   .hide-mobile{display:none!important;}
-  .stats-row{grid-template-columns:repeat(2,1fr)!important;}
-  .main-cats{grid-template-columns:repeat(3,1fr)!important;}
+  .promo-grid{grid-template-columns:minmax(0,1fr)!important;}
+  .stats-row{grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+  .stats-row>*{min-width:0;}
+  .stats-card{min-width:0;gap:8px!important;padding:10px 12px!important;}
+  .stats-copy{min-width:0;overflow-wrap:anywhere;}
+  .main-cats{grid-template-columns:repeat(3,minmax(0,1fr))!important;}
+  .main-cats>*{min-width:0;}
+  .main-cats .cat-tab{min-width:0;}
 }
 @media(min-width:721px){.hide-desktop{display:none!important;}}
 `;
@@ -678,12 +684,12 @@ function StatsBar({ lang }) {
                 borderRadius:14, padding:"14px 16px",
                 boxShadow:"0 2px 8px rgba(0,0,0,.04)",
                 transition:"transform .2s",
-              }}
+              }} className="stats-card"
                 onMouseEnter={e=>e.currentTarget.style.transform="translateY(-2px)"}
                 onMouseLeave={e=>e.currentTarget.style.transform="translateY(0)"}
               >
                 <div style={{ fontSize:28 }}>{s.icon}</div>
-                <div>
+                <div className="stats-copy">
                   <div style={{ fontWeight:900, fontSize:20, color:s.color, lineHeight:1 }}>{s.val}</div>
                   <div style={{ fontSize:11, color:T.muted, marginTop:2 }}>{lang==="mr"?s.mr:s.en}</div>
                 </div>
@@ -710,7 +716,7 @@ function PromoBanners({ lang }) {
       sub_en:"Reach 10,000+ customers", sub_mr:"10,000+ ग्राहकांपर्यंत पोहोचा" },
   ];
   return (
-    <div style={{ display:"grid", gridTemplateColumns:"repeat(3,1fr)", gap:12 }}>
+    <div className="promo-grid" style={{ display:"grid", gridTemplateColumns:"repeat(3,1fr)", gap:12 }}>
       {banners.map((b,i)=>(
         <FadeIn key={i} delay={i*.07}>
           <div style={{

@@ -120,7 +120,7 @@ export default function Home() {
       {/* ═══════════════════════════════════════
           HERO
       ═══════════════════════════════════════ */}
-      <div className="site-header-frame pt-4 pb-10 md:pt-6 md:pb-14 lg:pt-8 lg:pb-16">
+      <div className="site-header-frame pt-4 pb-4 md:pt-6 md:pb-6 lg:pt-8 lg:pb-8">
         <BusinessCard />
 
         {/* ── Quick link cards (commented-out section — kept as-is) ── */}

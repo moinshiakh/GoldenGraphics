@@ -174,6 +174,11 @@ const KEYFRAMES = `
 @keyframes fadeUp { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:translateY(0)} }
 @keyframes shimmer { 0%{background-position:200% center} 100%{background-position:-200% center} }
 * { box-sizing: border-box; }
+@media (max-width: 640px) {
+  .edu-featured { grid-template-columns: minmax(0, 1fr) !important; }
+  .edu-featured-image { min-height: 220px !important; }
+  .edu-featured-copy { padding: 24px 20px !important; }
+}
 `;
 
 /* ── FadeIn wrapper ── */
@@ -226,11 +231,12 @@ function FeaturedArticle({ article, lang, L }) {
       transition: "box-shadow 0.22s ease",
       marginBottom: 40,
     }}
+      className="edu-featured"
       onMouseEnter={() => setHov(true)}
       onMouseLeave={() => setHov(false)}
     >
       {/* Left: image */}
-      <div style={{ position: "relative", overflow: "hidden", minHeight: 380 }}>
+      <div className="edu-featured-image" style={{ position: "relative", overflow: "hidden", minHeight: 380 }}>
         <img
           src={article.image}
           alt={article[`title_${lang}`]}
@@ -246,7 +252,7 @@ function FeaturedArticle({ article, lang, L }) {
       </div>
 
       {/* Right: content */}
-      <div style={{ padding: "36px 40px", display: "flex", flexDirection: "column", justifyContent: "center", gap: 16 }}>
+      <div className="edu-featured-copy" style={{ padding: "36px 40px", display: "flex", flexDirection: "column", justifyContent: "center", gap: 16 }}>
         {/* Date + read time */}
         <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 6, color: "#888", fontSize: "0.82rem" }}>
@@ -481,7 +487,7 @@ export default function Education() {
           ) : (
             <div style={{
               display: "grid",
-              gridTemplateColumns: "repeat(auto-fill, minmax(320px, 1fr))",
+              gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 320px), 1fr))",
               gap: 24,
             }}>
               {filtered.map((article, i) => (

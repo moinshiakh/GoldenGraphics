@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { useNavigate } from "react-router-dom";
 import { useLang } from "./useLang";
-import logoSrc from "./assets/Kushhal Muashra NGO Crest (1).png";
+import logoSrc from "./assets/logo.jpeg";
 
 /* ── Design tokens ──────────────────────────────────────────────────────── */
 const T = {
@@ -362,13 +362,13 @@ export default function Navbar() {
         .nb-ham { display: none !important; }
 
         /* Nav item hover */
-        .nb-link { transition: background 0.18s, color 0.18s; }
+        .nb-link { transition: background 0.18s, color 0.18s; font-size: var(--site-font-nav) !important; }
         .nb-link:hover:not(.nb-active) { background: rgba(255,255,255,0.12) !important; color: #fff !important; }
         .nb-link:hover:not(.nb-active) .nb-icon { color: ${T.goldLt} !important; }
         .nb-join-cta {
           display: flex; align-items: center; gap: 8px; margin-left: auto;
           padding: 0 12px; border-radius: 20px; color: #fff;
-          font-size: 0.84rem; font-weight: 700; white-space: nowrap;
+          font-size: var(--site-font-nav); font-weight: 700; white-space: nowrap;
           text-decoration: none; transition: background 0.18s;
         }
         .nb-join-cta:hover { background: rgba(255,255,255,0.12); }
@@ -386,30 +386,34 @@ export default function Navbar() {
           .nb-ham         { display: flex !important; }
           .nb-nav-bar     { display: none !important; }
           .nb-topcontact  { display: none !important; }
-          .nb-topsocials  { display: none !important; }
+          .nb-topsocials  { display: flex !important; order: 2; gap: 3px !important; margin-left: auto; }
           .nb-topdonate   { display: none !important; }
-          .nb-top-inner   { padding: 0 16px !important; gap: 8px !important; min-height: 72px !important; }
-          .nb-brand       { min-width: 0 !important; flex-shrink: 1 !important; gap: 10px !important; }
-          .nb-brand-copy  { min-width: 0; overflow: hidden; }
+          .nb-top-inner   { padding: 8px 16px !important; gap: 6px !important; min-height: 0 !important; flex-wrap: wrap; }
+          .nb-brand-logo  { order: 1; }
+          .nb-language    { order: 3; max-width: 76px; }
+          .nb-ham         { order: 4; width: 38px !important; height: 38px !important; }
+          .nb-brand-copy  { order: 5; flex: 0 0 100% !important; width: 100%; min-width: 0; height: auto !important; overflow: visible; }
           .nb-brand-seal  { width: 58px !important; height: 58px !important; }
           .nb-brand-seal-img { width: 50px !important; height: 50px !important; }
           .nb-brand-name  { font-size: clamp(0.9rem, 4vw, 1.15rem) !important; }
           .nb-brand-subtitle { font-size: 0.65rem !important; }
           .nb-brand-tagline { font-size: 0.55rem !important; white-space: normal !important; }
-          .nb-language    { max-width: 76px; }
-          .nb-ham         { width: 38px !important; height: 38px !important; }
+          .nb-topsocials a > button { width: 28px !important; height: 28px !important; }
         }
         @media (max-width: 380px) {
           .nb-brand-seal { width: 52px !important; height: 52px !important; }
           .nb-brand-seal-img { width: 44px !important; height: 44px !important; }
+          .nb-topsocials { gap: 2px !important; }
+          .nb-topsocials a > button { width: 24px !important; height: 24px !important; }
           .nb-language { max-width: 68px; padding: 0 4px !important; }
+          .nb-ham { width: 32px !important; height: 32px !important; }
         }
         @media (min-width: 768px) and (max-width: 960px) {
           .nb-topcontact  { display: none !important; }
           .nb-topsocials  { display: none !important; }
         }
         @media (min-width: 768px) and (max-width: 1100px) {
-          .nb-link { padding: 0 10px !important; font-size: 0.84rem !important; }
+          .nb-link { padding: 0 10px !important; font-size: var(--site-font-nav) !important; }
           .nb-link .nb-icon { width:17px !important; height:17px !important; }
         }
         @media (max-width: 900px) {
@@ -435,13 +439,13 @@ export default function Navbar() {
           <div className="site-container nb-top-inner" style={{ display:"flex", alignItems:"center", gap:16, minHeight:110 }}>
 
             {/* Logo + Brand */}
-            <a href="#home" className="nb-brand" style={{ display:"flex", alignItems:"center", alignSelf:"stretch", gap:16, flex:"1 1 0", minWidth:0, textDecoration:"none" }}>
+            <a href="#home" className="nb-brand-logo" style={{ display:"flex", alignItems:"center", flexShrink:0, textDecoration:"none" }}>
               <div style={{ position:"relative", flexShrink:0 }}>
                 <div className="nb-brand-seal" style={{
                   width:85, height:85, borderRadius:"50%",
-                  background:`conic-gradient(${T.gold}, #f5e08a, ${T.gold}, #a06810, ${T.gold})`,
+                  
                   display:"flex", alignItems:"center", justifyContent:"center",
-                  boxShadow:"0 3px 14px rgba(201,146,42,0.4)",
+                  
                 }}>
                   <img className="nb-brand-seal-img" src={logoSrc} alt="Logo" style={{
                     width:75, height:75, borderRadius:"50%", objectFit:"cover",
@@ -449,7 +453,8 @@ export default function Navbar() {
                   }} onError={e => { e.currentTarget.style.display="none"; }}/>
                 </div>
               </div>
-              <div className="nb-brand-copy" style={{ display:"flex", flex:1, minWidth:0, height:"100%", flexDirection:"column", justifyContent:"center", alignItems:"center", textAlign:"center" }}>
+            </a>
+            <a href="#home" className="nb-brand-copy" style={{ display:"flex", flex:1, minWidth:0, height:"100%", flexDirection:"column", justifyContent:"center", alignItems:"center", textAlign:"center", textDecoration:"none" }}>
                 <div className="nb-brand-name" style={{ color:T.green, fontWeight:900, fontSize:"clamp(1.5rem,2.5vw,1.9rem)", lineHeight:1.15, letterSpacing:"0.2px" }}>
                   {isEn ? "Khushhaal Muaashara" : "खुशहाल मुआशरा (सुसंपन्न समाज)"}
                 </div>
@@ -468,7 +473,6 @@ export default function Navbar() {
                 }}>
                   {isEn ? "Social Welfare & Charitable Trust, Maharashtra" : "सोशल वेलफेअर & चॅरिटेबल ट्रस्ट, महाराष्ट्र"}
                 </div>
-              </div>
             </a>
 
             {/* Contact chips */}
