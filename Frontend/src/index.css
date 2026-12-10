@@ -3,7 +3,7 @@
 :root {
   --site-font: "Noto Sans Devanagari", "Inter", "Segoe UI", sans-serif;
   --site-container-width: 1280px;
-  --site-navbar-height: 138px;
+  --site-navbar-height: 152px;
   --site-section-title-size: clamp(1.25rem, 2vw, 1.5rem);
   --site-body-size: 1rem;
   --site-page-title-size: clamp(2rem, 3.2vw, 2.75rem);
@@ -18,6 +18,16 @@
   max-width: var(--site-container-width);
   margin-inline: auto;
   padding-inline: clamp(16px, 2.5vw, 32px);
+}
+
+.site-header-frame {
+  width: calc(100% - clamp(32px, 5vw, 64px));
+  max-width: calc(var(--site-container-width) - 64px);
+  margin-inline: auto;
+}
+
+.nb-nav-bar {
+  border-radius: 16px;
 }
 
 .site-section-title {

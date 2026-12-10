@@ -1,5 +1,3 @@
-import React from "react";
-import { useLang } from "./useLang";
 import businessImgDesktop from "./assets/banner-2.png";
 import businessImgMobile from "./assets/banner-2_Mobile.png";
 
@@ -35,12 +33,6 @@ const ArrowRight = () => (
   </svg>
 );
 
-const CallIcon = () => (
-  <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4 shrink-0">
-    <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
-  </svg>
-);
-
 const PinIcon = () => (
   <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4 shrink-0">
     <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" />
@@ -60,34 +52,6 @@ const StarIcon = () => (
 );
 
 // ---------- Data ----------
-const HADEES = [
-  {
-    mr: "\"खरेच, अल्लाहाने तुमच्यासाठी दीन सोपा केला आहे, कठीण केला नाही.\"",
-    en: "\"Indeed, Allah has made religion easy for you, not difficult.\"",
-    ref: "सहीह बुखारी: 39",
-  },
-  {
-    mr: "\"तुमच्यापैकी सर्वोत्तम तो आहे जो आपल्या कुटुंबासाठी सर्वोत्तम आहे.\"",
-    en: "\"The best of you is he who is best to his family.\"",
-    ref: "तिर्मिजी: 3895",
-  },
-  {
-    mr: "\"स्मित हास्य हे सदकाचा एक प्रकार आहे.\"",
-    en: "\"A smile in the face of your brother is charity.\"",
-    ref: "तिर्मिजी: 1956",
-  },
-  {
-    mr: "\"जो माणूस दयाळू नाही त्याला दयाळूपणा दिला जात नाही.\"",
-    en: "\"He who is not merciful to others will not be treated mercifully.\"",
-    ref: "बुखारी: 6013",
-  },
-  {
-    mr: "\"चांगले बोलावे किंवा गप्प राहावे — हीच खरी अक्कल.\"",
-    en: "\"Speak good or remain silent — this is true wisdom.\"",
-    ref: "बुखारी: 6018",
-  },
-];
-
 const quickLinks = [
   {
     icon: <BloodIcon />,
@@ -127,54 +91,6 @@ const quickLinks = [
   },
 ];
 
-// ---------- Hadees Ticker ----------
-function HadeesTicker({ isEnglish }) {
-  const items = [...HADEES, ...HADEES];
-  return (
-    <div className="hadees-ticker-wrap w-full overflow-hidden"
-      style={{
-        background: "#404040",
-        borderBottom: "1px solid #444",
-      }}
-    >
-      <div className="flex items-stretch" style={{ minHeight: 44 }}>
-        {/* Scrolling strip only */}
-        <div className="flex-1 overflow-hidden relative">
-          <div className="hadees-ticker-inner flex items-center h-full">
-            {items.map((h, i) => (
-              <span
-                key={i}
-                className="inline-flex items-center gap-3 whitespace-nowrap"
-                style={{
-                  padding: "0 32px",
-                  color: "rgba(255,255,255,0.88)",
-                  fontSize: "16px",
-                  fontFamily: "var(--site-font)",
-                }}
-              >
-                <span style={{ color: "#d4af37", fontSize: "16px" }}>✦</span>
-                {isEnglish ? h.en : h.mr}
-                <span
-                  className="font-bold"
-                  style={{
-                    color: "#d4af37", fontSize: "16px",
-                    background: "rgba(212,175,55,0.14)",
-                    border: "1px solid rgba(212,175,55,0.28)",
-                    borderRadius: 20, padding: "1px 9px",
-                  }}
-                >
-                  {h.ref}
-                </span>
-                <span style={{ color: "rgba(212,175,55,0.3)" }}>◆</span>
-              </span>
-            ))}
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 // ---------- Business Advertising Banner (responsive) ----------
 function BusinessCard() {
   return (
@@ -194,9 +110,6 @@ function BusinessCard() {
 
 // ---------- Main Home ----------
 export default function Home() {
-  const { lang } = useLang();
-  const isEnglish = lang === "en";
-
   return (
     <section
       id="home"
@@ -205,69 +118,10 @@ export default function Home() {
     >
 
       {/* ═══════════════════════════════════════
-          HADEES MARQUEE TICKER — sits at top
-      ═══════════════════════════════════════ */}
-      <HadeesTicker isEnglish={isEnglish} />
-
-      {/* ═══════════════════════════════════════
           HERO
       ═══════════════════════════════════════ */}
-      <div className="site-container py-10 md:py-14 lg:py-16">
-        <div className="home-hero-grid grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-
-          {/* ── LEFT: Text ── */}
-          <div className="home-hero-copy flex flex-col gap-5 justify-center order-1 lg:col-span-4">
-            <div>
-              <h1 className="site-page-title home-title text-gray-900" style={{ fontWeight: 700 }}>
-                {isEnglish ? "Come together," : "एकत्र येऊया,"}
-              </h1>
-              <h1
-                className="site-page-title home-title"
-                style={{ color: "#e91e8c", fontWeight: 600 }}
-              >
-                {isEnglish ? "Let's build a stronger society!" : "समाज घडवूया!"}
-              </h1>
-            </div>
-
-            {/* Divider */}
-            <div className="flex items-center gap-2 w-36">
-              <div
-                className="h-0.5 flex-1 rounded-full"
-                style={{ background: "linear-gradient(to right, #e91e8c, #f97316)" }}
-              />
-              <div className="w-2 h-2 rounded-full bg-pink-500" />
-              <div
-                className="h-0.5 flex-1 rounded-full"
-                style={{ background: "linear-gradient(to left, #e91e8c, #f97316)" }}
-              />
-            </div>
-
-            <p className="text-gray-700 leading-relaxed text-base lg:text-lg max-w-md" style={{ fontWeight: 400 }}>
-              {isEnglish
-                ? "We are committed to education, healthcare, employment, women's empowerment, and social unity. Together, let's create a brighter future."
-                : "शिक्षण, आरोग्य, रोजगार, महिला सशक्तीकरण आणि सामाजिक एकतेसाठी आम्ही कटिबद्ध आहोत. चला, एकत्र येऊन उज्ज्वल भविष्य घडवूया."}
-            </p>
-
-            <div className="flex flex-wrap gap-2 pt-1">
-              <button className="cta-gradient flex items-center gap-1.5 font-bold text-white px-5 py-2.5 rounded-full shadow-lg text-sm whitespace-nowrap" style={{ fontWeight: 700 }}>
-                <CallIcon />
-                {isEnglish ? "Contact the helpline" : "हेल्पलाईनशी संपर्क करा"}
-              </button>
-
-              <button className="cta-outline relative overflow-hidden font-bold px-5 py-2.5 rounded-full text-sm whitespace-nowrap" style={{ fontWeight: 600 }}>
-                <span className="relative z-10 flex items-center gap-1.5">
-                  {isEnglish ? "Explore services" : "सेवा एक्सप्लोर करा"} <ArrowRight />
-                </span>
-              </button>
-            </div>
-          </div>
-
-          {/* ── RIGHT: Business card full width ── */}
-          <div className="home-hero-business order-2 w-full lg:col-span-8">
-            <BusinessCard />
-          </div>
-
-        </div>
+      <div className="site-header-frame pt-4 pb-10 md:pt-6 md:pb-14 lg:pt-8 lg:pb-16">
+        <BusinessCard />
 
         {/* ── Quick link cards (commented-out section — kept as-is) ── */}
         {/* <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-8">
@@ -291,25 +145,6 @@ export default function Home() {
       </div>
 
       <style>{`
-        /* Hadees ticker animation */
-        @keyframes marqueeFlow {
-          0%   { transform: translateX(0); }
-          100% { transform: translateX(-50%); }
-        }
-        .hadees-ticker-inner {
-          display: inline-flex;
-          white-space: nowrap;
-          animation: marqueeFlow 90s linear infinite;
-        }
-        .hadees-ticker-wrap:hover .hadees-ticker-inner {
-          animation-play-state: paused;
-        }
-        .hadees-more-btn:hover {
-          background: rgba(212,175,55,0.22) !important;
-          color: #f5e17a !important;
-          transform: translateY(-1px);
-        }
-
         /* Business card shimmer */
         @keyframes shimmer {
           0%   { background-position: -600px 0; }
@@ -333,42 +168,6 @@ export default function Home() {
         .biz-phone { transition: color 0.18s ease; }
         .biz-phone:hover { color: #facc15 !important; }
 
-        /* Primary helpline CTA */
-        .cta-gradient {
-          background-image: linear-gradient(135deg, #f97316, #e91e8c, #f97316);
-          background-size: 200% 100%;
-          background-position: 0% 0%;
-          border: none;
-          cursor: pointer;
-          transition: background-position 0.5s ease, transform 0.22s ease, box-shadow 0.22s ease;
-        }
-        .cta-gradient:hover {
-          background-position: 100% 0%;
-          transform: translateY(-2px) scale(1.03);
-          box-shadow: 0 8px 28px rgba(233,30,140,0.4);
-        }
-
-        /* Secondary outline CTA */
-        .cta-outline {
-          border: 2px solid #e91e8c;
-          color: #e91e8c;
-          background: transparent;
-          cursor: pointer;
-          transition: color 0.25s ease, transform 0.22s ease;
-        }
-        .cta-outline::before {
-          content: "";
-          position: absolute;
-          inset: 0;
-          background: linear-gradient(135deg, #e91e8c, #f97316);
-          transform: translateX(-101%);
-          transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
-          z-index: 0;
-          border-radius: inherit;
-        }
-        .cta-outline:hover::before { transform: translateX(0); }
-        .cta-outline:hover { color: #fff; transform: translateY(-2px); }
-
         /* Promo card lift */
         .promo-card { transition: transform 0.32s ease, box-shadow 0.32s ease; }
         .promo-card:hover {
@@ -377,24 +176,6 @@ export default function Home() {
         }
         .promo-card .bg-cover { transition: transform 0.6s ease; }
         .promo-card:hover .bg-cover { transform: scale(1.07); }
-
-        .home-title {
-          font-size: clamp(2rem, 3.2vw, 2.75rem);
-          line-height: 1.2;
-        }
-
-        .home-hero-copy > p {
-          font-size: var(--site-body-size);
-        }
-
-        @media (max-width: 767px) {
-          .home-hero-grid { grid-template-columns: minmax(0, 1fr); }
-          .home-hero-copy,
-          .home-hero-business { min-width: 0; width: 100%; }
-          .home-hero-business .promo-card,
-          .home-hero-business picture,
-          .home-hero-business img { width: 100%; max-width: 100%; }
-        }
 
         /* Circular booking badge */
         .badge-cta {
@@ -424,11 +205,8 @@ export default function Home() {
         }
 
         @media (prefers-reduced-motion: reduce) {
-          .hadees-ticker-inner,
           .biz-shimmer,
           .live-dot,
-          .cta-gradient,
-          .cta-outline::before,
           .promo-card,
           .badge-cta,
           .quick-link-card { transition: none !important; animation: none !important; }

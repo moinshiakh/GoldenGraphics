@@ -33,6 +33,7 @@ import About    from './about';
 import Services from './services';
 import News     from './news';
 import Cta      from './cta';
+import GoogleReviews from './GoogleReviews';
 
 // ── Portal Pages (lazy — loaded only when navigated to) ──
 const BloodDonationPortal = lazy(() => import('./BloodDonationPortal'));
@@ -78,6 +79,7 @@ function MainSite() {
       <About />
       <News />
       <Cta />
+      <GoogleReviews />
       <Footer />
     </>
   );

@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import { useLang } from "./useLang";
 
 import img1 from "./assets/News - 1.jpeg";
@@ -43,89 +43,48 @@ const UPCOMING_EVENTS = [
 ];
 
 const GS = `
-  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Inter:wght@500;600;700;800&display=swap');
-
+  @keyframes galleryFadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
   .gallery-root * { box-sizing: border-box; }
-
-  @keyframes galleryFadeIn {
-    from { opacity: 0; transform: scale(1.03); }
-    to   { opacity: 1; transform: scale(1); }
-  }
-  @keyframes progressBar {
-    from { width: 0%; }
-    to   { width: 100%; }
-  }
-  @keyframes descFadeIn {
-    from { opacity: 0; transform: translateY(8px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-
-  .gallery-img-enter { animation: galleryFadeIn 0.5s cubic-bezier(.4,0,.2,1) both; }
-  .gallery-desc-enter { animation: descFadeIn 0.4s ease 0.1s both; }
-
-  .gallery-nav-btn {
-    width: 42px; height: 42px;
-    border-radius: 50%;
-    border: none;
-    cursor: pointer;
-    display: flex; align-items: center; justify-content: center;
-    transition: transform 0.18s, opacity 0.18s, background 0.18s;
-    flex-shrink: 0;
-  }
-  .gallery-nav-btn:hover { transform: scale(1.1); }
-  .gallery-nav-btn:active { transform: scale(0.93); }
-
-  .gallery-dot {
-    height: 7px; border-radius: 4px;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    border: none;
-    padding: 0;
-  }
-  .gallery-dot.active { width: 28px; }
-  .gallery-dot:not(.active) { width: 7px; opacity: 0.4; }
-  .gallery-dot:hover:not(.active) { opacity: 0.72; }
-
-  .gallery-thumb {
-    width: 56px; height: 42px;
-    border-radius: 7px;
-    object-fit: cover;
-    cursor: pointer;
-    border: 2.5px solid transparent;
-    transition: all 0.22s;
-    flex-shrink: 0;
-    opacity: 0.55;
-  }
-  .gallery-thumb.active { opacity: 1; transform: scale(1.07); }
-  .gallery-thumb:hover:not(.active) { opacity: 0.82; }
-
-  .progress-bar-track {
-    width: 100%; height: 3px;
-    background: rgba(0,0,0,0.08);
-    border-radius: 2px;
-    overflow: hidden;
-  }
-  .progress-bar-fill {
-    height: 100%; border-radius: 2px;
-  }
-
-  .event-item:hover { background: #f0ede6 !important; }
-
-  /* ── Responsive ── */
-  @media (max-width: 900px) {
-    .gi-grid { grid-template-columns: 1fr !important; }
-    .gi-upcoming { order: 2; }
-  }
-  @media (max-width: 768px) {
-    .gallery-img-col { height: 260px !important; }
-    .gallery-title   { font-size: 16px !important; }
-    .gallery-desc    { font-size: 13px !important; }
-    .gallery-thumbs  { display: none !important; }
-    .gallery-controls-row { flex-wrap: wrap; gap: 10px !important; }
-  }
-  @media (max-width: 480px) {
-    .gallery-img-col { height: 220px !important; }
-  }
+  .gi-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 22px; align-items: stretch; }
+  .gi-panel { min-width: 0; min-height: 490px; border: 1px solid rgba(20, 63, 32, .1); border-radius: 22px; background: #fff; box-shadow: 0 12px 32px rgba(37, 45, 28, .11); overflow: hidden; }
+  .gi-panel-header { min-height: 74px; padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+  .gi-past-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; padding: 18px; }
+  .gi-past-card { display: flex; min-width: 0; flex-direction: column; overflow: hidden; border: 1px solid #e8e8e2; border-radius: 14px; background: #fff; color: #20231f; text-align: left; font: inherit; cursor: pointer; transition: transform .2s ease, box-shadow .2s ease; animation: galleryFadeIn .35s ease both; }
+  .gi-past-card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,.12); }
+  .gi-past-card:focus-visible, .gi-event-card:focus-visible, .gi-control:focus-visible, .gi-dot:focus-visible, .gi-modal-close:focus-visible { outline: 3px solid #e87722; outline-offset: 3px; }
+  .gi-past-image { display: block; width: 100%; height: 190px; object-fit: cover; background: #eee; }
+  .gi-past-copy { display: flex; min-height: 170px; flex: 1; flex-direction: column; padding: 13px 14px 15px; }
+  .gi-past-date { margin-bottom: 8px; color: #6b716b; font-size: .8rem; font-weight: 700; }
+  .gi-past-title { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; color: #272b27; font-size: .98rem; font-weight: 800; line-height: 1.55; }
+  .gi-read-more { margin-top: auto; padding-top: 12px; color: #176334; font-size: .82rem; font-weight: 800; }
+  .gi-controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 18px 17px; }
+  .gi-control { display: inline-flex; width: 38px; height: 38px; align-items: center; justify-content: center; border: 1px solid #dfe5df; border-radius: 50%; background: #fff; color: #174e2b; cursor: pointer; }
+  .gi-control:hover { background: #edf5ee; }
+  .gi-dots { display: flex; align-items: center; gap: 7px; }
+  .gi-dot { width: 9px; height: 9px; padding: 0; border: 0; border-radius: 99px; background: #c7cec7; cursor: pointer; }
+  .gi-dot.active { width: 24px; background: #176334; }
+  .gi-event-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 18px; }
+  .gi-event-card { display: flex; min-height: 178px; flex-direction: column; align-items: flex-start; padding: 16px 13px; border: 1px solid #eceee8; border-radius: 14px; background: #fff; color: #1d241e; text-align: left; font: inherit; cursor: pointer; transition: border-color .2s, background .2s, transform .2s; }
+  .gi-event-card:hover { transform: translateY(-2px); border-color: #b7d0bc; background: #f7faf6; }
+  .gi-event-icon { margin-bottom: 12px; font-size: 30px; line-height: 1; }
+  .gi-event-title { font-size: .93rem; font-weight: 800; line-height: 1.55; }
+  .gi-event-date, .gi-event-place { margin-top: 10px; color: #525c53; font-size: .79rem; font-weight: 700; line-height: 1.45; }
+  .gi-event-place { margin-top: 5px; color: #737b73; font-weight: 500; }
+  .gi-modal-backdrop { position: fixed; z-index: 10000; inset: 0; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(15, 23, 18, .66); }
+  .gi-modal { position: relative; width: min(520px, 100%); max-height: min(85vh, 760px); overflow-y: auto; border-radius: 20px; background: #fff; box-shadow: 0 24px 80px rgba(0,0,0,.3); }
+  .gi-modal--landscape { display: grid; width: min(920px, 100%); grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); align-items: stretch; }
+  .gi-modal-image { display: block; width: 100%; max-height: min(50vh, 420px); object-fit: contain; background: #f3f4f1; }
+  .gi-modal--landscape .gi-modal-image { height: 100%; max-height: min(75vh, 600px); }
+  .gi-modal-copy { padding: 24px 26px 28px; }
+  .gi-modal--landscape .gi-modal-copy { align-self: center; }
+  .gi-modal-title { margin: 0 42px 10px 0; color: #1d241e; font-size: 1.25rem; font-weight: 800; line-height: 1.55; }
+  .gi-modal-meta { margin: 0 0 16px; color: #5b665c; font-size: .9rem; font-weight: 700; line-height: 1.6; }
+  .gi-modal-copy p { margin: 0 0 10px; color: #454d46; font-size: 1rem; line-height: 1.8; }
+  .gi-modal-close { position: absolute; z-index: 1; top: 12px; right: 12px; display: grid; width: 40px; height: 40px; place-items: center; border: 0; border-radius: 50%; background: #fff; color: #202820; box-shadow: 0 2px 12px rgba(0,0,0,.2); font-size: 24px; cursor: pointer; }
+  @media (max-width: 1050px) { .gi-grid { grid-template-columns: 1fr; } .gi-panel { min-height: 0; } }
+  @media (max-width: 680px) { .gi-past-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 14px; } .gi-past-card:last-child { display: none; } .gi-past-image { height: 160px; } .gi-past-copy { min-height: 155px; padding: 11px; } .gi-event-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; padding: 14px; } .gi-event-card { min-height: 165px; padding: 13px 11px; } }
+  @media (max-width: 680px) { .gi-modal--landscape { display: flex; flex-direction: column; } .gi-modal--landscape .gi-modal-image { height: auto; max-height: min(48vh, 360px); } }
+  @media (max-width: 440px) { .gi-past-grid, .gi-event-grid { grid-template-columns: 1fr; } .gi-past-card:not(:first-child) { display: none; } .gi-past-image { height: 205px; } .gi-event-card { min-height: 140px; } .gi-panel-header { padding: 14px; } .gi-controls { padding-inline: 14px; } .gi-modal-copy { padding: 20px; } }
 `;
 
 const slides = [
@@ -277,341 +236,134 @@ export default function News() {
   const { lang } = useLang();
   const isEn = lang === "en";
   const [current, setCurrent] = useState(0);
-  const [animKey, setAnimKey] = useState(0);
   const [paused, setPaused] = useState(false);
-  const [progressKey, setProgressKey] = useState(0);
-  const timerRef = useRef(null);
+  const [selectedDetail, setSelectedDetail] = useState(null);
+  const [modalImageOrientation, setModalImageOrientation] = useState(null);
 
-  const goTo = (idx) => {
-    if (idx === current) return;
-    setCurrent(idx);
-    setAnimKey(k => k + 1);
-    setProgressKey(k => k + 1);
+  const goTo = (index) => setCurrent((index + slides.length) % slides.length);
+  const goNext = () => goTo(current + 1);
+  const goPrev = () => goTo(current - 1);
+  const openDetail = (detail) => {
+    setModalImageOrientation(null);
+    setSelectedDetail(detail);
   };
 
-  const goNext = () => goTo((current + 1) % slides.length);
-  const goPrev = () => goTo((current - 1 + slides.length) % slides.length);
+  useEffect(() => {
+    if (paused || selectedDetail) return undefined;
+    const timer = window.setTimeout(() => setCurrent((index) => (index + 1) % slides.length), AUTO_INTERVAL);
+    return () => window.clearTimeout(timer);
+  }, [current, paused, selectedDetail]);
 
   useEffect(() => {
-    if (paused) return;
-    timerRef.current = setTimeout(goNext, AUTO_INTERVAL);
-    return () => clearTimeout(timerRef.current);
-  }, [current, paused]);
+    if (!selectedDetail) return undefined;
+    const closeOnEscape = (event) => {
+      if (event.key === "Escape") setSelectedDetail(null);
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [selectedDetail]);
 
-  const slide = slides[current];
-  const C = slide.tagColor;
+  const visibleSlides = [0, 1, 2].map((offset) => slides[(current + offset) % slides.length]);
+  const eventIcons = ["🩺", "⚙️", "🧹", "📚", "🤝"];
 
   return (
     <>
       <style>{GS}</style>
-      <section
-        id="initiatives"
-        className="gallery-root"
-        style={{
-          background: "linear-gradient(160deg, #f4f1eb 0%, #ede8db 100%)",
-          padding: "48px 0",
-          fontFamily: "var(--site-font)",
-        }}
-      >
+      <section id="initiatives" className="gallery-root" style={{ background: "linear-gradient(160deg, #f4f1eb 0%, #ede8db 100%)", padding: "48px 0", fontFamily: "var(--site-font)" }}>
         <div className="site-container">
+          <h2 className="site-section-title" style={{ margin: "0 0 26px", color: "#1a1a1a", textAlign: "center" }}>
+            {isEn ? "Gallery & Initiatives" : "गॅलरी आणि उपक्रम"}
+          </h2>
 
-          {/* ── Section heading ── */}
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 12, marginBottom: 32 }}>
-            <div style={{ height: 2, width: 60, background: `linear-gradient(90deg, transparent, ${C})` }} />
-            <div style={{ width: 8, height: 8, borderRadius: "50%", background: C, flexShrink: 0 }} />
-            <h2 className="site-section-title" style={{ margin: 0, color: "#1a1a1a", whiteSpace: "nowrap" }}>
-              {isEn ? "Gallery & Initiatives" : "गॅलरी आणि उपक्रम"}
-            </h2>
-            <div style={{ width: 8, height: 8, borderRadius: "50%", background: C, flexShrink: 0 }} />
-            <div style={{ height: 2, width: 60, background: `linear-gradient(90deg, ${C}, transparent)` }} />
-          </div>
-
-          {/* ── 2fr / 1fr grid — align stretch so both columns match height ── */}
-          <div
-            className="gi-grid"
-            style={{ display: "grid", gridTemplateColumns: "2fr 1fr", gap: 24, alignItems: "stretch" }}
-          >
-
-            {/* ══════════════════════════════
-                col-8 — Gallery card
-            ══════════════════════════════ */}
-            <div
-              onMouseEnter={() => setPaused(true)}
-              onMouseLeave={() => setPaused(false)}
-              style={{
-                borderRadius: 24,
-                overflow: "hidden",
-                boxShadow: "0 8px 48px rgba(0,0,0,0.14)",
-                background: "#fff",
-                display: "flex",
-                flexDirection: "column",
-              }}
-            >
-              {/* ── Full-width image ── */}
-              <div
-                className="gallery-img-col"
-                style={{
-                  width: "100%",
-                  height: 420,
-                  position: "relative",
-                  overflow: "hidden",
-                  background: "#111",
-                  flexShrink: 0,
-                }}
-              >
-                <img
-                  key={animKey}
-                  src={slide.img}
-                  alt={isEn ? slide.titleEn : slide.title}
-                  className="gallery-img-enter"
-                  style={{
-                    width: "100%", height: "100%",
-                    objectFit: "cover",
-                    display: "block",
-                    position: "absolute", inset: 0,
-                  }}
-                />
-                {/* Gradient overlay */}
-                <div style={{
-                  position: "absolute", inset: 0,
-                  background: "linear-gradient(to top, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.1) 55%, transparent 100%)",
-                  pointerEvents: "none",
-                }} />
-                {/* Tag pill — top left */}
-                <div style={{
-                  position: "absolute", top: 16, left: 16,
-                  background: C,
-                  borderRadius: 20, padding: "5px 16px",
-                  fontSize: 12, fontWeight: 700, color: "#fff",
-                  letterSpacing: "0.4px",
-                }}>
-                  {isEn ? slide.tagEn : slide.tag}
-                </div>
-                {/* Counter — top right */}
-                <div style={{
-                  position: "absolute", top: 16, right: 16,
-                  background: "rgba(0,0,0,0.5)",
-                  borderRadius: 20, padding: "4px 12px",
-                  fontSize: 12, color: "#fff", fontWeight: 600,
-                  backdropFilter: "blur(4px)",
-                }}>
-                  {current + 1} / {slides.length}
-                </div>
-                {/* Date — bottom left */}
-                <div style={{
-                  position: "absolute", bottom: 16, left: 16,
-                  background: "rgba(255,255,255,0.9)",
-                  borderRadius: 10, padding: "5px 14px",
-                  fontSize: 12, fontWeight: 700, color: "#333",
-                  backdropFilter: "blur(6px)",
-                }}>
-                  📅 {isEn ? slide.dateEn : slide.date}
-                </div>
-                {/* Prev / Next arrows over image */}
-                <button
-                  className="gallery-nav-btn"
-                  onClick={goPrev}
-                  style={{
-                    position: "absolute", left: 14, top: "50%", transform: "translateY(-50%)",
-                    background: "rgba(255,255,255,0.88)", color: "#333",
-                    backdropFilter: "blur(4px)",
-                  }}
-                >
-                  <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
-                    <path d="M15.41 16.59L10.83 12l4.58-4.59L14 6l-6 6 6 6z"/>
-                  </svg>
-                </button>
-                <button
-                  className="gallery-nav-btn"
-                  onClick={goNext}
-                  style={{
-                    position: "absolute", right: 14, top: "50%", transform: "translateY(-50%)",
-                    background: C, color: "#fff",
-                  }}
-                >
-                  <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
-                    <path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/>
-                  </svg>
-                </button>
-              </div>
-
-              {/* ── Info panel below image ── */}
-              <div
-                style={{
-                  flex: 1,
-                  display: "flex",
-                  flexDirection: "column",
-                  padding: "24px 28px 22px",
-                }}
-              >
-                {/* Title */}
-                <h3
-                  key={animKey + "-title"}
-                  className="gallery-title gallery-desc-enter"
-                  style={{
-                    margin: "0 0 16px",
-                    fontSize: 20,
-                    fontWeight: 800,
-                    color: "#111",
-                    lineHeight: 1.4,
-                  }}
-                >
-                  {isEn ? slide.titleEn : slide.title}
+          <div className="gi-grid">
+            <section className="gi-panel" aria-label={isEn ? "Completed programmes" : "आयोजित कार्यक्रम"} onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+              <header className="gi-panel-header" style={{ background: "linear-gradient(110deg, #14552d, #0d3d22)" }}>
+                <h3 style={{ margin: 0, color: "#fff", fontSize: "1.08rem", fontWeight: 800, lineHeight: 1.5 }}>
+                  {isEn ? "Completed Programmes" : "आयोजित कार्यक्रम"}
                 </h3>
-
-                {/* Description as paragraph */}
-                <p
-                  key={animKey + "-desc"}
-                  className="gallery-desc gallery-desc-enter"
-                  style={{
-                    margin: 0,
-                    flex: 1,
-                    fontSize: 14.5,
-                    color: "#555",
-                    lineHeight: 1.85,
-                  }}
-                >
-                  {(isEn ? slide.descEn : slide.desc).join(" ")}
-                </p>
-
-                {/* ── Controls row ── */}
-                <div style={{ marginTop: 20 }}>
-                  {/* Progress bar */}
-                  <div className="progress-bar-track">
-                    <div
-                      key={progressKey + "-" + current}
-                      className="progress-bar-fill"
-                      style={{
-                        background: C,
-                        animation: paused ? "none" : `progressBar ${AUTO_INTERVAL}ms linear forwards`,
-                        width: paused ? "0%" : undefined,
-                      }}
-                    />
-                  </div>
-
-                  {/* Thumbnails + dots row */}
-                  <div
-                    className="gallery-controls-row"
-                    style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: 14, gap: 12 }}
-                  >
-                    {/* Thumbnails */}
-                    <div className="gallery-thumbs" style={{ display: "flex", gap: 7 }}>
-                      {slides.map((s, i) => (
-                        <img
-                          key={i}
-                          src={s.img}
-                          alt=""
-                          className={`gallery-thumb ${i === current ? "active" : ""}`}
-                          onClick={() => goTo(i)}
-                          style={{ borderColor: i === current ? C : "transparent" }}
-                        />
-                      ))}
-                    </div>
-
-                    {/* Dots */}
-                    <div style={{ display: "flex", gap: 6, alignItems: "center" }}>
-                      {slides.map((_, i) => (
-                        <button
-                          key={i}
-                          className={`gallery-dot ${i === current ? "active" : ""}`}
-                          onClick={() => goTo(i)}
-                          style={{ background: i === current ? C : "#bbb", cursor: "pointer" }}
-                        />
-                      ))}
-                    </div>
-                  </div>
-                </div>
+                <span style={{ color: "#e5f1e7", fontSize: ".83rem", fontWeight: 700, whiteSpace: "nowrap" }}>
+                  {isEn ? "Past events" : "मागील कार्यक्रम"}
+                </span>
+              </header>
+              <div className="gi-past-grid" aria-live="polite">
+                {visibleSlides.map((item, offset) => {
+                  const slideIndex = (current + offset) % slides.length;
+                  return (
+                    <button className="gi-past-card" type="button" key={`${slideIndex}-${current}`} onClick={() => openDetail({ type: "slide", item })} aria-label={`${isEn ? "Read about" : "माहिती वाचा"}: ${isEn ? item.titleEn : item.title}`}>
+                      <img className="gi-past-image" src={item.img} alt={isEn ? item.titleEn : item.title} loading="lazy" />
+                      <span className="gi-past-copy">
+                        <span className="gi-past-date">{isEn ? item.dateEn : item.date}</span>
+                        <span className="gi-past-title">{isEn ? item.titleEn : item.title}</span>
+                        <span className="gi-read-more">{isEn ? "Read more →" : "अधिक वाचा →"}</span>
+                      </span>
+                    </button>
+                  );
+                })}
               </div>
-            </div>{/* end col-8 */}
-
-            {/* ══════════════════════════════
-                col-4 — Upcoming Events (unchanged)
-            ══════════════════════════════ */}
-            <div
-              className="gi-upcoming"
-              style={{
-                borderRadius: 20,
-                background: "#fff",
-                boxShadow: "0 4px 24px rgba(0,0,0,0.10)",
-                overflow: "hidden",
-                display: "flex",
-                flexDirection: "column",
-              }}
-            >
-              {/* Header */}
-              <div style={{
-                background: "linear-gradient(135deg, #1a5c2e, #143f20)",
-                padding: "18px 20px",
-                flexShrink: 0,
-              }}>
-                <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                  <span style={{ fontSize: 20 }}>📅</span>
-                  <div>
-                    <div style={{ fontWeight: 800, fontSize: "1rem", color: "#fff" }}>
-                      {isEn ? "Upcoming Events" : "आगामी कार्यक्रम"}
-                    </div>
-                    <div style={{ fontSize: "0.72rem", color: "rgba(255,255,255,0.7)", marginTop: 2 }}>
-                      {isEn ? "Stay updated with our activities" : "आमच्या उपक्रमांशी जोडलेले राहा"}
-                    </div>
-                  </div>
+              <div className="gi-controls">
+                <button className="gi-control" type="button" onClick={goPrev} aria-label={isEn ? "Previous programmes" : "मागील कार्यक्रम"}>
+                  <span aria-hidden="true">‹</span>
+                </button>
+                <div className="gi-dots" aria-label={isEn ? "Choose programme page" : "कार्यक्रम निवडा"}>
+                  {slides.map((item, index) => (
+                    <button key={index} className={`gi-dot${index === current ? " active" : ""}`} type="button" onClick={() => goTo(index)} aria-label={`${isEn ? "Show programme" : "कार्यक्रम दाखवा"} ${index + 1}`} aria-current={index === current ? "true" : undefined} />
+                  ))}
                 </div>
+                <button className="gi-control" type="button" onClick={goNext} aria-label={isEn ? "Next programmes" : "पुढील कार्यक्रम"}>
+                  <span aria-hidden="true">›</span>
+                </button>
               </div>
+            </section>
 
-              {/* Events list — flex: 1 so it fills remaining height */}
-              <div style={{ padding: "8px 0", flex: 1, overflowY: "auto" }}>
-                {UPCOMING_EVENTS.map((ev, i) => (
-                  <div key={i} className="event-item" style={{
-                    padding: "14px 18px",
-                    borderBottom: i < UPCOMING_EVENTS.length - 1 ? "1px solid #f0ede6" : "none",
-                    cursor: "pointer",
-                    transition: "background 0.15s",
-                  }}>
-                    <div style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
-                      <div style={{
-                        width: 44, height: 44, borderRadius: 10, flexShrink: 0,
-                        background: ev.color + "18",
-                        border: `1.5px solid ${ev.color}40`,
-                        display: "flex", flexDirection: "column",
-                        alignItems: "center", justifyContent: "center",
-                      }}>
-                        <span style={{ fontSize: 11, fontWeight: 800, color: ev.color, lineHeight: 1 }}>
-                          {(isEn ? ev.dateEn : ev.date).split(" ")[0]}
-                        </span>
-                        <span style={{ fontSize: 9, color: ev.color, opacity: 0.8 }}>
-                          {(isEn ? ev.dateEn : ev.date).split(" ").slice(1).join(" ")}
-                        </span>
-                      </div>
-                      <div style={{ flex: 1, minWidth: 0 }}>
-                        <div style={{ fontWeight: 700, fontSize: "0.82rem", color: "#1a1a1a", lineHeight: 1.35, marginBottom: 4 }}>
-                          {isEn ? ev.titleEn : ev.title}
-                        </div>
-                        <div style={{ display: "flex", alignItems: "center", gap: 4, fontSize: "0.72rem", color: "#777" }}>
-                          <span>📍</span>
-                          <span>{isEn ? ev.placeEn : ev.place}</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
+            <section className="gi-panel" aria-label={isEn ? "Upcoming events" : "आगामी कार्यक्रम"}>
+              <header className="gi-panel-header" style={{ background: "linear-gradient(110deg, #9f1239, #780c2a)" }}>
+                <h3 style={{ margin: 0, color: "#fff", fontSize: "1.08rem", fontWeight: 800, lineHeight: 1.5 }}>
+                  {isEn ? "Upcoming Events" : "आगामी कार्यक्रम"}
+                </h3>
+                <span style={{ color: "#ffe4ea", fontSize: ".83rem", fontWeight: 700, whiteSpace: "nowrap" }}>
+                  {isEn ? "Join us" : "आमच्यासोबत सहभागी व्हा"}
+                </span>
+              </header>
+              <div className="gi-event-grid">
+                {UPCOMING_EVENTS.map((event, index) => (
+                  <button className="gi-event-card" key={`${event.date}-${event.title}`} type="button" onClick={() => openDetail({ type: "event", item: event, index })}>
+                    <span className="gi-event-icon" aria-hidden="true">{eventIcons[index % eventIcons.length]}</span>
+                    <span className="gi-event-title">{isEn ? event.titleEn : event.title}</span>
+                    <span className="gi-event-date">▣ &nbsp;{isEn ? event.dateEn : event.date}</span>
+                    <span className="gi-event-place">⌖ &nbsp;{isEn ? event.placeEn : event.place}</span>
+                  </button>
                 ))}
               </div>
-
-              {/* Footer CTA */}
-              <div style={{ padding: "12px 18px", borderTop: "1px solid #f0ede6", background: "#fafaf8", flexShrink: 0 }}>
-                <button style={{
-                  width: "100%", padding: "10px", borderRadius: 10,
-                  background: "linear-gradient(135deg, #1a5c2e, #143f20)",
-                  border: "none", color: "#fff", fontWeight: 700,
-                  fontSize: "0.82rem", cursor: "pointer",
-                  fontFamily: "var(--site-font)",
-                }}>
-                  {isEn ? "View All Events →" : "सर्व कार्यक्रम पहा →"}
-                </button>
-              </div>
-            </div>{/* end col-4 */}
-
-          </div>{/* end grid */}
+            </section>
+          </div>
         </div>
       </section>
+
+      {selectedDetail && (
+        <div className="gi-modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelectedDetail(null); }}>
+          <div className={`gi-modal${modalImageOrientation === "landscape" ? " gi-modal--landscape" : ""}`} role="dialog" aria-modal="true" aria-labelledby="gi-modal-title">
+            <button className="gi-modal-close" type="button" onClick={() => setSelectedDetail(null)} aria-label={isEn ? "Close details" : "माहिती बंद करा"}>×</button>
+            {selectedDetail.type === "slide" && <img className="gi-modal-image" src={selectedDetail.item.img} alt="" onLoad={(event) => setModalImageOrientation(event.currentTarget.naturalWidth >= event.currentTarget.naturalHeight ? "landscape" : "portrait")} />}
+            <div className="gi-modal-copy">
+              <h3 className="gi-modal-title" id="gi-modal-title">
+                {selectedDetail.type === "slide"
+                  ? (isEn ? selectedDetail.item.titleEn : selectedDetail.item.title)
+                  : (isEn ? selectedDetail.item.titleEn : selectedDetail.item.title)}
+              </h3>
+              <div className="gi-modal-meta">
+                {selectedDetail.type === "slide"
+                  ? `${isEn ? selectedDetail.item.dateEn : selectedDetail.item.date} · ${isEn ? selectedDetail.item.tagEn : selectedDetail.item.tag}`
+                  : `${isEn ? selectedDetail.item.dateEn : selectedDetail.item.date} · ${isEn ? selectedDetail.item.placeEn : selectedDetail.item.place}`}
+              </div>
+              {selectedDetail.type === "slide"
+                ? <p>{(isEn ? selectedDetail.item.descEn : selectedDetail.item.desc).slice(0, 2).join(" ")}</p>
+                : <p>{isEn
+                  ? `${selectedDetail.item.titleEn} is scheduled for ${selectedDetail.item.dateEn} in ${selectedDetail.item.placeEn}. Contact the Trust for participation and programme details.`
+                  : `${selectedDetail.item.title} ${selectedDetail.item.date} रोजी ${selectedDetail.item.place} येथे आयोजित केला आहे. सहभाग आणि कार्यक्रमाच्या माहितीसाठी ट्रस्टशी संपर्क साधा.`}</p>}
+            </div>
+          </div>
+        </div>
+      )}
     </>
   );
 }

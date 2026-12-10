@@ -157,39 +157,6 @@ const GS = `
   }
 
 
-  /* Google Reviews bar */
-  .about-reviews-bar {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 16px;
-    background: #fff;
-    border-radius: 16px;
-    border: 1.5px solid #e5e0d4;
-    padding: 14px 24px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
-  }
-
-  .review-write-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    border: 2px solid #1a6b3a;
-    color: #1a6b3a;
-    background: transparent;
-    border-radius: 30px;
-    padding: 9px 20px;
-    font-weight: 700;
-    font-size: 0.88rem;
-    text-decoration: none;
-    transition: background 0.2s, color 0.2s;
-    cursor: pointer;
-    font-family: inherit;
-  }
-  .review-write-btn:hover {
-    background: #1a6b3a;
-    color: #fff;
-  }
 
   /* Fade-in CTA button */
   .learn-more-btn {
@@ -261,30 +228,31 @@ const GS = `
   }
 
   /* Book Index embedded directly inside its Col-6 grid card */
-  .book-index-panel { height:420px; min-height:420px; background:#050706; color:#f4f5f4; display:flex; flex-direction:column; overflow:hidden; border-radius:20px; font-family:'Noto Sans Devanagari',Inter,sans-serif; }
-  .book-index-head { flex:0 0 auto; background:linear-gradient(135deg,#092d25,#123f34); padding:12px 14px 11px; border-bottom:1px solid rgba(255,255,255,.08); }
-  .book-index-brand { display:flex;align-items:center;gap:8px;color:#e8d6a1;font-size:10px;font-weight:700; }
-  .book-index-brand-icon { width:25px;height:25px;border-radius:6px;background:#d5bd79;color:#17352c;display:grid;place-items:center;font-size:15px; }
-  .book-index-title-row { display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px; }
-  .book-index-title { margin:0;font-size:19px;font-weight:800;color:#fff; }
-  .book-index-tag { color:#38a875;font-size:9px;font-weight:700;letter-spacing:.5px; }
-  .book-index-subtitle { margin:3px 0 9px;color:#d4e0da;font-size:11px; }
-  .book-index-search-wrap { display:flex;align-items:center;gap:8px;background:#fff;border-radius:10px;padding:6px 9px;color:#66736d; }
-  .book-index-search { min-width:0;width:100%;border:0;outline:0;background:#303030;color:#fff;border-radius:24px;padding:8px 12px;font:inherit;font-size:10px; }
-  .book-index-content { padding:11px 10px 12px; overflow-y:auto; flex:1; min-height:0; }
-  .book-index-section-title { display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;font-size:11px;font-weight:800; }
-  .book-index-count { background:#242626;color:#e9ecea;border-radius:20px;padding:3px 7px;font-size:9px;white-space:nowrap; }
-  .book-index-subjects { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px; }
-  .book-index-subject { position:relative;text-align:left;min-width:0;min-height:78px;padding:9px 10px;background:#050706;border:1px solid #292d2b;border-radius:9px;color:#f4f4f4;cursor:pointer;transition:border-color .2s,background .2s; }
-  .book-index-subject:hover { border-color:#287a5b;background:#0b1511; }
-  .book-index-subject-icon { display:block;color:#398b6a;font-size:14px;margin-bottom:5px; }
-  .book-index-subject-arrow { position:absolute;right:9px;top:8px;color:#cbd2ce;font-size:11px; }
-  .book-index-subject-name { display:block;font-size:11px;font-weight:700;margin-bottom:4px;line-height:1.35; }
-  .book-index-subject-topics { color:#b8c0bc;font-size:9px; }
-  .book-index-back { border:1px solid #39775e;background:transparent;color:#cce4d7;border-radius:20px;padding:5px 10px;cursor:pointer;font:inherit;font-size:10px;margin-bottom:10px; }
+  .book-index-panel { height:420px; min-height:420px; background:#f8fbf8; color:#26352a; display:flex; flex-direction:column; overflow:hidden; border:1px solid #e5eee7; border-radius:20px; font-family:'Noto Sans Devanagari',Inter,sans-serif; }
+  .book-index-head { flex:0 0 auto; background:#eff6f0; padding:10px 12px 9px; border-bottom:1px solid #e1ebe3; }
+  .book-index-brand { display:flex;align-items:center;gap:8px;color:#58715e;font-size:10px;font-weight:700; }
+  .book-index-brand-icon { width:25px;height:25px;border-radius:6px;background:#deebdf;color:#43664b;display:grid;place-items:center;font-size:15px; }
+  .book-index-title-row { display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:7px; }
+  .book-index-title { margin:0;font-size:19px;font-weight:800;color:#23482d; }
+  .book-index-tag { color:#6f9877;font-size:9px;font-weight:700;letter-spacing:.5px; }
+  .book-index-subtitle { margin:3px 0 6px;color:#66766a;font-size:11px; }
+  .book-index-search-wrap { display:flex;align-items:center;gap:8px;background:transparent;border-radius:10px;padding:0;color:#66736d; }
+  .book-index-search { min-width:0;width:100%;border:1px solid #dce7de;outline:0;background:#fff;color:#2d3b30;border-radius:9px;padding:7px 10px;font:inherit;font-size:10px;transition:border-color .2s,box-shadow .2s; }
+  .book-index-search:focus { border-color:#83ad8a;box-shadow:0 0 0 2px rgba(131,173,138,.16); }
+  .book-index-content { padding:8px 8px 6px; overflow-y:auto; flex:1; min-height:0; }
+  .book-index-section-title { display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;font-size:11px;font-weight:800; }
+  .book-index-count { background:#e9f1ea;color:#526c57;border-radius:20px;padding:3px 7px;font-size:9px;white-space:nowrap; }
+  .book-index-subjects { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px; }
+  .book-index-subject { position:relative;text-align:left;min-width:0;min-height:74px;padding:7px 8px;background:#fff;border:1px solid #e2eae3;border-radius:9px;color:#29392d;cursor:pointer;transition:border-color .2s,background .2s; }
+  .book-index-subject:hover { border-color:#82ad89;background:#f4f9f4; }
+  .book-index-subject-icon { display:block;color:#72977a;font-size:14px;margin-bottom:3px; }
+  .book-index-subject-arrow { position:absolute;right:9px;top:8px;color:#87968a;font-size:11px; }
+  .book-index-subject-name { display:block;font-size:11px;font-weight:700;margin-bottom:2px;line-height:1.35; }
+  .book-index-subject-topics { color:#77847a;font-size:9px; }
+  .book-index-back { border:1px solid #ccddce;background:#f3f8f3;color:#4f6c55;border-radius:20px;padding:4px 9px;cursor:pointer;font:inherit;font-size:10px;margin-bottom:6px; }
   .book-index-topic-list { display:grid;grid-template-columns:1fr;gap:6px; }
-  .book-index-topic { display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px;background:#101613;border:1px solid #28332d;border-radius:9px;color:#f3f5f3;text-align:left;font-size:10px; }
-  .book-index-topic small { color:#aebbb3; }
+  .book-index-topic { display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px;background:#fff;border:1px solid #e2eae3;border-radius:9px;color:#29392d;text-align:left;font-size:10px; }
+  .book-index-topic small { color:#778c7b; }
   @media(max-width:560px){.book-index-panel{height:420px;min-height:420px}.book-index-subject{min-height:72px}.book-index-subject-name{font-size:10px}}
 
   /* Responsive */
@@ -297,11 +265,6 @@ const GS = `
     .about-card-book,
     .about-card-article,
     .about-card-index { grid-column: 1 / -1; }
-    .about-reviews-bar {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 12px;
-    }
     .about-section > div {
       padding-left: 16px !important;
       padding-right: 16px !important;
@@ -355,8 +318,8 @@ const col4Card = {
   bubbleGradient: "linear-gradient(135deg, #b8860b, #e6a817)",
   badgeBg: "#b8860b", badge: "इस्लामिक मार्गदर्शन", badgeEn: "Islamic Guidance",
   desc: "दैनंदिन जीवनासाठी इस्लामिक मार्गदर्शन आणि उपयुक्त माहिती.", descEn: "Islamic guidance and useful information for daily life.",
-  btnBg: "#b8860b", btnIcon: "▶", btn: "व्हिडिओ पहा", btnEn: "Watch Video", href: "https://youtu.be/eEFsjIBaQeI?si=tuHDQrMLnrDLdH1a",
-  ytEmbed: "https://www.youtube.com/embed/eEFsjIBaQeI",
+  btnBg: "#b8860b", btnIcon: "▶", btn: "व्हिडिओ पहा", btnEn: "Watch Video", href: "https://www.youtube.com/@Khush-halMuaashra",
+  ytEmbed: "https://www.youtube.com/embed/videoseries?list=UUfWcto0Ygr42F__51iK3FHA",
 };
 
 export default function About() {
@@ -430,7 +393,6 @@ export default function About() {
                     </div>
                     <p className="book-index-subtitle">ज्ञान हासिल करें, अपनी जिंदगी बेहतर बनाएं।</p>
                     <div className="book-index-search-wrap">
-                      <span>⌕</span>
                       <input className="book-index-search" value={bookIndexSearch} onChange={e => setBookIndexSearch(e.target.value)} placeholder="Search subjects..." />
                     </div>
                   </div>
@@ -513,7 +475,7 @@ export default function About() {
                 <div className="about-card-img" style={{ background: c.imgBg, padding: 0 }}>
                   {c.ytEmbed ? (
                     <iframe
-                      src={`${c.ytEmbed}?controls=0&modestbranding=1&rel=0`}
+                      src={`${c.ytEmbed}&controls=0&modestbranding=1&rel=0`}
                       title={c.badgeEn}
                       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                       allowFullScreen
@@ -575,54 +537,6 @@ export default function About() {
         >
           <a href="/trust-intro" className="learn-more-btn">
             {isEnglish ? "Learn more about us" : "आमच्याबद्दल अधिक जाणून घ्या"} →
-          </a>
-        </div>
-
-        {/* ── Google Reviews Bar ── */}
-        <div
-          className="about-reviews-bar"
-          style={{
-            marginTop: 24,
-            opacity: visible ? 1 : 0,
-            transition: "opacity 0.6s ease 0.3s",
-          }}
-        >
-          {/* Google logo */}
-          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            <svg width="26" height="26" viewBox="0 0 48 48">
-              <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
-              <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
-              <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
-              <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.31-8.16 2.31-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
-            </svg>
-            <span style={{ fontWeight: 700, fontSize: "1rem", color: "#222" }}>Google Reviews</span>
-          </div>
-
-          <div style={{ width: 1, height: 32, background: "#ddd", flexShrink: 0 }} />
-
-          {/* Rating */}
-          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-            <span style={{ fontWeight: 800, fontSize: "1.4rem", color: "#222" }}>4.9</span>
-            <div style={{ display: "flex", gap: 2 }}>
-              {[...Array(5)].map((_, i) => (
-                <svg key={i} width="17" height="17" viewBox="0 0 24 24" fill="#FBBC05">
-                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-                </svg>
-              ))}
-            </div>
-            <span style={{ color: "#777", fontSize: "0.84rem" }}>(236 Reviews)</span>
-          </div>
-
-          <div style={{ flex: 1 }} />
-
-          {/* Write Review */}
-          <a
-            href="https://g.page/r/review"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="review-write-btn"
-          >
-            💬 {isEnglish ? "Write a Review" : "Review द्या"} ›
           </a>
         </div>
 

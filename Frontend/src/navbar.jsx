@@ -365,6 +365,13 @@ export default function Navbar() {
         .nb-link { transition: background 0.18s, color 0.18s; }
         .nb-link:hover:not(.nb-active) { background: rgba(255,255,255,0.12) !important; color: #fff !important; }
         .nb-link:hover:not(.nb-active) .nb-icon { color: ${T.goldLt} !important; }
+        .nb-join-cta {
+          display: flex; align-items: center; gap: 8px; margin-left: auto;
+          padding: 0 12px; border-radius: 20px; color: #fff;
+          font-size: 0.84rem; font-weight: 700; white-space: nowrap;
+          text-decoration: none; transition: background 0.18s;
+        }
+        .nb-join-cta:hover { background: rgba(255,255,255,0.12); }
 
         /* Dropdown animation */
         @keyframes dropIn {
@@ -388,7 +395,7 @@ export default function Navbar() {
           .nb-brand-seal-img { width: 50px !important; height: 50px !important; }
           .nb-brand-name  { font-size: clamp(0.9rem, 4vw, 1.15rem) !important; }
           .nb-brand-subtitle { font-size: 0.65rem !important; }
-          .nb-brand-tagline { font-size: 0.55rem !important; padding: 2px 6px !important; white-space: normal; }
+          .nb-brand-tagline { font-size: 0.55rem !important; white-space: normal !important; }
           .nb-language    { max-width: 76px; }
           .nb-ham         { width: 38px !important; height: 38px !important; }
         }
@@ -404,6 +411,9 @@ export default function Navbar() {
         @media (min-width: 768px) and (max-width: 1100px) {
           .nb-link { padding: 0 10px !important; font-size: 0.84rem !important; }
           .nb-link .nb-icon { width:17px !important; height:17px !important; }
+        }
+        @media (max-width: 900px) {
+          .nb-join-cta { display: none !important; }
         }
 
         header { font-family: ${T.font}; }
@@ -422,50 +432,44 @@ export default function Navbar() {
             TOP BAR
         ════════════════════════════════ */}
         <div style={{ background:"#fff", borderBottom:`1px solid ${T.border}` }}>
-          <div className="site-container nb-top-inner" style={{ display:"flex", alignItems:"center", gap:16, minHeight:84 }}>
+          <div className="site-container nb-top-inner" style={{ display:"flex", alignItems:"center", gap:16, minHeight:110 }}>
 
             {/* Logo + Brand */}
-            <a href="#home" className="nb-brand" style={{ display:"flex", alignItems:"center", gap:16, flexShrink:0, textDecoration:"none" }}>
+            <a href="#home" className="nb-brand" style={{ display:"flex", alignItems:"center", alignSelf:"stretch", gap:16, flex:"1 1 0", minWidth:0, textDecoration:"none" }}>
               <div style={{ position:"relative", flexShrink:0 }}>
                 <div className="nb-brand-seal" style={{
-                  width:70, height:70, borderRadius:"50%",
+                  width:85, height:85, borderRadius:"50%",
                   background:`conic-gradient(${T.gold}, #f5e08a, ${T.gold}, #a06810, ${T.gold})`,
                   display:"flex", alignItems:"center", justifyContent:"center",
                   boxShadow:"0 3px 14px rgba(201,146,42,0.4)",
                 }}>
                   <img className="nb-brand-seal-img" src={logoSrc} alt="Logo" style={{
-                    width:60, height:60, borderRadius:"50%", objectFit:"cover",
+                    width:75, height:75, borderRadius:"50%", objectFit:"cover",
                     border:"2px solid #fff",
                   }} onError={e => { e.currentTarget.style.display="none"; }}/>
                 </div>
               </div>
-              <div className="nb-brand-copy">
-                {/* Gold divider line left of text — matches screenshot */}
-                <div style={{ display:"flex", alignItems:"flex-start", gap:12 }}>
-                  <div style={{ width:3, height:52, background:`linear-gradient(to bottom,${T.gold},${T.gold}44)`, borderRadius:2, flexShrink:0, marginTop:2 }}/>
-                  <div>
-                    <div className="nb-brand-name" style={{ color:T.green, fontWeight:900, fontSize:"clamp(1.1rem,3vw,1.6rem)", lineHeight:1.15, letterSpacing:"0.2px" }}>
-                      {isEn ? "Khushhaal Muaashara" : "खुशहाल मुआशरा"}
-                    </div>
-                    <div className="nb-brand-subtitle" style={{ color:"#555", fontWeight:600, fontSize:"clamp(0.72rem,1.5vw,0.9rem)", letterSpacing:"0.2px", marginTop:1 }}>
-                      {isEn ? "(Prosperous Society)" : "(सुसंपन्न समाज)"}
-                    </div>
-                    <div className="nb-brand-tagline" style={{
-                      display:"inline-block",
-                      background:`linear-gradient(90deg,${T.gold},${T.goldLt},${T.gold})`,
-                      color:"#fff", fontWeight:700,
-                      fontSize:"clamp(0.63rem,1.2vw,0.78rem)",
-                      padding:"2px 12px", borderRadius:3, marginTop:4,
-                      letterSpacing:"0.3px",
-                    }}>
-                      {isEn ? "Social Welfare & Charitable Trust, Maharashtra" : "सोशल वेलफेअर & चॅरिटेबल ट्रस्ट, महाराष्ट्र"}
-                    </div>
+              <div className="nb-brand-copy" style={{ display:"flex", flex:1, minWidth:0, height:"100%", flexDirection:"column", justifyContent:"center", alignItems:"center", textAlign:"center" }}>
+                <div className="nb-brand-name" style={{ color:T.green, fontWeight:900, fontSize:"clamp(1.5rem,2.5vw,1.9rem)", lineHeight:1.15, letterSpacing:"0.2px" }}>
+                  {isEn ? "Khushhaal Muaashara" : "खुशहाल मुआशरा (सुसंपन्न समाज)"}
+                </div>
+                {isEn && (
+                  <div className="nb-brand-subtitle" style={{ color:"#555", fontWeight:600, fontSize:"clamp(0.72rem,1.5vw,0.9rem)", letterSpacing:"0.2px", marginTop:1 }}>
+                    (Prosperous Society)
                   </div>
+                )}
+                <div className="nb-brand-tagline" style={{
+                  display:"inline-block",
+                  color:T.green, fontWeight:700,
+                  width:"100%",
+                  fontSize:"clamp(0.8rem,1.4vw,1rem)",
+                  padding:0, marginTop:4,
+                  letterSpacing:"0.3px", whiteSpace:"nowrap",
+                }}>
+                  {isEn ? "Social Welfare & Charitable Trust, Maharashtra" : "सोशल वेलफेअर & चॅरिटेबल ट्रस्ट, महाराष्ट्र"}
                 </div>
               </div>
             </a>
-
-            <div style={{ flex:1 }}/>
 
             {/* Contact chips */}
             <div className="nb-topcontact" style={{ display:"flex", flexDirection:"column", gap:6 }}>
@@ -487,9 +491,6 @@ export default function Navbar() {
               ))}
             </div>
 
-            {/* Vertical divider */}
-            <div className="nb-topcontact" style={{ width:1, height:36, background:T.border }}/>
-
             {/* Socials */}
             <div className="nb-topsocials" style={{ display:"flex", gap:6, alignItems:"center" }}>
               <SocialBtn icon={<WhatsAppSVG/>}  color="#25d366" href="https://chat.whatsapp.com/CCQZNPf44PJ3hhYEefxX9K"/>
@@ -497,9 +498,6 @@ export default function Navbar() {
               <SocialBtn icon={<InstagramSVG/>} color="#e1306c" href="https://www.instagram.com/khushhalmuaashra/"/>
               <SocialBtn icon={<YoutubeSVG/>}   color="#ff0000" href="https://www.youtube.com/@Khush-halMuaashra"/>
             </div>
-
-            {/* Vertical divider */}
-            <div className="nb-topsocials" style={{ width:1, height:36, background:T.border }}/>
 
             {/* Language */}
             <select className="nb-language" value={lang} onChange={e=>setLang(e.target.value)} style={{
@@ -529,12 +527,11 @@ export default function Navbar() {
         {/* ════════════════════════════════
             DESKTOP NAV BAR — dark green
         ════════════════════════════════ */}
-        <nav className="nb-nav-bar" style={{
+        <nav className="nb-nav-bar site-header-frame" style={{
           background:`linear-gradient(90deg, ${T.green} 0%, ${T.greenDk} 100%)`,
-          borderBottom:`2.5px solid ${T.gold}`,
         }}>
           <div className="site-container" style={{
-            display:"flex", alignItems:"stretch", justifyContent:"center",
+            display:"flex", alignItems:"stretch", justifyContent:"flex-start",
           }}>
             {NAV_ITEMS.map((item, i) => {
               const isActive = active === i;
@@ -559,7 +556,7 @@ export default function Navbar() {
                           ? `linear-gradient(180deg,${T.gold} 0%,${T.goldLt} 100%)`
                           : "transparent",
                         borderRadius: isActive ? "0 0 0 0" : 0,
-                        minHeight:50, whiteSpace:"nowrap",
+                        minHeight:38, whiteSpace:"nowrap",
                         transition:"background 0.18s, color 0.18s",
                       }}
                       onMouseEnter={e => { if (!isActive) { e.currentTarget.style.background="rgba(255,255,255,0.12)"; } }}
@@ -628,7 +625,7 @@ export default function Navbar() {
                       background: isActive
                         ? `linear-gradient(180deg,${T.gold} 0%,${T.goldLt} 100%)`
                         : "transparent",
-                      minHeight:50, whiteSpace:"nowrap", textDecoration:"none",
+                      minHeight:38, whiteSpace:"nowrap", textDecoration:"none",
                       transition:"background 0.18s, color 0.18s",
                     }}
                   >
@@ -638,6 +635,14 @@ export default function Navbar() {
                 </div>
               );
             })}
+            <a
+              href="#initiatives"
+              className="nb-join-cta"
+              onClick={e => { e.preventDefault(); handleNav("initiatives"); setActive(3); }}
+            >
+              {isEn ? "Join our initiatives!" : "आमच्या उपक्रमामध्ये सहभागी व्हा !"}
+              <span aria-hidden="true">→</span>
+            </a>
           </div>
         </nav>
 
